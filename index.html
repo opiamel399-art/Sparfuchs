@@ -4,6 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Sparfuchs</title>
+<link rel="icon" href="icons/socke.svg" type="image/svg+xml">
+<link rel="icon" href="icons/icon-192.png" sizes="192x192" type="image/png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#00a86b">
+<meta name="apple-mobile-web-app-title" content="Sparfuchs">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
 <meta name="claude:search" content="Sparfuchs ist ein einfacher Aktien- und ETF-Finder zum Sparen. Man gibt einen Höchstbetrag wie 10 Euro ein und sieht passende Aktien und ETFs, mit ISIN, Watchlist und Filtern für Dividenden, Dividenden-Aristokraten und Wachstumswerte. Grün-rosa Handy-Oberfläche mit Socken-Symbol, ähnlich einem Aktien-Screener.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;800&display=swap" rel="stylesheet">
@@ -102,70 +110,17 @@ footer{color:var(--mut);font-size:13px;text-align:center;padding:10px 16px 30px}
     <p><b>Sparplan:</b> du zahlst jeden Monat einen festen Betrag ein, zum Beispiel 25 €. Bei vielen Banken kaufst du dann auch Bruchstücke, also z. B. 0,2 einer teuren Aktie.</p>
   </details>
 
-  <div class="warn"><b>Keine Anlageberatung</b>Sparfuchs ist eine Such- und Lernhilfe, keine Empfehlung zum Kauf. Aktien und ETFs können an Wert verlieren, auch bis zum Totalverlust. Die Kurse hier sind Beispielwerte zum Ausprobieren (Stand Prototyp) und nicht aktuell. Bitte vor dem Kauf den echten Kurs bei deiner Bank prüfen.</div>
+  <div class="warn"><b>Keine Anlageberatung</b>Sparfuchs ist eine Such- und Lernhilfe, keine Empfehlung zum Kauf. Aktien und ETFs können an Wert verlieren, auch bis zum Totalverlust. <span id="stand"></span> Bitte vor dem Kauf den echten Kurs bei deiner Bank prüfen.</div>
 </main>
-<footer>Sparfuchs Prototyp · © Mattes · alle Rechte vorbehalten</footer>
+<footer>Sparfuchs · © Mattes · alle Rechte vorbehalten</footer>
 
+<script src="data/daten.js"></script>
 <script>
 {
-const D=[
-// n Name, k Kürzel, a A=Aktie E=ETF, p Beispielkurs €, d Dividendenrendite %, s Sorten: div ari wachs, w Kurztext
-{n:"Vodafone",i:"GB00BH4HKS39",k:"VOD · Großbritannien",a:"A",p:0.9,d:5.0,s:["div"],w:"Telefon und Internet, zahlt regelmäßig Dividende."},
-{n:"Lloyds Banking",i:"GB0008706128",k:"LLOY · Großbritannien",a:"A",p:1.1,d:4.5,s:["div"],w:"Große britische Bank."},
-{n:"Plug Power",i:"US72919P2020",k:"PLUG · USA",a:"A",p:2.0,d:0,s:["wachs"],w:"Wasserstoff, sehr spekulativ, schwankt stark."},
-{n:"Glencore",i:"JE00B4T3BW64",k:"GLEN · Schweiz",a:"A",p:3.6,d:3.0,s:["div"],w:"Rohstoffe und Bergbau."},
-{n:"Barclays",i:"GB0031348658",k:"BARC · Großbritannien",a:"A",p:3.5,d:2.5,s:["div"],w:"Britische Bank."},
-{n:"Telefónica",i:"ES0178430E18",k:"TEF · Spanien",a:"A",p:4.4,d:6.5,s:["div"],w:"Telefonfirma, in Deutschland bekannt als O2."},
-{n:"Nokia",i:"FI0009000681",k:"NOKIA · Finnland",a:"A",p:4.8,d:2.8,s:["div"],w:"Netzwerktechnik für Mobilfunk."},
-{n:"BP",i:"GB0007980591",k:"BP · Großbritannien",a:"A",p:4.9,d:5.5,s:["div"],w:"Öl und Energie."},
-{n:"Intesa Sanpaolo",i:"IT0000072618",k:"ISP · Italien",a:"A",p:5.0,d:7.0,s:["div"],w:"Größte Bank Italiens, hohe Dividende."},
-{n:"Snam",i:"IT0003153415",k:"SRG · Italien",a:"A",p:5.0,d:6.0,s:["div"],w:"Gasnetze in Italien, eher ruhig."},
-{n:"ProSiebenSat.1",i:"DE000PSM7770",k:"PSM · Deutschland",a:"A",p:5.5,d:1.0,s:[],w:"Fernsehen, Kurs schwankt."},
-{n:"Lufthansa",i:"DE0008232125",k:"LHA · Deutschland",a:"A",p:7.0,d:4.0,s:["div"],w:"Fluggesellschaft."},
-{n:"Enel",i:"IT0003128367",k:"ENEL · Italien",a:"A",p:7.5,d:6.0,s:["div"],w:"Strom und erneuerbare Energie."},
-{n:"Banco Santander",i:"ES0113900J37",k:"SAN · Spanien",a:"A",p:7.5,d:3.5,s:["div"],w:"Große spanische Bank."},
-{n:"Ericsson",i:"SE0000108656",k:"ERIC B · Schweden",a:"A",p:7.5,d:3.5,s:["div"],w:"Mobilfunk-Technik."},
-{n:"Ford",i:"US3453708600",k:"F · USA",a:"A",p:9.5,d:6.0,s:["div"],w:"Autobauer, hohe Dividende."},
-{n:"SoFi Technologies",i:"US83406F1021",k:"SOFI · USA",a:"A",p:14,d:0,s:["wachs"],w:"Online-Bank, wächst schnell, spekulativ."},
-{n:"Nu Holdings",i:"KYG6683N1034",k:"NU · Brasilien",a:"A",p:12,d:0,s:["wachs"],w:"Handy-Bank in Südamerika, starkes Wachstum."},
-{n:"E.ON",i:"DE000ENAG999",k:"EOAN · Deutschland",a:"A",p:15,d:3.8,s:["div"],w:"Strom- und Gasnetze."},
-{n:"Iberdrola",i:"ES0144580Y14",k:"IBE · Spanien",a:"A",p:16,d:3.8,s:["div"],w:"Ökostrom und Netze."},
-{n:"Pfizer",i:"US7170811035",k:"PFE · USA",a:"A",p:22,d:6.5,s:["div"],w:"Pharma, hohe Dividende."},
-{n:"Rocket Lab",i:"US7731211089",k:"RKLB · USA",a:"A",p:65,d:0,s:["wachs"],w:"Raketen und Satelliten, sehr spekulativ."},
-{n:"Deutsche Telekom",i:"DE0005557508",k:"DTE · Deutschland",a:"A",p:29,d:3.0,s:["div"],w:"Telefon und Internet, gilt als solide."},
-{n:"Hims & Hers",i:"US4330001060",k:"HIMS · USA",a:"A",p:35,d:0,s:["wachs"],w:"Online-Gesundheit, schwankt stark."},
-{n:"Verizon",i:"US92343V1044",k:"VZ · USA",a:"A",p:38,d:6.3,s:["div"],w:"Größter US-Mobilfunker."},
-{n:"Realty Income",i:"US7561091049",k:"O · USA",a:"A",p:50,d:5.5,s:["div","ari"],w:"Vermietet Läden, zahlt Dividende jeden Monat."},
-{n:"Coca-Cola",i:"US1912161007",k:"KO · USA",a:"A",p:62,d:2.9,s:["div","ari"],w:"Seit über 60 Jahren jedes Jahr mehr Dividende."},
-{n:"Palantir",i:"US69608A1088",k:"PLTR · USA",a:"A",p:130,d:0,s:["wachs"],w:"Software und Datenanalyse, sehr hoch bewertet."},
-{n:"Altria",i:"US02209S1033",k:"MO · USA",a:"A",p:52,d:7.0,s:["div"],w:"Tabak, sehr hohe Dividende."},
-{n:"Kimberly-Clark",i:"US4943681035",k:"KMB · USA",a:"A",p:115,d:4.0,s:["div","ari"],w:"Hygieneartikel wie Taschentücher."},
-{n:"PepsiCo",i:"US7134481081",k:"PEP · USA",a:"A",p:130,d:3.8,s:["div","ari"],w:"Getränke und Snacks."},
-{n:"Procter & Gamble",i:"US7427181091",k:"PG · USA",a:"A",p:145,d:2.6,s:["div","ari"],w:"Haushaltsprodukte, über 65 Jahre Dividende erhöht."},
-{n:"Johnson & Johnson",i:"US4781601046",k:"JNJ · USA",a:"A",p:150,d:3.2,s:["div","ari"],w:"Medizin und Pharma."},
-{n:"Chevron",i:"US1667641005",k:"CVX · USA",a:"A",p:135,d:4.4,s:["div","ari"],w:"Öl und Gas."},
-{n:"AbbVie",i:"US00287Y1091",k:"ABBV · USA",a:"A",p:170,d:3.5,s:["div","ari"],w:"Pharma."},
-{n:"Fuchs SE",i:"DE000A3E5D64",k:"FPE3 · Deutschland",a:"A",p:45,d:2.6,s:["div","ari"],w:"Schmierstoffe, deutscher Dividenden-Aristokrat."},
-{n:"Allianz",i:"DE0008404005",k:"ALV · Deutschland",a:"A",p:340,d:4.5,s:["div"],w:"Versicherung, verlässliche Dividende."},
-{n:"Münchener Rück",i:"DE0008430026",k:"MUV2 · Deutschland",a:"A",p:530,d:3.8,s:["div"],w:"Rückversicherung."},
-{n:"Walmart",i:"US9311421039",k:"WMT · USA",a:"A",p:85,d:1.0,s:["div","ari"],w:"Größter Supermarkt der Welt."},
-{n:"McDonald's",i:"US5801351017",k:"MCD · USA",a:"A",p:270,d:2.4,s:["div","ari"],w:"Fast Food, Dividende seit Jahrzehnten erhöht."},
-{n:"Invesco FTSE All-World",i:"IE000716YHJ7",k:"FWRA · ETF",a:"E",p:7.5,d:0,s:[],w:"Ganze Welt in einem ETF, sehr günstiger Stückpreis."},
-{n:"iShares Global Clean Energy",i:"IE00B1XNHC34",k:"INRG · ETF",a:"E",p:7,d:1.5,s:["wachs"],w:"Saubere Energie weltweit, schwankt stark."},
-{n:"Fidelity Global Quality Income",i:"IE00BYXVGZ48",k:"FGQI · ETF",a:"E",p:9,d:2.5,s:["div"],w:"Weltweit solide Firmen mit Dividende."},
-{n:"iShares UK Dividend",i:"IE00B0M63060",k:"IUKD · ETF",a:"E",p:9,d:6.0,s:["div"],w:"Britische Firmen mit hoher Dividende."},
-{n:"Scalable MSCI AC World",i:"LU2903252349",k:"SCWX · ETF",a:"E",p:11,d:0,s:[],w:"Ganze Welt inkl. Schwellenländer."},
-{n:"Amundi Prime All Country World",i:"IE0003XJA0J9",k:"WEBN · ETF",a:"E",p:12,d:0,s:[],w:"Ganze Welt, sehr niedrige Kosten."},
-{n:"Global X SuperDividend",i:"IE00077FRP95",k:"SDIV · ETF",a:"E",p:11,d:10,s:["div"],w:"Sehr hohe Dividende, aber Kurs fällt oft. Vorsicht."},
-{n:"SPDR S&P Euro Dividend Aristocrats",i:"IE00B5M1WJ87",k:"SPYW · ETF",a:"E",p:26,d:4.0,s:["div","ari"],w:"Europäische Firmen, die Dividende lange erhöhen."},
-{n:"iShares STOXX Global Select Dividend 100",i:"DE000A0F5UH1",k:"ISPA · ETF",a:"E",p:31,d:5.0,s:["div"],w:"100 Firmen weltweit mit hoher Dividende."},
-{n:"SPDR MSCI World",i:"IE00BFY0GT14",k:"SWRD · ETF",a:"E",p:38,d:0,s:[],w:"Industrieländer weltweit, günstig."},
-{n:"SPDR S&P US Dividend Aristocrats",i:"IE00B6YX5D40",k:"USDV · ETF",a:"E",p:68,d:2.5,s:["div","ari"],w:"US-Firmen mit über 20 Jahren steigender Dividende."},
-{n:"Vanguard FTSE All-World High Dividend",i:"IE00B8GKDB10",k:"VHYL · ETF",a:"E",p:68,d:3.3,s:["div"],w:"Weltweit Firmen mit hoher Dividende, beliebt."},
-{n:"iShares Nasdaq 100",i:"IE00B53SZB19",k:"CNDX · ETF",a:"E",p:1100,d:0,s:["wachs"],w:"Die 100 großen US-Technikfirmen."},
-{n:"iShares Core MSCI World",i:"IE00B4L5Y983",k:"EUNL · ETF",a:"E",p:110,d:0,s:[],w:"Der bekannteste Welt-ETF."},
-{n:"Vanguard FTSE All-World",i:"IE00B3RBWM25",k:"VWRL · ETF",a:"E",p:135,d:1.6,s:["div"],w:"Ganze Welt, schüttet Dividende aus."}
-];
+const DATEN=window.SPARFUCHS||{stand:null,werte:[]};
+// n Name, i ISIN, k Kürzel, a A=Aktie E=ETF, p Kurs €, echt = echter Tageskurs, t Kursdatum, d Dividendenrendite %, s Sorten: div ari wachs, w Kurztext
+const D=DATEN.werte.map(x=>({n:x.name,i:x.isin,k:x.kuerzel,a:x.art,p:x.kurs||x.beispielkurs,echt:!!x.kurs,t:x.datum,d:x.dividendeEcht??x.dividende,s:x.sorten,w:x.text}));
+const tag=s=>s?new Date(s).toLocaleDateString("de-DE",{day:"2-digit",month:"2-digit",year:"numeric"}):"";
 const SORTEN=[["div","Dividende"],["ari","Dividenden-Aristokraten"],["wachs","Wachstum (mögliche Tenbagger)"]];
 const ARTEN=[["alle","Alles"],["A","Nur Aktien"],["E","Nur ETFs"]];
 const QUICK=[5,10,25,50,100];
@@ -201,7 +156,7 @@ function render(){
     const kauf=st>=1?`Für ${eur(b)} bekommst du <b>${st} ${st==1?"Stück":"Stück"}</b> (${eur(st*x.p)}).`:`Kostet mehr als ${eur(b)}. Mit Sparplan kaufst du <b>${(b/x.p).toLocaleString("de-DE",{maximumFractionDigits:3})} Stück</b>.`;
     const anteil=st>=1?st*x.p:b;
     const div=x.d>0?` Dividende ca. <b>${x.d.toLocaleString("de-DE")} %</b> im Jahr, also etwa ${eur(Math.round(anteil*x.d)/100)} auf diesen Betrag.`:" Zahlt keine oder kaum Dividende.";
-    return `<article class="card"><div class="c1"><div><div class="nm">${esc(x.n)}</div><div class="meta">${esc(x.k)}</div><button class="isin" data-c="${x.i}" aria-label="ISIN ${x.i} kopieren">ISIN ${x.i} <span>kopieren</span></button></div><div class="pr">${eur(x.p)}<small>Beispielkurs</small></div></div>
+    return `<article class="card"><div class="c1"><div><div class="nm">${esc(x.n)}</div><div class="meta">${esc(x.k)}</div><button class="isin" data-c="${x.i}" aria-label="ISIN ${x.i} kopieren">ISIN ${x.i} <span>kopieren</span></button></div><div class="pr">${eur(x.p)}<small>${x.echt?"Kurs vom "+tag(x.t):"Beispielkurs"}</small></div></div>
     <div class="c2"><div class="tags">${tags}</div><button class="star" data-f="${esc(x.n)}" aria-pressed="${fav}" aria-label="${fav?"Von Watchlist nehmen":"Auf Watchlist"}">${fav?"★":"☆"}</button></div>
     <div class="calc">${kauf}${div}</div><p class="why">${esc(x.w)}</p></article>`}).join("");
 }
@@ -220,8 +175,9 @@ document.addEventListener("click",e=>{
 });
 $("betrag").addEventListener("input",e=>{const v=parseFloat(e.target.value);if(v>0){S.b=v;save();render();}});
 $("sort").addEventListener("change",e=>{S.sort=e.target.value;save();render()});
-addEventListener("claude:export",e=>e.detail.setRows("#list",D.map(x=>({Name:x.n,Kürzel:x.k,ISIN:x.i,Art:x.a=="E"?"ETF":"Aktie","Beispielkurs €":x.p,"Dividende %":x.d,Sorte:x.s.join(", ")}))));
+addEventListener("claude:export",e=>e.detail.setRows("#list",D.map(x=>({Name:x.n,Kürzel:x.k,ISIN:x.i,Art:x.a=="E"?"ETF":"Aktie",[D.some(x=>x.echt)?"Kurs €":"Beispielkurs €"]:x.p,"Kursdatum":x.t||"","Dividende %":x.d,Sorte:x.s.join(", ")}))));
 function toast(m){const d=document.createElement("div");d.className="toast";d.textContent=m;document.body.append(d);setTimeout(()=>d.remove(),2200)}
+$("stand").textContent=DATEN.stand?`Die Kurse kommen einmal am Tag automatisch von ${DATEN.quelle} (zuletzt geholt am ${tag(DATEN.stand)}) und sind dadurch nicht ganz aktuell.`:"Die Kurse hier sind noch Beispielwerte zum Ausprobieren und nicht aktuell.";
 render();
 }
 </script>

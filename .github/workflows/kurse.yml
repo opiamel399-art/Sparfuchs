@@ -1,0 +1,43 @@
+name: Kurse holen
+
+on:
+  schedule:
+    # Montag bis Freitag um 22:30 Uhr UTC (23:30 Uhr deutscher Winterzeit), nach Börsenschluss in den USA
+    - cron: "30 22 * * 1-5"
+  workflow_dispatch: # erlaubt den Knopf „Run workflow“ auf GitHub
+  pull_request:      # bei Änderungen nur testen, nichts speichern
+    paths:
+      - "scripts/**"
+      - "data/werte.json"
+      - ".github/workflows/kurse.yml"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: kurse
+  cancel-in-progress: false
+
+jobs:
+  kurse:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Kurse von Yahoo Finance holen
+        run: node scripts/kurse-holen.mjs
+      - name: Neue Kurse speichern
+        if: github.event_name != 'pull_request'
+        run: |
+          if git diff --quiet data/daten.js; then
+            echo "Keine Änderungen."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/daten.js
+          git commit -m "Kurse vom $(date -u +%d.%m.%Y)"
+          git push
