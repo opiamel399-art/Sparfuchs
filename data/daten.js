@@ -3,6 +3,12 @@
 window.SPARFUCHS = {
  "stand": null,
  "quelle": "Yahoo Finance",
+ "regeln": {
+  "dividendeAb": 3,
+  "umsatzWachstumAb": 15,
+  "burggrabenMargeAb": 20,
+  "burggrabenRenditeAb": 15
+ },
  "werte": [
   {
    "name": "Vodafone",
@@ -19,7 +25,9 @@ window.SPARFUCHS = {
    "datum": null,
    "symbol": null,
    "boerse": null,
-   "dividendeEcht": null
+   "dividendeEcht": null,
+   "kennzahlen": null,
+   "technik": null
   },
   {
    "name": "Lloyds Banking",
@@ -36,7 +44,9 @@ window.SPARFUCHS = {
    "datum": null,
    "symbol": null,
    "boerse": null,
-   "dividendeEcht": null
+   "dividendeEcht": null,
+   "kennzahlen": null,
+   "technik": null
   },
   {
    "name": "Plug Power",
@@ -53,7 +63,9 @@ window.SPARFUCHS = {
    "datum": null,
    "symbol": null,
    "boerse": null,
-   "dividendeEcht": null
+   "dividendeEcht": null,
+   "kennzahlen": null,
+   "technik": null
   },
   {
    "name": "Glencore",
@@ -70,16 +82,16 @@ window.SPARFUCHS = {
    "datum": null,
    "symbol": null,
    "boerse": null,
-   "dividendeEcht": null
+   "dividendeEcht": null,
+   "kennzahlen": null,
+   "technik": null
   },
   {
    "name": "Barclays",
    "isin": "GB0031348658",
    "kuerzel": "BARC · Großbritannien",
    "art": "A",
-   "sorten": [
-    "div"
-   ],
+   "sorten": [],
    "text": "Britische Bank.",
    "beispielkurs": 3.5,
    "dividende": 2.5,
@@ -87,7 +99,9 @@ window.SPARFUCHS = {
    "datum": null,
    "symbol": null,
    "boerse": null,
-   "dividendeEcht": null
+   "dividendeEcht": null,
+   "kennzahlen": null,
+   "technik": null
   },
   {
    "name": "Telefónica",
@@ -104,16 +118,16 @@ window.SPARFUCHS = {
    "datum": null,
    "symbol": null,
    "boerse": null,
-   "dividendeEcht": null
+   "dividendeEcht": null,
+   "kennzahlen": null,
+   "technik": null
   },
   {
    "name": "Nokia",
    "isin": "FI0009000681",
    "kuerzel": "NOKIA · Finnland",
    "art": "A",
-   "sorten": [
-    "div"
-   ],
+   "sorten": [],
    "text": "Netzwerktechnik für Mobilfunk.",
    "beispielkurs": 4.8,
    "dividende": 2.8,
@@ -121,7 +135,9 @@ window.SPARFUCHS = {
    "datum": null,
    "symbol": null,
    "boerse": null,
-   "dividendeEcht": null
+   "dividendeEcht": null,
+   "kennzahlen": null,
+   "technik": null
   },
   {
    "name": "BP",
@@ -138,7 +154,9 @@ window.SPARFUCHS = {
    "datum": null,
    "symbol": null,
    "boerse": null,
-   "dividendeEcht": null
+   "dividendeEcht": null,
+   "kennzahlen": null,
+   "technik": null
   },
   {
    "name": "Intesa Sanpaolo",
@@ -155,7 +173,9 @@ window.SPARFUCHS = {
    "datum": null,
    "symbol": null,
    "boerse": null,
-   "dividendeEcht": null
+   "dividendeEcht": null,
+   "kennzahlen": null,
+   "technik": null
   },
   {
    "name": "Snam",
@@ -172,7 +192,9 @@ window.SPARFUCHS = {
    "datum": null,
    "symbol": null,
    "boerse": null,
-   "dividendeEcht": null
+   "dividendeEcht": null,
+   "kennzahlen": null,
+   "technik": null
   },
   {
    "name": "ProSiebenSat.1",
@@ -187,7 +209,9 @@ window.SPARFUCHS = {
    "datum": null,
    "symbol": null,
    "boerse": null,
-   "dividendeEcht": null
+   "dividendeEcht": null,
+   "kennzahlen": null,
+   "technik": null
   },
   {
    "name": "Lufthansa",
@@ -204,7 +228,9 @@ window.SPARFUCHS = {
    "datum": null,
    "symbol": null,
    "boerse": null,
-   "dividendeEcht": null
+   "dividendeEcht": null,
+   "kennzahlen": null,
+   "technik": null
   },
   {
    "name": "Enel",
@@ -221,7 +247,9 @@ window.SPARFUCHS = {
    "datum": null,
    "symbol": null,
    "boerse": null,
-   "dividendeEcht": null
+   "dividendeEcht": null,
+   "kennzahlen": null,
+   "technik": null
   },
   {
    "name": "Banco Santander",
@@ -238,7 +266,9 @@ window.SPARFUCHS = {
    "datum": null,
    "symbol": null,
    "boerse": null,
-   "dividendeEcht": null
+   "dividendeEcht": null,
+   "kennzahlen": null,
+   "technik": null
   },
   {
    "name": "Ericsson",
@@ -255,7 +285,9 @@ window.SPARFUCHS = {
    "datum": null,
    "symbol": null,
    "boerse": null,
-   "dividendeEcht": null
+   "dividendeEcht": null,
+   "kennzahlen": null,
+   "technik": null
   },
   {
    "name": "Ford",
@@ -272,7 +304,9 @@ window.SPARFUCHS = {
    "datum": null,
    "symbol": null,
    "boerse": null,
-   "dividendeEcht": null
+   "dividendeEcht": null,
+   "kennzahlen": null,
+   "technik": null
   },
   {
    "name": "SoFi Technologies",
@@ -289,7 +323,9 @@ window.SPARFUCHS = {
    "datum": null,
    "symbol": null,
    "boerse": null,
-   "dividendeEcht": null
+   "dividendeEcht": null,
+   "kennzahlen": null,
+   "technik": null
   },
   {
    "name": "Nu Holdings",
@@ -306,7 +342,9 @@ window.SPARFUCHS = {
    "datum": null,
    "symbol": null,
    "boerse": null,
-   "dividendeEcht": null
+   "dividendeEcht": null,
+   "kennzahlen": null,
+   "technik": null
   },
   {
    "name": "E.ON",
@@ -323,7 +361,9 @@ window.SPARFUCHS = {
    "datum": null,
    "symbol": null,
    "boerse": null,
-   "dividendeEcht": null
+   "dividendeEcht": null,
+   "kennzahlen": null,
+   "technik": null
   },
   {
    "name": "Iberdrola",
@@ -340,7 +380,9 @@ window.SPARFUCHS = {
    "datum": null,
    "symbol": null,
    "boerse": null,
-   "dividendeEcht": null
+   "dividendeEcht": null,
+   "kennzahlen": null,
+   "technik": null
   },
   {
    "name": "Pfizer",
@@ -357,7 +399,9 @@ window.SPARFUCHS = {
    "datum": null,
    "symbol": null,
    "boerse": null,
-   "dividendeEcht": null
+   "dividendeEcht": null,
+   "kennzahlen": null,
+   "technik": null
   },
   {
    "name": "Rocket Lab",
@@ -374,7 +418,9 @@ window.SPARFUCHS = {
    "datum": null,
    "symbol": null,
    "boerse": null,
-   "dividendeEcht": null
+   "dividendeEcht": null,
+   "kennzahlen": null,
+   "technik": null
   },
   {
    "name": "Deutsche Telekom",
@@ -391,7 +437,9 @@ window.SPARFUCHS = {
    "datum": null,
    "symbol": null,
    "boerse": null,
-   "dividendeEcht": null
+   "dividendeEcht": null,
+   "kennzahlen": null,
+   "technik": null
   },
   {
    "name": "Hims & Hers",
@@ -408,7 +456,9 @@ window.SPARFUCHS = {
    "datum": null,
    "symbol": null,
    "boerse": null,
-   "dividendeEcht": null
+   "dividendeEcht": null,
+   "kennzahlen": null,
+   "technik": null
   },
   {
    "name": "Verizon",
@@ -425,7 +475,9 @@ window.SPARFUCHS = {
    "datum": null,
    "symbol": null,
    "boerse": null,
-   "dividendeEcht": null
+   "dividendeEcht": null,
+   "kennzahlen": null,
+   "technik": null
   },
   {
    "name": "Realty Income",
@@ -443,7 +495,9 @@ window.SPARFUCHS = {
    "datum": null,
    "symbol": null,
    "boerse": null,
-   "dividendeEcht": null
+   "dividendeEcht": null,
+   "kennzahlen": null,
+   "technik": null
   },
   {
    "name": "Coca-Cola",
@@ -451,7 +505,6 @@ window.SPARFUCHS = {
    "kuerzel": "KO · USA",
    "art": "A",
    "sorten": [
-    "div",
     "ari"
    ],
    "text": "Seit über 60 Jahren jedes Jahr mehr Dividende.",
@@ -461,7 +514,9 @@ window.SPARFUCHS = {
    "datum": null,
    "symbol": null,
    "boerse": null,
-   "dividendeEcht": null
+   "dividendeEcht": null,
+   "kennzahlen": null,
+   "technik": null
   },
   {
    "name": "Palantir",
@@ -478,7 +533,9 @@ window.SPARFUCHS = {
    "datum": null,
    "symbol": null,
    "boerse": null,
-   "dividendeEcht": null
+   "dividendeEcht": null,
+   "kennzahlen": null,
+   "technik": null
   },
   {
    "name": "Altria",
@@ -495,7 +552,9 @@ window.SPARFUCHS = {
    "datum": null,
    "symbol": null,
    "boerse": null,
-   "dividendeEcht": null
+   "dividendeEcht": null,
+   "kennzahlen": null,
+   "technik": null
   },
   {
    "name": "Kimberly-Clark",
@@ -513,7 +572,9 @@ window.SPARFUCHS = {
    "datum": null,
    "symbol": null,
    "boerse": null,
-   "dividendeEcht": null
+   "dividendeEcht": null,
+   "kennzahlen": null,
+   "technik": null
   },
   {
    "name": "PepsiCo",
@@ -531,7 +592,9 @@ window.SPARFUCHS = {
    "datum": null,
    "symbol": null,
    "boerse": null,
-   "dividendeEcht": null
+   "dividendeEcht": null,
+   "kennzahlen": null,
+   "technik": null
   },
   {
    "name": "Procter & Gamble",
@@ -539,7 +602,6 @@ window.SPARFUCHS = {
    "kuerzel": "PG · USA",
    "art": "A",
    "sorten": [
-    "div",
     "ari"
    ],
    "text": "Haushaltsprodukte, über 65 Jahre Dividende erhöht.",
@@ -549,7 +611,9 @@ window.SPARFUCHS = {
    "datum": null,
    "symbol": null,
    "boerse": null,
-   "dividendeEcht": null
+   "dividendeEcht": null,
+   "kennzahlen": null,
+   "technik": null
   },
   {
    "name": "Johnson & Johnson",
@@ -567,7 +631,9 @@ window.SPARFUCHS = {
    "datum": null,
    "symbol": null,
    "boerse": null,
-   "dividendeEcht": null
+   "dividendeEcht": null,
+   "kennzahlen": null,
+   "technik": null
   },
   {
    "name": "Chevron",
@@ -585,7 +651,9 @@ window.SPARFUCHS = {
    "datum": null,
    "symbol": null,
    "boerse": null,
-   "dividendeEcht": null
+   "dividendeEcht": null,
+   "kennzahlen": null,
+   "technik": null
   },
   {
    "name": "AbbVie",
@@ -603,7 +671,9 @@ window.SPARFUCHS = {
    "datum": null,
    "symbol": null,
    "boerse": null,
-   "dividendeEcht": null
+   "dividendeEcht": null,
+   "kennzahlen": null,
+   "technik": null
   },
   {
    "name": "Fuchs SE",
@@ -611,7 +681,6 @@ window.SPARFUCHS = {
    "kuerzel": "FPE3 · Deutschland",
    "art": "A",
    "sorten": [
-    "div",
     "ari"
    ],
    "text": "Schmierstoffe, deutscher Dividenden-Aristokrat.",
@@ -621,7 +690,9 @@ window.SPARFUCHS = {
    "datum": null,
    "symbol": null,
    "boerse": null,
-   "dividendeEcht": null
+   "dividendeEcht": null,
+   "kennzahlen": null,
+   "technik": null
   },
   {
    "name": "Allianz",
@@ -638,7 +709,9 @@ window.SPARFUCHS = {
    "datum": null,
    "symbol": null,
    "boerse": null,
-   "dividendeEcht": null
+   "dividendeEcht": null,
+   "kennzahlen": null,
+   "technik": null
   },
   {
    "name": "Münchener Rück",
@@ -655,7 +728,9 @@ window.SPARFUCHS = {
    "datum": null,
    "symbol": null,
    "boerse": null,
-   "dividendeEcht": null
+   "dividendeEcht": null,
+   "kennzahlen": null,
+   "technik": null
   },
   {
    "name": "Walmart",
@@ -663,7 +738,6 @@ window.SPARFUCHS = {
    "kuerzel": "WMT · USA",
    "art": "A",
    "sorten": [
-    "div",
     "ari"
    ],
    "text": "Größter Supermarkt der Welt.",
@@ -673,7 +747,9 @@ window.SPARFUCHS = {
    "datum": null,
    "symbol": null,
    "boerse": null,
-   "dividendeEcht": null
+   "dividendeEcht": null,
+   "kennzahlen": null,
+   "technik": null
   },
   {
    "name": "McDonald's",
@@ -681,7 +757,6 @@ window.SPARFUCHS = {
    "kuerzel": "MCD · USA",
    "art": "A",
    "sorten": [
-    "div",
     "ari"
    ],
    "text": "Fast Food, Dividende seit Jahrzehnten erhöht.",
@@ -691,7 +766,9 @@ window.SPARFUCHS = {
    "datum": null,
    "symbol": null,
    "boerse": null,
-   "dividendeEcht": null
+   "dividendeEcht": null,
+   "kennzahlen": null,
+   "technik": null
   },
   {
    "name": "Invesco FTSE All-World",
@@ -706,7 +783,9 @@ window.SPARFUCHS = {
    "datum": null,
    "symbol": null,
    "boerse": null,
-   "dividendeEcht": null
+   "dividendeEcht": null,
+   "kennzahlen": null,
+   "technik": null
   },
   {
    "name": "iShares Global Clean Energy",
@@ -723,16 +802,16 @@ window.SPARFUCHS = {
    "datum": null,
    "symbol": null,
    "boerse": null,
-   "dividendeEcht": null
+   "dividendeEcht": null,
+   "kennzahlen": null,
+   "technik": null
   },
   {
    "name": "Fidelity Global Quality Income",
    "isin": "IE00BYXVGZ48",
    "kuerzel": "FGQI · ETF",
    "art": "E",
-   "sorten": [
-    "div"
-   ],
+   "sorten": [],
    "text": "Weltweit solide Firmen mit Dividende.",
    "beispielkurs": 9,
    "dividende": 2.5,
@@ -740,7 +819,9 @@ window.SPARFUCHS = {
    "datum": null,
    "symbol": null,
    "boerse": null,
-   "dividendeEcht": null
+   "dividendeEcht": null,
+   "kennzahlen": null,
+   "technik": null
   },
   {
    "name": "iShares UK Dividend",
@@ -757,7 +838,9 @@ window.SPARFUCHS = {
    "datum": null,
    "symbol": null,
    "boerse": null,
-   "dividendeEcht": null
+   "dividendeEcht": null,
+   "kennzahlen": null,
+   "technik": null
   },
   {
    "name": "Scalable MSCI AC World",
@@ -772,7 +855,9 @@ window.SPARFUCHS = {
    "datum": null,
    "symbol": null,
    "boerse": null,
-   "dividendeEcht": null
+   "dividendeEcht": null,
+   "kennzahlen": null,
+   "technik": null
   },
   {
    "name": "Amundi Prime All Country World",
@@ -787,7 +872,9 @@ window.SPARFUCHS = {
    "datum": null,
    "symbol": null,
    "boerse": null,
-   "dividendeEcht": null
+   "dividendeEcht": null,
+   "kennzahlen": null,
+   "technik": null
   },
   {
    "name": "Global X SuperDividend",
@@ -804,7 +891,9 @@ window.SPARFUCHS = {
    "datum": null,
    "symbol": null,
    "boerse": null,
-   "dividendeEcht": null
+   "dividendeEcht": null,
+   "kennzahlen": null,
+   "technik": null
   },
   {
    "name": "SPDR S&P Euro Dividend Aristocrats",
@@ -822,7 +911,9 @@ window.SPARFUCHS = {
    "datum": null,
    "symbol": null,
    "boerse": null,
-   "dividendeEcht": null
+   "dividendeEcht": null,
+   "kennzahlen": null,
+   "technik": null
   },
   {
    "name": "iShares STOXX Global Select Dividend 100",
@@ -839,7 +930,9 @@ window.SPARFUCHS = {
    "datum": null,
    "symbol": null,
    "boerse": null,
-   "dividendeEcht": null
+   "dividendeEcht": null,
+   "kennzahlen": null,
+   "technik": null
   },
   {
    "name": "SPDR MSCI World",
@@ -854,7 +947,9 @@ window.SPARFUCHS = {
    "datum": null,
    "symbol": null,
    "boerse": null,
-   "dividendeEcht": null
+   "dividendeEcht": null,
+   "kennzahlen": null,
+   "technik": null
   },
   {
    "name": "SPDR S&P US Dividend Aristocrats",
@@ -862,7 +957,6 @@ window.SPARFUCHS = {
    "kuerzel": "USDV · ETF",
    "art": "E",
    "sorten": [
-    "div",
     "ari"
    ],
    "text": "US-Firmen mit über 20 Jahren steigender Dividende.",
@@ -872,7 +966,9 @@ window.SPARFUCHS = {
    "datum": null,
    "symbol": null,
    "boerse": null,
-   "dividendeEcht": null
+   "dividendeEcht": null,
+   "kennzahlen": null,
+   "technik": null
   },
   {
    "name": "Vanguard FTSE All-World High Dividend",
@@ -889,7 +985,9 @@ window.SPARFUCHS = {
    "datum": null,
    "symbol": null,
    "boerse": null,
-   "dividendeEcht": null
+   "dividendeEcht": null,
+   "kennzahlen": null,
+   "technik": null
   },
   {
    "name": "iShares Nasdaq 100",
@@ -906,7 +1004,9 @@ window.SPARFUCHS = {
    "datum": null,
    "symbol": null,
    "boerse": null,
-   "dividendeEcht": null
+   "dividendeEcht": null,
+   "kennzahlen": null,
+   "technik": null
   },
   {
    "name": "iShares Core MSCI World",
@@ -921,16 +1021,16 @@ window.SPARFUCHS = {
    "datum": null,
    "symbol": null,
    "boerse": null,
-   "dividendeEcht": null
+   "dividendeEcht": null,
+   "kennzahlen": null,
+   "technik": null
   },
   {
    "name": "Vanguard FTSE All-World",
    "isin": "IE00B3RBWM25",
    "kuerzel": "VWRL · ETF",
    "art": "E",
-   "sorten": [
-    "div"
-   ],
+   "sorten": [],
    "text": "Ganze Welt, schüttet Dividende aus.",
    "beispielkurs": 135,
    "dividende": 1.6,
@@ -938,7 +1038,9 @@ window.SPARFUCHS = {
    "datum": null,
    "symbol": null,
    "boerse": null,
-   "dividendeEcht": null
+   "dividendeEcht": null,
+   "kennzahlen": null,
+   "technik": null
   }
  ]
 };
