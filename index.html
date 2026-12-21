@@ -59,6 +59,8 @@ select{font:inherit;font-size:16px;min-height:44px;border-radius:12px;border:2px
 .calc{border-top:1px dashed var(--line);padding-top:8px;font-size:15px}
 .calc b{color:var(--emd)}
 .why{font-size:14px;color:var(--mut);margin:6px 0 0}
+.ts{display:flex;align-items:center;gap:8px;margin-top:8px;font-size:15px}.ts b{font-size:18px}.amp{width:14px;height:14px;border-radius:50%;flex:none;border:1px solid var(--line)}.amp.g{background:#16a34a}.amp.y{background:#eab308}.amp.r{background:#dc2626}
+.tsd summary{min-height:36px;font-size:14px;color:var(--emd)}.tsd{margin-top:4px;padding:0 10px;background:transparent}.bar{display:grid;grid-template-columns:1fr auto;gap:2px 10px;font-size:14px;margin:4px 0 8px}.bar i{grid-column:1/-1;height:6px;border-radius:3px;background:var(--line);overflow:hidden}.bar i span{display:block;height:100%;background:var(--em)}
 .kz{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:4px 12px;margin:8px 0 0;font-size:14px}.kz div{display:flex;justify-content:space-between;gap:6px;border-bottom:1px dotted var(--line)}.kz dt{color:var(--mut)}.kz dd{margin:0;font-weight:600}
 .star{border:0;background:transparent;font-size:26px;min-width:44px;min-height:44px;color:var(--mut);line-height:1}
 .star[aria-pressed=true]{color:#e0a100}
@@ -97,7 +99,7 @@ footer{color:var(--mut);font-size:13px;text-align:center;padding:10px 16px 30px}
 
   <div class="sortrow">
     <div class="count" id="count" aria-live="polite"></div>
-    <label><span class="meta">Sortieren: </span><select id="sort"><option value="p">Günstigste zuerst</option><option value="d">Höchste Dividende zuerst</option><option value="k">Niedrigstes KGV zuerst</option><option value="w">Stärkstes Wachstum zuerst</option><option value="n">Name A bis Z</option></select></label>
+    <label><span class="meta">Sortieren: </span><select id="sort"><option value="p">Günstigste zuerst</option><option value="d">Höchste Dividende zuerst</option><option value="k">Niedrigstes KGV zuerst</option><option value="w">Stärkstes Wachstum zuerst</option><option value="t">Höchster Technik-Score zuerst</option><option value="n">Name A bis Z</option></select></label>
   </div>
   <section id="watch" hidden></section>
   <div class="list" id="list"></div>
@@ -115,6 +117,8 @@ footer{color:var(--mut);font-size:13px;text-align:center;padding:10px 16px 30px}
     <p><b>Ausschüttungsquote:</b> welcher Teil vom Gewinn als Dividende ausgezahlt wird. Über 100 % zahlt die Firma mehr aus, als sie verdient, das geht nicht ewig gut.</p>
     <p><b>Burggraben:</b> ein Vorsprung, den Konkurrenten schwer einholen, z. B. eine starke Marke oder ein Netz. Messen kann man das nicht direkt. Sparfuchs zeigt deshalb nur einen <i>Hinweis</i>: operative Marge (Gewinn vom Umsatz vor Zinsen und Steuern) und Eigenkapitalrendite (Gewinn im Verhältnis zum Geld der Eigentümer). Sind beide dauerhaft hoch, kann das auf einen Burggraben hindeuten.</p>
     <p><b>Handel pro Tag:</b> für wie viel Geld die Aktie im Schnitt täglich gehandelt wird. Viel Handel heißt meist: Du kannst leicht und zu einem fairen Preis kaufen und verkaufen. Echte Markttiefe (das Orderbuch mit allen Kauf- und Verkaufsaufträgen) gibt es leider nicht kostenlos.</p>
+    <p><b>Technik-Score:</b> 0 bis 100 Punkte, nur aus dem Kursverlauf berechnet. Trend bis 30 Punkte (Kurs über dem Durchschnitt der letzten 20, 50 und 200 Tage, je 10). Momentum bis 20 (Kurs höher als vor 3, 5, 10 und 20 Tagen, je 5). Handelsvolumen bis 20 (in den letzten 5 Tagen mehr Handel als üblich, während der Kurs steigt). Frühe Trendwende bis 15 (MACD kreuzt nach oben: 8, Kurs steigt über den 50-Tage-Durchschnitt: 7). Lage in der 52-Wochen-Spanne bis 15 (nahe am Jahreshoch gibt mehr Punkte). Ab 80 Punkten grün, 65 bis 79 gelb, darunter rot. Der Score beschreibt nur, wie sich der Kurs bisher bewegt hat. Er sagt nichts über die Zukunft und ist keine Kaufempfehlung.</p>
+    <p><b>RSI14:</b> zeigt, wie stark der Kurs in den letzten 14 Tagen gestiegen oder gefallen ist (0 bis 100). Über 70 gilt als „heißgelaufen“, unter 30 als „stark gefallen“. <b>ATR:</b> wie weit der Kurs an einem normalen Tag schwankt, in Prozent. <b>Relative Stärke:</b> wie viel besser oder schlechter der Wert in 3 Monaten gelaufen ist als ein Welt-ETF (MSCI World).</p>
     <p><b>So vergibt Sparfuchs die Schilder:</b> <span id="regeln"></span></p>
     <p><b>Sparplan:</b> du zahlst jeden Monat einen festen Betrag ein, zum Beispiel 25 €. Bei vielen Banken kaufst du dann auch Bruchstücke, also z. B. 0,2 einer teuren Aktie.</p>
   </details>
@@ -128,7 +132,15 @@ footer{color:var(--mut);font-size:13px;text-align:center;padding:10px 16px 30px}
 {
 const DATEN=window.SPARFUCHS||{stand:null,werte:[]};
 // n Name, i ISIN, k Kürzel, a A=Aktie E=ETF, p Kurs €, echt = echter Tageskurs, t Kursdatum, d Dividendenrendite %, s Sorten: div ari wachs, w Kurztext
-const D=DATEN.werte.map(x=>({n:x.name,i:x.isin,k:x.kuerzel,a:x.art,p:x.kurs||x.beispielkurs,echt:!!x.kurs,t:x.datum,d:x.dividendeEcht??x.dividende,s:x.sorten,w:x.text,z:x.kennzahlen||{}}));
+const D=DATEN.werte.map(x=>({n:x.name,i:x.isin,k:x.kuerzel,a:x.art,p:x.kurs||x.beispielkurs,echt:!!x.kurs,t:x.datum,d:x.dividendeEcht??x.dividende,s:[...x.sorten,...(x.technik?.punkte>=80?["tech"]:[])],w:x.text,z:x.kennzahlen||{},tc:x.technik}));
+function technikHtml(t){
+  if(!t)return "";
+  const a=t.punkte>=80?["g","Starkes technisches Bild"]:t.punkte>=65?["y","Gemischtes technisches Bild"]:["r","Schwaches technisches Bild"];
+  const teile=[["Trend (EMA20, SMA50, EMA200)",t.teile.trend,30],["Momentum (3, 5, 10, 20 Tage)",t.teile.momentum,20],["Handelsvolumen",t.teile.volumen,20],["Frühe Trendwende",t.teile.wende,15],["Lage in der 52-Wochen-Spanne",t.teile.spanne,15]];
+  const info=[["RSI14",t.rsi14,v=>zahl(v,0)],["ATR pro Tag",t.atrProzent,v=>zahl(v)+" %"],["Rel. Stärke 3 M.",t.relStaerke3M,pz],["Lage 52 Wochen",t.lage52,v=>v+" %"]].filter(x=>x[1]!=null);
+  return `<div class="ts"><span class="amp ${a[0]}" aria-hidden="true"></span><span>Technik-Score <b>${t.punkte}</b>/100 · ${a[1]}</span></div>
+  <details class="tsd"><summary>So setzt sich der Score zusammen</summary>${teile.map(([l,p,m])=>`<div class="bar"><span>${l}</span><b>${p}/${m}</b><i><span style="width:${p/m*100}%"></span></i></div>`).join("")}<dl class="kz">${info.map(([l,v,fn])=>`<div><dt>${l}</dt><dd>${fn(v)}</dd></div>`).join("")}</dl></details>`;
+}
 const R=Object.assign({dividendeAb:3,umsatzWachstumAb:15,burggrabenMargeAb:20,burggrabenRenditeAb:15},DATEN.regeln);
 const zahl=(v,nk=1)=>v.toLocaleString("de-DE",{maximumFractionDigits:nk});
 const pz=v=>(v>0?"+":"")+zahl(v)+" %";
@@ -138,7 +150,7 @@ function kennzahlenHtml(z){
   return f.length?`<dl class="kz">${f.map(([l,v,fn])=>`<div><dt>${l}</dt><dd>${fn(v)}</dd></div>`).join("")}</dl>`:"";
 }
 const tag=s=>s?new Date(s).toLocaleDateString("de-DE",{day:"2-digit",month:"2-digit",year:"numeric"}):"";
-const SORTEN=[["div","Dividende ab 3 %"],["ari","Dividenden-Aristokraten"],["wachs","Wachstum (mögliche Tenbagger)"],["moat","Burggraben-Hinweis"]];
+const SORTEN=[["div","Dividende ab 3 %"],["ari","Dividenden-Aristokraten"],["wachs","Wachstum (mögliche Tenbagger)"],["moat","Burggraben-Hinweis"],["tech","Technik-Score ab 80"]];
 const ARTEN=[["alle","Alles"],["A","Nur Aktien"],["E","Nur ETFs"]];
 const QUICK=[5,10,25,50,100];
 const $=i=>document.getElementById(i);
@@ -163,7 +175,7 @@ function render(){
   const unter=r.filter(x=>x.p<=b);
   if(!S.teuer)r=unter;
   const oben=(v,auf)=>v==null?Infinity:auf?v:-v;
-  r.sort((x,y)=>S.sort=="d"?y.d-x.d||x.p-y.p:S.sort=="n"?x.n.localeCompare(y.n,"de"):S.sort=="k"?oben(x.z.kgv,1)-oben(y.z.kgv,1)||x.p-y.p:S.sort=="w"?oben(x.z.umsatzWachstum)-oben(y.z.umsatzWachstum)||x.p-y.p:x.p-y.p);
+  r.sort((x,y)=>S.sort=="d"?y.d-x.d||x.p-y.p:S.sort=="n"?x.n.localeCompare(y.n,"de"):S.sort=="k"?oben(x.z.kgv,1)-oben(y.z.kgv,1)||x.p-y.p:S.sort=="w"?oben(x.z.umsatzWachstum)-oben(y.z.umsatzWachstum)||x.p-y.p:S.sort=="t"?oben(x.tc?.punkte)-oben(y.tc?.punkte)||x.p-y.p:x.p-y.p);
   const W=D.filter(x=>S.fav.includes(x.n)),w=$("watch");w.hidden=!S.nurFav;
   if(S.nurFav)w.innerHTML=`<h3>Meine Watchlist (${W.length})</h3>`+(W.length?W.map(x=>`<div class="wl"><div><b>${esc(x.n)}</b><span class="meta">ISIN ${x.i} · ${eur(x.p)}</span></div><button class="del" data-del="${esc(x.n)}" aria-label="${esc(x.n)} löschen">Löschen</button></div>`).join(""):`<p class="meta">Noch leer. Tippe bei einem Treffer auf den Stern ☆, um ihn hier zu speichern.</p>`);
   $("count").textContent=S.teuer?`${r.length} Treffer (${unter.length} bis ${eur(b)})`:`${r.length} Treffer bis ${eur(b)}`;
@@ -176,7 +188,7 @@ function render(){
     const div=x.d>0?` Dividende ca. <b>${x.d.toLocaleString("de-DE")} %</b> im Jahr, also etwa ${eur(Math.round(anteil*x.d)/100)} auf diesen Betrag.`:" Zahlt keine oder kaum Dividende.";
     return `<article class="card"><div class="c1"><div><div class="nm">${esc(x.n)}</div><div class="meta">${esc(x.k)}</div><button class="isin" data-c="${x.i}" aria-label="ISIN ${x.i} kopieren">ISIN ${x.i} <span>kopieren</span></button></div><div class="pr">${eur(x.p)}<small>${x.echt?"Kurs vom "+tag(x.t):"Beispielkurs"}</small></div></div>
     <div class="c2"><div class="tags">${tags}</div><button class="star" data-f="${esc(x.n)}" aria-pressed="${fav}" aria-label="${fav?"Von Watchlist nehmen":"Auf Watchlist"}">${fav?"★":"☆"}</button></div>
-    <div class="calc">${kauf}${div}</div>${kennzahlenHtml(x.z)}<p class="why">${esc(x.w)}</p></article>`}).join("");
+    <div class="calc">${kauf}${div}</div>${technikHtml(x.tc)}${kennzahlenHtml(x.z)}<p class="why">${esc(x.w)}</p></article>`}).join("");
 }
 document.addEventListener("click",e=>{
   const t=e.target.closest("button");if(!t)return;

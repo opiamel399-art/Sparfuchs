@@ -26,7 +26,8 @@ window.SPARFUCHS = {
    "symbol": null,
    "boerse": null,
    "dividendeEcht": null,
-   "kennzahlen": null
+   "kennzahlen": null,
+   "technik": null
   },
   {
    "name": "Lloyds Banking",
@@ -44,7 +45,8 @@ window.SPARFUCHS = {
    "symbol": null,
    "boerse": null,
    "dividendeEcht": null,
-   "kennzahlen": null
+   "kennzahlen": null,
+   "technik": null
   },
   {
    "name": "Plug Power",
@@ -62,7 +64,8 @@ window.SPARFUCHS = {
    "symbol": null,
    "boerse": null,
    "dividendeEcht": null,
-   "kennzahlen": null
+   "kennzahlen": null,
+   "technik": null
   },
   {
    "name": "Glencore",
@@ -80,7 +83,8 @@ window.SPARFUCHS = {
    "symbol": null,
    "boerse": null,
    "dividendeEcht": null,
-   "kennzahlen": null
+   "kennzahlen": null,
+   "technik": null
   },
   {
    "name": "Barclays",
@@ -96,7 +100,8 @@ window.SPARFUCHS = {
    "symbol": null,
    "boerse": null,
    "dividendeEcht": null,
-   "kennzahlen": null
+   "kennzahlen": null,
+   "technik": null
   },
   {
    "name": "Telefónica",
@@ -114,7 +119,8 @@ window.SPARFUCHS = {
    "symbol": null,
    "boerse": null,
    "dividendeEcht": null,
-   "kennzahlen": null
+   "kennzahlen": null,
+   "technik": null
   },
   {
    "name": "Nokia",
@@ -130,7 +136,8 @@ window.SPARFUCHS = {
    "symbol": null,
    "boerse": null,
    "dividendeEcht": null,
-   "kennzahlen": null
+   "kennzahlen": null,
+   "technik": null
   },
   {
    "name": "BP",
@@ -148,7 +155,8 @@ window.SPARFUCHS = {
    "symbol": null,
    "boerse": null,
    "dividendeEcht": null,
-   "kennzahlen": null
+   "kennzahlen": null,
+   "technik": null
   },
   {
    "name": "Intesa Sanpaolo",
@@ -166,7 +174,8 @@ window.SPARFUCHS = {
    "symbol": null,
    "boerse": null,
    "dividendeEcht": null,
-   "kennzahlen": null
+   "kennzahlen": null,
+   "technik": null
   },
   {
    "name": "Snam",
@@ -184,7 +193,8 @@ window.SPARFUCHS = {
    "symbol": null,
    "boerse": null,
    "dividendeEcht": null,
-   "kennzahlen": null
+   "kennzahlen": null,
+   "technik": null
   },
   {
    "name": "ProSiebenSat.1",
@@ -200,7 +210,8 @@ window.SPARFUCHS = {
    "symbol": null,
    "boerse": null,
    "dividendeEcht": null,
-   "kennzahlen": null
+   "kennzahlen": null,
+   "technik": null
   },
   {
    "name": "Lufthansa",
@@ -218,7 +229,8 @@ window.SPARFUCHS = {
    "symbol": null,
    "boerse": null,
    "dividendeEcht": null,
-   "kennzahlen": null
+   "kennzahlen": null,
+   "technik": null
   },
   {
    "name": "Enel",
@@ -236,7 +248,8 @@ window.SPARFUCHS = {
    "symbol": null,
    "boerse": null,
    "dividendeEcht": null,
-   "kennzahlen": null
+   "kennzahlen": null,
+   "technik": null
   },
   {
    "name": "Banco Santander",
@@ -254,7 +267,8 @@ window.SPARFUCHS = {
    "symbol": null,
    "boerse": null,
    "dividendeEcht": null,
-   "kennzahlen": null
+   "kennzahlen": null,
+   "technik": null
   },
   {
    "name": "Ericsson",
@@ -272,7 +286,8 @@ window.SPARFUCHS = {
    "symbol": null,
    "boerse": null,
    "dividendeEcht": null,
-   "kennzahlen": null
+   "kennzahlen": null,
+   "technik": null
   },
   {
    "name": "Ford",
@@ -290,7 +305,8 @@ window.SPARFUCHS = {
    "symbol": null,
    "boerse": null,
    "dividendeEcht": null,
-   "kennzahlen": null
+   "kennzahlen": null,
+   "technik": null
   },
   {
    "name": "SoFi Technologies",
@@ -308,7 +324,8 @@ window.SPARFUCHS = {
    "symbol": null,
    "boerse": null,
    "dividendeEcht": null,
-   "kennzahlen": null
+   "kennzahlen": null,
+   "technik": null
   },
   {
    "name": "Nu Holdings",
@@ -326,7 +343,8 @@ window.SPARFUCHS = {
    "symbol": null,
    "boerse": null,
    "dividendeEcht": null,
-   "kennzahlen": null
+   "kennzahlen": null,
+   "technik": null
   },
   {
    "name": "E.ON",
@@ -344,7 +362,8 @@ window.SPARFUCHS = {
    "symbol": null,
    "boerse": null,
    "dividendeEcht": null,
-   "kennzahlen": null
+   "kennzahlen": null,
+   "technik": null
   },
   {
    "name": "Iberdrola",
@@ -362,7 +381,8 @@ window.SPARFUCHS = {
    "symbol": null,
    "boerse": null,
    "dividendeEcht": null,
-   "kennzahlen": null
+   "kennzahlen": null,
+   "technik": null
   },
   {
    "name": "Pfizer",
@@ -380,7 +400,8 @@ window.SPARFUCHS = {
    "symbol": null,
    "boerse": null,
    "dividendeEcht": null,
-   "kennzahlen": null
+   "kennzahlen": null,
+   "technik": null
   },
   {
    "name": "Rocket Lab",
@@ -398,7 +419,8 @@ window.SPARFUCHS = {
    "symbol": null,
    "boerse": null,
    "dividendeEcht": null,
-   "kennzahlen": null
+   "kennzahlen": null,
+   "technik": null
   },
   {
    "name": "Deutsche Telekom",
@@ -416,7 +438,8 @@ window.SPARFUCHS = {
    "symbol": null,
    "boerse": null,
    "dividendeEcht": null,
-   "kennzahlen": null
+   "kennzahlen": null,
+   "technik": null
   },
   {
    "name": "Hims & Hers",
@@ -434,7 +457,8 @@ window.SPARFUCHS = {
    "symbol": null,
    "boerse": null,
    "dividendeEcht": null,
-   "kennzahlen": null
+   "kennzahlen": null,
+   "technik": null
   },
   {
    "name": "Verizon",
@@ -452,7 +476,8 @@ window.SPARFUCHS = {
    "symbol": null,
    "boerse": null,
    "dividendeEcht": null,
-   "kennzahlen": null
+   "kennzahlen": null,
+   "technik": null
   },
   {
    "name": "Realty Income",
@@ -471,7 +496,8 @@ window.SPARFUCHS = {
    "symbol": null,
    "boerse": null,
    "dividendeEcht": null,
-   "kennzahlen": null
+   "kennzahlen": null,
+   "technik": null
   },
   {
    "name": "Coca-Cola",
@@ -489,7 +515,8 @@ window.SPARFUCHS = {
    "symbol": null,
    "boerse": null,
    "dividendeEcht": null,
-   "kennzahlen": null
+   "kennzahlen": null,
+   "technik": null
   },
   {
    "name": "Palantir",
@@ -507,7 +534,8 @@ window.SPARFUCHS = {
    "symbol": null,
    "boerse": null,
    "dividendeEcht": null,
-   "kennzahlen": null
+   "kennzahlen": null,
+   "technik": null
   },
   {
    "name": "Altria",
@@ -525,7 +553,8 @@ window.SPARFUCHS = {
    "symbol": null,
    "boerse": null,
    "dividendeEcht": null,
-   "kennzahlen": null
+   "kennzahlen": null,
+   "technik": null
   },
   {
    "name": "Kimberly-Clark",
@@ -544,7 +573,8 @@ window.SPARFUCHS = {
    "symbol": null,
    "boerse": null,
    "dividendeEcht": null,
-   "kennzahlen": null
+   "kennzahlen": null,
+   "technik": null
   },
   {
    "name": "PepsiCo",
@@ -563,7 +593,8 @@ window.SPARFUCHS = {
    "symbol": null,
    "boerse": null,
    "dividendeEcht": null,
-   "kennzahlen": null
+   "kennzahlen": null,
+   "technik": null
   },
   {
    "name": "Procter & Gamble",
@@ -581,7 +612,8 @@ window.SPARFUCHS = {
    "symbol": null,
    "boerse": null,
    "dividendeEcht": null,
-   "kennzahlen": null
+   "kennzahlen": null,
+   "technik": null
   },
   {
    "name": "Johnson & Johnson",
@@ -600,7 +632,8 @@ window.SPARFUCHS = {
    "symbol": null,
    "boerse": null,
    "dividendeEcht": null,
-   "kennzahlen": null
+   "kennzahlen": null,
+   "technik": null
   },
   {
    "name": "Chevron",
@@ -619,7 +652,8 @@ window.SPARFUCHS = {
    "symbol": null,
    "boerse": null,
    "dividendeEcht": null,
-   "kennzahlen": null
+   "kennzahlen": null,
+   "technik": null
   },
   {
    "name": "AbbVie",
@@ -638,7 +672,8 @@ window.SPARFUCHS = {
    "symbol": null,
    "boerse": null,
    "dividendeEcht": null,
-   "kennzahlen": null
+   "kennzahlen": null,
+   "technik": null
   },
   {
    "name": "Fuchs SE",
@@ -656,7 +691,8 @@ window.SPARFUCHS = {
    "symbol": null,
    "boerse": null,
    "dividendeEcht": null,
-   "kennzahlen": null
+   "kennzahlen": null,
+   "technik": null
   },
   {
    "name": "Allianz",
@@ -674,7 +710,8 @@ window.SPARFUCHS = {
    "symbol": null,
    "boerse": null,
    "dividendeEcht": null,
-   "kennzahlen": null
+   "kennzahlen": null,
+   "technik": null
   },
   {
    "name": "Münchener Rück",
@@ -692,7 +729,8 @@ window.SPARFUCHS = {
    "symbol": null,
    "boerse": null,
    "dividendeEcht": null,
-   "kennzahlen": null
+   "kennzahlen": null,
+   "technik": null
   },
   {
    "name": "Walmart",
@@ -710,7 +748,8 @@ window.SPARFUCHS = {
    "symbol": null,
    "boerse": null,
    "dividendeEcht": null,
-   "kennzahlen": null
+   "kennzahlen": null,
+   "technik": null
   },
   {
    "name": "McDonald's",
@@ -728,7 +767,8 @@ window.SPARFUCHS = {
    "symbol": null,
    "boerse": null,
    "dividendeEcht": null,
-   "kennzahlen": null
+   "kennzahlen": null,
+   "technik": null
   },
   {
    "name": "Invesco FTSE All-World",
@@ -744,7 +784,8 @@ window.SPARFUCHS = {
    "symbol": null,
    "boerse": null,
    "dividendeEcht": null,
-   "kennzahlen": null
+   "kennzahlen": null,
+   "technik": null
   },
   {
    "name": "iShares Global Clean Energy",
@@ -762,7 +803,8 @@ window.SPARFUCHS = {
    "symbol": null,
    "boerse": null,
    "dividendeEcht": null,
-   "kennzahlen": null
+   "kennzahlen": null,
+   "technik": null
   },
   {
    "name": "Fidelity Global Quality Income",
@@ -778,7 +820,8 @@ window.SPARFUCHS = {
    "symbol": null,
    "boerse": null,
    "dividendeEcht": null,
-   "kennzahlen": null
+   "kennzahlen": null,
+   "technik": null
   },
   {
    "name": "iShares UK Dividend",
@@ -796,7 +839,8 @@ window.SPARFUCHS = {
    "symbol": null,
    "boerse": null,
    "dividendeEcht": null,
-   "kennzahlen": null
+   "kennzahlen": null,
+   "technik": null
   },
   {
    "name": "Scalable MSCI AC World",
@@ -812,7 +856,8 @@ window.SPARFUCHS = {
    "symbol": null,
    "boerse": null,
    "dividendeEcht": null,
-   "kennzahlen": null
+   "kennzahlen": null,
+   "technik": null
   },
   {
    "name": "Amundi Prime All Country World",
@@ -828,7 +873,8 @@ window.SPARFUCHS = {
    "symbol": null,
    "boerse": null,
    "dividendeEcht": null,
-   "kennzahlen": null
+   "kennzahlen": null,
+   "technik": null
   },
   {
    "name": "Global X SuperDividend",
@@ -846,7 +892,8 @@ window.SPARFUCHS = {
    "symbol": null,
    "boerse": null,
    "dividendeEcht": null,
-   "kennzahlen": null
+   "kennzahlen": null,
+   "technik": null
   },
   {
    "name": "SPDR S&P Euro Dividend Aristocrats",
@@ -865,7 +912,8 @@ window.SPARFUCHS = {
    "symbol": null,
    "boerse": null,
    "dividendeEcht": null,
-   "kennzahlen": null
+   "kennzahlen": null,
+   "technik": null
   },
   {
    "name": "iShares STOXX Global Select Dividend 100",
@@ -883,7 +931,8 @@ window.SPARFUCHS = {
    "symbol": null,
    "boerse": null,
    "dividendeEcht": null,
-   "kennzahlen": null
+   "kennzahlen": null,
+   "technik": null
   },
   {
    "name": "SPDR MSCI World",
@@ -899,7 +948,8 @@ window.SPARFUCHS = {
    "symbol": null,
    "boerse": null,
    "dividendeEcht": null,
-   "kennzahlen": null
+   "kennzahlen": null,
+   "technik": null
   },
   {
    "name": "SPDR S&P US Dividend Aristocrats",
@@ -917,7 +967,8 @@ window.SPARFUCHS = {
    "symbol": null,
    "boerse": null,
    "dividendeEcht": null,
-   "kennzahlen": null
+   "kennzahlen": null,
+   "technik": null
   },
   {
    "name": "Vanguard FTSE All-World High Dividend",
@@ -935,7 +986,8 @@ window.SPARFUCHS = {
    "symbol": null,
    "boerse": null,
    "dividendeEcht": null,
-   "kennzahlen": null
+   "kennzahlen": null,
+   "technik": null
   },
   {
    "name": "iShares Nasdaq 100",
@@ -953,7 +1005,8 @@ window.SPARFUCHS = {
    "symbol": null,
    "boerse": null,
    "dividendeEcht": null,
-   "kennzahlen": null
+   "kennzahlen": null,
+   "technik": null
   },
   {
    "name": "iShares Core MSCI World",
@@ -969,7 +1022,8 @@ window.SPARFUCHS = {
    "symbol": null,
    "boerse": null,
    "dividendeEcht": null,
-   "kennzahlen": null
+   "kennzahlen": null,
+   "technik": null
   },
   {
    "name": "Vanguard FTSE All-World",
@@ -985,7 +1039,8 @@ window.SPARFUCHS = {
    "symbol": null,
    "boerse": null,
    "dividendeEcht": null,
-   "kennzahlen": null
+   "kennzahlen": null,
+   "technik": null
   }
  ]
 };

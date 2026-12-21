@@ -11,6 +11,7 @@
 //          node scripts/kurse-holen.mjs --offline  (nur daten.js neu bauen, ohne Internet)
 
 import { readFile, writeFile } from "node:fs/promises";
+import { technikScore, rendite as renditeN } from "./technik.mjs";
 
 const WERTE = new URL("../data/werte.json", import.meta.url);
 const DATEN = new URL("../data/daten.js", import.meta.url);
@@ -20,6 +21,7 @@ const UA = { "User-Agent": "Mozilla/5.0 (compatible; Sparfuchs/1.0)", Accept: "a
 
 // Börsen, deren Euro-Kurs wir bevorzugen (Yahoo-Kürzel der Börse), in dieser Reihenfolge.
 const EURO_BOERSEN = ["GER", "MIL", "MCE", "PAR", "AMS", "HEL", "BRU", "LIS", "VIE", "FRA", "STU", "MUN", "BER", "DUS", "HAM", "EBS"];
+const WELT_ETF = "EUNL.DE"; // iShares Core MSCI World in Euro, Vergleich für die Relative Stärke
 const MAX_ALTER_TAGE = 10; // ältere Kurse gelten als veraltet
 
 // Feste Regeln für die Schilder. „Aristokraten“ und „Wachstum“ bleiben von Hand in data/werte.json.
@@ -55,10 +57,23 @@ async function suche(isin) {
   return (j?.quotes || []).filter(q => q.symbol && ["EQUITY", "ETF", "MUTUALFUND"].includes(q.quoteType));
 }
 
+// Tageskurse ohne Lücken (Yahoo liefert an manchen Tagen null)
+function reihe(q) {
+  const t = { close: [], high: [], low: [], volume: [] };
+  (q.close || []).forEach((c, i) => {
+    if (!(c > 0)) return;
+    t.close.push(c);
+    t.high.push(q.high?.[i] > 0 ? q.high[i] : c);
+    t.low.push(q.low?.[i] > 0 ? q.low[i] : c);
+    t.volume.push(q.volume?.[i] || 0);
+  });
+  return t;
+}
+
 const chartCache = new Map();
 async function chart(symbol) {
   if (chartCache.has(symbol)) return chartCache.get(symbol);
-  const j = await holeJson(`https://query1.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(symbol)}?range=1y&interval=1d&events=div`);
+  const j = await holeJson(`https://query1.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(symbol)}?range=2y&interval=1d&events=div`);
   const r = j?.chart?.result?.[0];
   const m = r?.meta;
   const out = m && m.regularMarketPrice > 0 ? {
@@ -69,6 +84,7 @@ async function chart(symbol) {
     boerse: m.fullExchangeName || m.exchangeName || "",
     dividenden: Object.values(r.events?.dividends || {}),
     umsaetze: (r.indicators?.quote?.[0]?.volume || []).map((v, i) => v * (r.indicators.quote[0].close?.[i] || 0)).filter(x => x > 0),
+    reihe: reihe(r.indicators?.quote?.[0] || {}),
   } : null;
   chartCache.set(symbol, out);
   await pause(250);
@@ -160,13 +176,17 @@ async function holeWert(w) {
   }
 
   // 3. Handel pro Tag: Durchschnitt der letzten 60 Handelstage, an der Börse mit dem meisten Handel.
-  let handel = null;
+  let handel = null, liquide = preis;
   for (const c of [preis, treffer[0] && await chart(treffer[0].symbol)]) {
     if (!frisch(c) || c.umsaetze.length < 20) continue;
     const letzte = c.umsaetze.slice(-60);
     const eur = await inEuro(letzte.reduce((s, x) => s + x, 0) / letzte.length, c.waehrung);
-    if (eur && (!handel || eur > handel)) handel = eur;
+    if (eur && (!handel || eur > handel)) { handel = eur; liquide = c; }
   }
+
+  // Technik-Score an der Börse mit dem meisten Handel (dort sind Volumen und Kursverlauf am aussagekräftigsten).
+  const welt = await chart(WELT_ETF);
+  const technik = technikScore(liquide.reihe, welt ? renditeN(welt.reihe.close, 63) : null);
 
   // 4. Kennzahlen von FMP, nur für US-Aktien (Yahoo-Kürzel ohne Punkt = US-Börse).
   let kz = {};
@@ -176,6 +196,7 @@ async function holeWert(w) {
   }
 
   return {
+    technik,
     kennzahlen: { ...kz, handelMioProTag: handel ? Math.round(handel / 1e5) / 10 : null },
     kurs: Math.round(kursEur * (kursEur < 10 ? 1000 : 100)) / (kursEur < 10 ? 1000 : 100),
     datum: new Date(preis.zeit).toISOString().slice(0, 10),
@@ -215,7 +236,7 @@ const neu = [];
 
 for (const w of werte) {
   const vorher = alt.get(w.isin) || {};
-  const basis = { ...w, kurs: vorher.kurs ?? null, datum: vorher.datum ?? null, symbol: vorher.symbol ?? null, boerse: vorher.boerse ?? null, dividendeEcht: vorher.dividendeEcht ?? null, kennzahlen: vorher.kennzahlen ?? null };
+  const basis = { ...w, kurs: vorher.kurs ?? null, datum: vorher.datum ?? null, symbol: vorher.symbol ?? null, boerse: vorher.boerse ?? null, dividendeEcht: vorher.dividendeEcht ?? null, kennzahlen: vorher.kennzahlen ?? null, technik: vorher.technik ?? null };
   if (OFFLINE) { neu.push(mitSorten(basis)); continue; }
   try {
     const k = await holeWert(w);
@@ -223,7 +244,7 @@ for (const w of werte) {
     neu.push(mitSorten({ ...w, ...k }));
     ok++;
     const z = k.kennzahlen || {};
-    console.log(`✓ ${w.name.padEnd(40)} ${String(k.kurs).padStart(9)} €  ${k.symbol} (${k.boerse}, ${k.originalWaehrung})  Div ${k.dividendeEcht ?? "-"} %  Handel ${z.handelMioProTag ?? "-"} Mio €/Tag${"kgv" in z ? `  KGV ${z.kgv ?? "-"}  Mrd ${z.marktwertMrd ?? "-"}  Umsatz ${z.umsatzWachstum ?? "-"} %  Gewinn ${z.gewinnWachstum ?? "-"} %  Aussch. ${z.ausschuettung ?? "-"} %  Marge ${z.marge ?? "-"} %  EKR ${z.eigenkapitalRendite ?? "-"} %  Schulden/EK ${z.verschuldung ?? "-"}` : ""}`);
+    console.log(`✓ ${w.name.padEnd(40)} ${String(k.kurs).padStart(9)} €  ${k.symbol} (${k.boerse}, ${k.originalWaehrung})  Technik ${k.technik?.punkte ?? "-"} ${k.technik ? JSON.stringify(k.technik.teile).replace(/"/g, "") + ` RSI ${k.technik.rsi14} ATR ${k.technik.atrProzent} % RS ${k.technik.relStaerke3M}` : ""}  Div ${k.dividendeEcht ?? "-"} %  Handel ${z.handelMioProTag ?? "-"} Mio €/Tag${"kgv" in z ? `  KGV ${z.kgv ?? "-"}  Mrd ${z.marktwertMrd ?? "-"}  Umsatz ${z.umsatzWachstum ?? "-"} %  Gewinn ${z.gewinnWachstum ?? "-"} %  Aussch. ${z.ausschuettung ?? "-"} %  Marge ${z.marge ?? "-"} %  EKR ${z.eigenkapitalRendite ?? "-"} %  Schulden/EK ${z.verschuldung ?? "-"}` : ""}`);
   } catch (e) {
     neu.push(mitSorten(basis));
     fehler.push(`${w.name} (${w.isin}): ${e.message}`);
