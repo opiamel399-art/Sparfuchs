@@ -4,8 +4,7 @@ window.SPARFUCHS = {
  "stand": null,
  "quelle": "Yahoo Finance",
  "regeln": {
-  "dividendeAb": 3,
-  "umsatzWachstumAb": 15
+  "dividendeAb": 3
  },
  "werte": [
   {
@@ -49,7 +48,9 @@ window.SPARFUCHS = {
    "isin": "US72919P2020",
    "kuerzel": "PLUG · USA",
    "art": "A",
-   "sorten": [],
+   "sorten": [
+    "wachs"
+   ],
    "text": "Wasserstoff, sehr spekulativ, schwankt stark.",
    "beispielkurs": 2,
    "dividende": 0,
@@ -293,7 +294,9 @@ window.SPARFUCHS = {
    "isin": "US83406F1021",
    "kuerzel": "SOFI · USA",
    "art": "A",
-   "sorten": [],
+   "sorten": [
+    "wachs"
+   ],
    "text": "Online-Bank, wächst schnell, spekulativ.",
    "beispielkurs": 14,
    "dividende": 0,
@@ -309,7 +312,9 @@ window.SPARFUCHS = {
    "isin": "KYG6683N1034",
    "kuerzel": "NU · Brasilien",
    "art": "A",
-   "sorten": [],
+   "sorten": [
+    "wachs"
+   ],
    "text": "Handy-Bank in Südamerika, starkes Wachstum.",
    "beispielkurs": 12,
    "dividende": 0,
@@ -379,7 +384,9 @@ window.SPARFUCHS = {
    "isin": "US7731211089",
    "kuerzel": "RKLB · USA",
    "art": "A",
-   "sorten": [],
+   "sorten": [
+    "wachs"
+   ],
    "text": "Raketen und Satelliten, sehr spekulativ.",
    "beispielkurs": 65,
    "dividende": 0,
@@ -413,7 +420,9 @@ window.SPARFUCHS = {
    "isin": "US4330001060",
    "kuerzel": "HIMS · USA",
    "art": "A",
-   "sorten": [],
+   "sorten": [
+    "wachs"
+   ],
    "text": "Online-Gesundheit, schwankt stark.",
    "beispielkurs": 35,
    "dividende": 0,
@@ -484,7 +493,9 @@ window.SPARFUCHS = {
    "isin": "US69608A1088",
    "kuerzel": "PLTR · USA",
    "art": "A",
-   "sorten": [],
+   "sorten": [
+    "wachs"
+   ],
    "text": "Software und Datenanalyse, sehr hoch bewertet.",
    "beispielkurs": 130,
    "dividende": 0,

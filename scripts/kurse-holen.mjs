@@ -2,8 +2,8 @@
 // und schreibt sie nach data/daten.js (die App liest diese Datei).
 //
 // Quelle: Yahoo Finance (kostenlos, kein API-Schlüssel nötig).
-// Zusätzlich holt es Kennzahlen (KGV, Marktwert, Wachstum, Ausschüttungsquote) und
-// vergibt danach die Schilder „Dividende“ und „Wachstum“ nach festen Regeln (siehe REGELN).
+// Zusätzlich berechnet es das Handelsvolumen und vergibt das Schild „Dividende“
+// nach einer festen Regel (siehe REGELN).
 // Kurse werden in Euro umgerechnet, wenn ein Wert nur in Dollar, Pfund usw. gehandelt wird.
 // Fällt die Abfrage für einen Wert aus, bleibt sein letzter bekannter Kurs stehen.
 //
@@ -22,38 +22,17 @@ const UA = { "User-Agent": "Mozilla/5.0 (compatible; Sparfuchs/1.0)", Accept: "a
 const EURO_BOERSEN = ["GER", "MIL", "MCE", "PAR", "AMS", "HEL", "BRU", "LIS", "VIE", "FRA", "STU", "MUN", "BER", "DUS", "HAM", "EBS"];
 const MAX_ALTER_TAGE = 10; // ältere Kurse gelten als veraltet
 
-// Feste Regeln für die Schilder. Aristokraten und Wachstums-ETFs bleiben von Hand in data/werte.json.
+// Feste Regeln für die Schilder. „Aristokraten“ und „Wachstum“ bleiben von Hand in data/werte.json.
 export const REGELN = {
-  dividendeAb: 3,        // „Dividende“: Dividendenrendite der letzten 12 Monate mindestens 3 %
-  umsatzWachstumAb: 15,  // „Wachstum“ (nur Aktien): Umsatz mindestens 15 % über dem Vorjahresquartal
-  // „Burggraben-Hinweis“ (nur Aktien): dauerhaft hohe Margen und Kapitalrendite deuten auf einen Vorsprung hin.
-  // Das ist nur eine Annäherung, kein echter Beweis für einen Burggraben.
-  burggrabenMargeAb: 20, // operative Marge mindestens 20 %
-  burggrabenRenditeAb: 15, // Eigenkapitalrendite mindestens 15 %
+  dividendeAb: 3, // „Dividende“: Dividendenrendite der letzten 12 Monate mindestens 3 %
 };
 
 const pause = ms => new Promise(r => setTimeout(r, ms));
 
-// Für die Kennzahlen verlangt Yahoo ein Cookie und einen „Crumb“ (wie ein Browser).
-let sitzung = null;
-async function yahooSitzung() {
-  if (sitzung !== null) return sitzung;
-  sitzung = false;
-  try {
-    const r1 = await fetch("https://fc.yahoo.com/", { headers: UA, redirect: "manual" });
-    const cookie = r1.headers.getSetCookie().map(c => c.split(";")[0]).join("; ");
-    const r2 = await fetch("https://query1.finance.yahoo.com/v1/test/getcrumb", { headers: { ...UA, Cookie: cookie } });
-    const crumb = (await r2.text()).trim();
-    if (r2.ok && crumb && !crumb.includes("<") && crumb.length < 50) sitzung = { cookie, crumb };
-    else console.log(`Kein Crumb von Yahoo (HTTP ${r2.status}), Kennzahlen fehlen heute.`);
-  } catch (e) { console.log("Yahoo-Sitzung fehlgeschlagen:", e.message); }
-  return sitzung;
-}
-
-async function holeJson(url, versuche = 3, extraHeader = {}) {
+async function holeJson(url, versuche = 3) {
   for (let v = 1; v <= versuche; v++) {
     try {
-      const res = await fetch(url, { headers: { ...UA, ...extraHeader } });
+      const res = await fetch(url, { headers: UA });
       if (res.ok) return await res.json();
       if (res.status === 404) return null;
       if (v === versuche) throw new Error(`HTTP ${res.status}`);
@@ -82,39 +61,11 @@ async function chart(symbol) {
     zeit: (m.regularMarketTime || 0) * 1000,
     boerse: m.fullExchangeName || m.exchangeName || "",
     dividenden: Object.values(r.events?.dividends || {}),
+    umsaetze: (r.indicators?.quote?.[0]?.volume || []).map((v, i) => v * (r.indicators.quote[0].close?.[i] || 0)).filter(x => x > 0),
   } : null;
   chartCache.set(symbol, out);
   await pause(250);
   return out;
-}
-
-const roh = o => (o && typeof o.raw === "number" && isFinite(o.raw) ? o.raw : null);
-const prozent = x => (x === null ? null : Math.round(x * 1000) / 10);
-
-async function kennzahlen(symbol) {
-  const s = await yahooSitzung();
-  if (!s) return null;
-  const j = await holeJson(`https://query2.finance.yahoo.com/v10/finance/quoteSummary/${encodeURIComponent(symbol)}?modules=summaryDetail,financialData,price&crumb=${encodeURIComponent(s.crumb)}`, 2, { Cookie: s.cookie });
-  const r = j?.quoteSummary?.result?.[0];
-  await pause(250);
-  if (!r) return null;
-  const sd = r.summaryDetail || {}, fd = r.financialData || {}, pr = r.price || {};
-  const kgv = roh(sd.trailingPE);
-  const vol = roh(sd.averageVolume), px = roh(pr.regularMarketPrice);
-  const handelEur = vol && px ? await inEuro(vol * px, pr.currency) : null;
-  const ekr = roh(fd.returnOnEquity);
-  let marktwert = roh(pr.marketCap);
-  if (marktwert) marktwert = await inEuro(marktwert, pr.currency === "GBp" ? "GBP" : pr.currency); // Marktwert steht in Pfund, nicht Pence
-  return {
-    kgv: kgv && kgv > 0 && kgv < 1000 ? Math.round(kgv * 10) / 10 : null,
-    marktwertMrd: marktwert ? Math.round(marktwert / 1e8) / 10 : null,
-    umsatzWachstum: prozent(roh(fd.revenueGrowth)),
-    gewinnWachstum: prozent(roh(fd.earningsGrowth)),
-    ausschuettung: prozent(roh(sd.payoutRatio)),
-    marge: prozent(roh(fd.operatingMargins)),
-    eigenkapitalRendite: ekr !== null && Math.abs(ekr) < 5 ? prozent(ekr) : null, // > 500 % ist meist ein Datenfehler
-    handelMioProTag: handelEur ? Math.round(handelEur / 1e5) / 10 : null,
-  };
 }
 
 const frisch = c => c && Date.now() - c.zeit < MAX_ALTER_TAGE * 864e5;
@@ -171,15 +122,17 @@ async function holeWert(w) {
     if (frisch(heim)) div = rendite(heim);
   }
 
-  // 3. Kennzahlen (nur Aktien), von der Heimatbörse.
-  let kz = null;
-  if (w.art === "A") {
-    try { kz = await kennzahlen(treffer[0]?.symbol || preis.symbol); }
-    catch (e) { console.log(`  Kennzahlen ${w.name}: ${e.message}`); }
+  // 3. Handel pro Tag: Durchschnitt der letzten 60 Handelstage, an der Börse mit dem meisten Handel.
+  let handel = null;
+  for (const c of [preis, treffer[0] && await chart(treffer[0].symbol)]) {
+    if (!frisch(c) || c.umsaetze.length < 20) continue;
+    const letzte = c.umsaetze.slice(-60);
+    const eur = await inEuro(letzte.reduce((s, x) => s + x, 0) / letzte.length, c.waehrung);
+    if (eur && (!handel || eur > handel)) handel = eur;
   }
 
   return {
-    kennzahlen: kz,
+    kennzahlen: { handelMioProTag: handel ? Math.round(handel / 1e5) / 10 : null },
     kurs: Math.round(kursEur * (kursEur < 10 ? 1000 : 100)) / (kursEur < 10 ? 1000 : 100),
     datum: new Date(preis.zeit).toISOString().slice(0, 10),
     symbol: preis.symbol,
@@ -189,16 +142,13 @@ async function holeWert(w) {
   };
 }
 
-// Schilder vergeben: „ari“ und ETF-„wachs“ kommen von Hand aus werte.json, der Rest nach REGELN.
+// Schilder vergeben: „ari“ und „wachs“ kommen von Hand aus werte.json, „div“ nach REGELN.
 function mitSorten(x) {
-  const hand = x.sorten.filter(s => s === "ari" || (s === "wachs" && x.art === "E"));
+  const hand = x.sorten.filter(s => s === "ari" || s === "wachs");
   const div = x.dividendeEcht ?? x.dividende ?? 0;
   const s = new Set(hand);
   if (div >= REGELN.dividendeAb) s.add("div");
-  if (x.art === "A" && (x.kennzahlen?.umsatzWachstum ?? -Infinity) >= REGELN.umsatzWachstumAb) s.add("wachs");
-  const k = x.kennzahlen || {};
-  if (x.art === "A" && (k.marge ?? -Infinity) >= REGELN.burggrabenMargeAb && (k.eigenkapitalRendite ?? -Infinity) >= REGELN.burggrabenRenditeAb) s.add("moat");
-  return { ...x, sorten: ["div", "ari", "wachs", "moat"].filter(z => s.has(z)) };
+  return { ...x, sorten: ["div", "ari", "wachs"].filter(z => s.has(z)) };
 }
 
 async function alteDaten() {
@@ -220,11 +170,10 @@ for (const w of werte) {
   if (OFFLINE) { neu.push(mitSorten(basis)); continue; }
   try {
     const k = await holeWert(w);
-    if (!k.kennzahlen) k.kennzahlen = basis.kennzahlen; // gestern bekannte Kennzahlen behalten
     neu.push(mitSorten({ ...w, ...k }));
     ok++;
     const z = k.kennzahlen || {};
-    console.log(`✓ ${w.name.padEnd(40)} ${String(k.kurs).padStart(9)} €  ${k.symbol} (${k.boerse}, ${k.originalWaehrung})  Div ${k.dividendeEcht ?? "-"} %  KGV ${z.kgv ?? "-"}  Mrd ${z.marktwertMrd ?? "-"}  Umsatz ${z.umsatzWachstum ?? "-"} %  Gewinn ${z.gewinnWachstum ?? "-"} %  Aussch. ${z.ausschuettung ?? "-"} %  Marge ${z.marge ?? "-"} %  EKR ${z.eigenkapitalRendite ?? "-"} %  Handel ${z.handelMioProTag ?? "-"} Mio/Tag`);
+    console.log(`✓ ${w.name.padEnd(40)} ${String(k.kurs).padStart(9)} €  ${k.symbol} (${k.boerse}, ${k.originalWaehrung})  Div ${k.dividendeEcht ?? "-"} %  Handel ${z.handelMioProTag ?? "-"} Mio €/Tag`);
   } catch (e) {
     neu.push(mitSorten(basis));
     fehler.push(`${w.name} (${w.isin}): ${e.message}`);

@@ -59,6 +59,7 @@ select{font:inherit;font-size:16px;min-height:44px;border-radius:12px;border:2px
 .calc{border-top:1px dashed var(--line);padding-top:8px;font-size:15px}
 .calc b{color:var(--emd)}
 .why{font-size:14px;color:var(--mut);margin:6px 0 0}
+.kz{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:4px 12px;margin:8px 0 0;font-size:14px}.kz div{display:flex;justify-content:space-between;gap:6px;border-bottom:1px dotted var(--line)}.kz dt{color:var(--mut)}.kz dd{margin:0;font-weight:600}
 .star{border:0;background:transparent;font-size:26px;min-width:44px;min-height:44px;color:var(--mut);line-height:1}
 .star[aria-pressed=true]{color:#e0a100}
 .c2{display:flex;justify-content:space-between;align-items:center;gap:8px}
@@ -96,7 +97,7 @@ footer{color:var(--mut);font-size:13px;text-align:center;padding:10px 16px 30px}
 
   <div class="sortrow">
     <div class="count" id="count" aria-live="polite"></div>
-    <label><span class="meta">Sortieren: </span><select id="sort"><option value="p">Günstigste zuerst</option><option value="d">Höchste Dividende zuerst</option><option value="n">Name A bis Z</option></select></label>
+    <label><span class="meta">Sortieren: </span><select id="sort"><option value="p">Günstigste zuerst</option><option value="d">Höchste Dividende zuerst</option><option value="k">Niedrigstes KGV zuerst</option><option value="w">Stärkstes Wachstum zuerst</option><option value="n">Name A bis Z</option></select></label>
   </div>
   <section id="watch" hidden></section>
   <div class="list" id="list"></div>
@@ -106,7 +107,14 @@ footer{color:var(--mut);font-size:13px;text-align:center;padding:10px 16px 30px}
     <p><b>Aktie:</b> ein kleines Stück einer Firma. <b>ETF:</b> ein Korb mit vielen Aktien auf einmal, gut für Anfänger, weil das Risiko verteilt ist.</p>
     <p><b>Dividende:</b> ein Teil vom Gewinn, den die Firma jedes Jahr an dich auszahlt. Die Prozentzahl heißt Dividendenrendite.</p>
     <p><b>Dividenden-Aristokrat:</b> Firma, die ihre Dividende seit mindestens 25 Jahren jedes Jahr erhöht hat. Gilt als solide, ist aber keine Garantie.</p>
-    <p><b>Tenbagger:</b> eine Aktie, die sich verzehnfacht. Das weiß man immer erst hinterher. Hier stehen junge Wachstumsfirmen, die das Ziel haben, stark zu wachsen. Sie können aber genauso stark fallen.</p>
+    <p><b>Tenbagger:</b> eine Aktie, die sich verzehnfacht. Das weiß man immer erst hinterher. Hier stehen junge Firmen, die stark wachsen wollen. Sie können aber genauso stark fallen.</p>
+    <p><b>KGV (Kurs-Gewinn-Verhältnis):</b> Kurs geteilt durch Gewinn pro Aktie im letzten Jahr. Ein KGV von 15 heißt: Du zahlst das 15-Fache des Jahresgewinns. Niedrig kann günstig bedeuten, aber auch, dass der Markt schlechte Zeiten erwartet. Bei Verlust gibt es kein KGV.</p>
+    <p><b>Marktwert:</b> was die ganze Firma an der Börse kostet (Kurs mal Anzahl Aktien).</p>
+    <p><b>Umsatz- und Gewinnwachstum:</b> wie viel mehr die Firma im letzten Quartal umgesetzt bzw. verdient hat als im selben Quartal ein Jahr davor. Das schwankt von Quartal zu Quartal.</p>
+    <p><b>Ausschüttungsquote:</b> welcher Teil vom Gewinn als Dividende ausgezahlt wird. Über 100 % zahlt die Firma mehr aus, als sie verdient, das geht nicht ewig gut.</p>
+    <p><b>Burggraben:</b> ein Vorsprung, den Konkurrenten schwer einholen, z. B. eine starke Marke oder ein Netz. Messen kann man das nicht direkt. Sparfuchs zeigt deshalb nur einen <i>Hinweis</i>: operative Marge (Gewinn vom Umsatz vor Zinsen und Steuern) und Eigenkapitalrendite (Gewinn im Verhältnis zum Geld der Eigentümer). Sind beide dauerhaft hoch, kann das auf einen Burggraben hindeuten.</p>
+    <p><b>Handel pro Tag:</b> für wie viel Geld die Aktie im Schnitt täglich gehandelt wird. Viel Handel heißt meist: Du kannst leicht und zu einem fairen Preis kaufen und verkaufen. Echte Markttiefe (das Orderbuch mit allen Kauf- und Verkaufsaufträgen) gibt es leider nicht kostenlos.</p>
+    <p><b>So vergibt Sparfuchs die Schilder:</b> <span id="regeln"></span></p>
     <p><b>Sparplan:</b> du zahlst jeden Monat einen festen Betrag ein, zum Beispiel 25 €. Bei vielen Banken kaufst du dann auch Bruchstücke, also z. B. 0,2 einer teuren Aktie.</p>
   </details>
 
@@ -119,9 +127,17 @@ footer{color:var(--mut);font-size:13px;text-align:center;padding:10px 16px 30px}
 {
 const DATEN=window.SPARFUCHS||{stand:null,werte:[]};
 // n Name, i ISIN, k Kürzel, a A=Aktie E=ETF, p Kurs €, echt = echter Tageskurs, t Kursdatum, d Dividendenrendite %, s Sorten: div ari wachs, w Kurztext
-const D=DATEN.werte.map(x=>({n:x.name,i:x.isin,k:x.kuerzel,a:x.art,p:x.kurs||x.beispielkurs,echt:!!x.kurs,t:x.datum,d:x.dividendeEcht??x.dividende,s:x.sorten,w:x.text}));
+const D=DATEN.werte.map(x=>({n:x.name,i:x.isin,k:x.kuerzel,a:x.art,p:x.kurs||x.beispielkurs,echt:!!x.kurs,t:x.datum,d:x.dividendeEcht??x.dividende,s:x.sorten,w:x.text,z:x.kennzahlen||{}}));
+const R=Object.assign({dividendeAb:3},DATEN.regeln);
+const zahl=(v,nk=1)=>v.toLocaleString("de-DE",{maximumFractionDigits:nk});
+const pz=v=>(v>0?"+":"")+zahl(v)+" %";
+const geld=mio=>mio>=1000?zahl(mio/1000)+" Mrd €":zahl(mio,mio<10?1:0)+" Mio €";
+function kennzahlenHtml(z){
+  const f=[["KGV",z.kgv,v=>zahl(v)],["Marktwert",z.marktwertMrd,v=>geld(v*1000)],["Umsatz",z.umsatzWachstum,pz],["Gewinn",z.gewinnWachstum,pz],["Ausschüttung",z.ausschuettung,v=>zahl(v,0)+" %"],["Marge",z.marge,v=>zahl(v)+" %"],["Eigenkap.-Rendite",z.eigenkapitalRendite,v=>zahl(v)+" %"],["Handel/Tag",z.handelMioProTag,geld]].filter(x=>x[1]!=null);
+  return f.length?`<dl class="kz">${f.map(([l,v,fn])=>`<div><dt>${l}</dt><dd>${fn(v)}</dd></div>`).join("")}</dl>`:"";
+}
 const tag=s=>s?new Date(s).toLocaleDateString("de-DE",{day:"2-digit",month:"2-digit",year:"numeric"}):"";
-const SORTEN=[["div","Dividende"],["ari","Dividenden-Aristokraten"],["wachs","Wachstum (mögliche Tenbagger)"]];
+const SORTEN=[["div","Dividende ab 3 %"],["ari","Dividenden-Aristokraten"],["wachs","Wachstum (mögliche Tenbagger)"]];
 const ARTEN=[["alle","Alles"],["A","Nur Aktien"],["E","Nur ETFs"]];
 const QUICK=[5,10,25,50,100];
 const $=i=>document.getElementById(i);
@@ -145,20 +161,21 @@ function render(){
   let r=D.filter(x=>(S.art=="alle"||x.a==S.art)&&S.so.every(s=>x.s.includes(s))&&(!S.nurFav||S.fav.includes(x.n)));
   const unter=r.filter(x=>x.p<=b);
   if(!S.teuer)r=unter;
-  r.sort((x,y)=>S.sort=="d"?y.d-x.d||x.p-y.p:S.sort=="n"?x.n.localeCompare(y.n,"de"):x.p-y.p);
+  const oben=(v,auf)=>v==null?Infinity:auf?v:-v;
+  r.sort((x,y)=>S.sort=="d"?y.d-x.d||x.p-y.p:S.sort=="n"?x.n.localeCompare(y.n,"de"):S.sort=="k"?oben(x.z.kgv,1)-oben(y.z.kgv,1)||x.p-y.p:S.sort=="w"?oben(x.z.umsatzWachstum)-oben(y.z.umsatzWachstum)||x.p-y.p:x.p-y.p);
   const W=D.filter(x=>S.fav.includes(x.n)),w=$("watch");w.hidden=!S.nurFav;
   if(S.nurFav)w.innerHTML=`<h3>Meine Watchlist (${W.length})</h3>`+(W.length?W.map(x=>`<div class="wl"><div><b>${esc(x.n)}</b><span class="meta">ISIN ${x.i} · ${eur(x.p)}</span></div><button class="del" data-del="${esc(x.n)}" aria-label="${esc(x.n)} löschen">Löschen</button></div>`).join(""):`<p class="meta">Noch leer. Tippe bei einem Treffer auf den Stern ☆, um ihn hier zu speichern.</p>`);
   $("count").textContent=S.teuer?`${r.length} Treffer (${unter.length} bis ${eur(b)})`:`${r.length} Treffer bis ${eur(b)}`;
   if(!r.length){$("list").innerHTML=`<div class="empty">Nichts gefunden. Probier einen höheren Betrag oder weniger Filter.${S.nurFav?" Deine Watchlist ist leer oder ihre Werte sind teurer als der Betrag. Tipp: „Auch teurere zeigen“.":""}</div>`;return}
   $("list").innerHTML=r.map(x=>{
     const st=Math.floor(b/x.p), fav=S.fav.includes(x.n);
-    const tags=[`<span class="tag e">${x.a=="E"?"ETF":"Aktie"}</span>`].concat(x.s.map(s=>`<span class="tag">${SORTEN.find(z=>z[0]==s)[1].replace(" (mögliche Tenbagger)","")}</span>`)).join("");
+    const tags=[`<span class="tag e">${x.a=="E"?"ETF":"Aktie"}</span>`].concat(x.s.map(s=>`<span class="tag">${SORTEN.find(z=>z[0]==s)[1].replace(" (mögliche Tenbagger)","").replace(" ab 3 %","")}</span>`)).join("");
     const kauf=st>=1?`Für ${eur(b)} bekommst du <b>${st} ${st==1?"Stück":"Stück"}</b> (${eur(st*x.p)}).`:`Kostet mehr als ${eur(b)}. Mit Sparplan kaufst du <b>${(b/x.p).toLocaleString("de-DE",{maximumFractionDigits:3})} Stück</b>.`;
     const anteil=st>=1?st*x.p:b;
     const div=x.d>0?` Dividende ca. <b>${x.d.toLocaleString("de-DE")} %</b> im Jahr, also etwa ${eur(Math.round(anteil*x.d)/100)} auf diesen Betrag.`:" Zahlt keine oder kaum Dividende.";
     return `<article class="card"><div class="c1"><div><div class="nm">${esc(x.n)}</div><div class="meta">${esc(x.k)}</div><button class="isin" data-c="${x.i}" aria-label="ISIN ${x.i} kopieren">ISIN ${x.i} <span>kopieren</span></button></div><div class="pr">${eur(x.p)}<small>${x.echt?"Kurs vom "+tag(x.t):"Beispielkurs"}</small></div></div>
     <div class="c2"><div class="tags">${tags}</div><button class="star" data-f="${esc(x.n)}" aria-pressed="${fav}" aria-label="${fav?"Von Watchlist nehmen":"Auf Watchlist"}">${fav?"★":"☆"}</button></div>
-    <div class="calc">${kauf}${div}</div><p class="why">${esc(x.w)}</p></article>`}).join("");
+    <div class="calc">${kauf}${div}</div>${kennzahlenHtml(x.z)}<p class="why">${esc(x.w)}</p></article>`}).join("");
 }
 document.addEventListener("click",e=>{
   const t=e.target.closest("button");if(!t)return;
@@ -178,6 +195,7 @@ $("sort").addEventListener("change",e=>{S.sort=e.target.value;save();render()});
 addEventListener("claude:export",e=>e.detail.setRows("#list",D.map(x=>({Name:x.n,Kürzel:x.k,ISIN:x.i,Art:x.a=="E"?"ETF":"Aktie",[D.some(x=>x.echt)?"Kurs €":"Beispielkurs €"]:x.p,"Kursdatum":x.t||"","Dividende %":x.d,Sorte:x.s.join(", ")}))));
 function toast(m){const d=document.createElement("div");d.className="toast";d.textContent=m;document.body.append(d);setTimeout(()=>d.remove(),2200)}
 $("stand").textContent=DATEN.stand?`Die Kurse kommen einmal am Tag automatisch von ${DATEN.quelle} (zuletzt geholt am ${tag(DATEN.stand)}) und sind dadurch nicht ganz aktuell.`:"Die Kurse hier sind noch Beispielwerte zum Ausprobieren und nicht aktuell.";
+$("regeln").textContent=`„Dividende“ bekommt jeder Wert mit mindestens ${R.dividendeAb} % Dividendenrendite in den letzten 12 Monaten. „Wachstum“ und „Dividenden-Aristokraten“ sind noch von Hand eingetragen und werden nicht automatisch geprüft. Alle Zahlen kommen täglich von Yahoo Finance und können Fehler enthalten.`;
 render();
 }
 </script>
