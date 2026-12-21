@@ -110,7 +110,8 @@ footer{color:var(--mut);font-size:13px;text-align:center;padding:10px 16px 30px}
     <p><b>Tenbagger:</b> eine Aktie, die sich verzehnfacht. Das weiß man immer erst hinterher. Hier stehen junge Firmen, die stark wachsen wollen. Sie können aber genauso stark fallen.</p>
     <p><b>KGV (Kurs-Gewinn-Verhältnis):</b> Kurs geteilt durch Gewinn pro Aktie im letzten Jahr. Ein KGV von 15 heißt: Du zahlst das 15-Fache des Jahresgewinns. Niedrig kann günstig bedeuten, aber auch, dass der Markt schlechte Zeiten erwartet. Bei Verlust gibt es kein KGV.</p>
     <p><b>Marktwert:</b> was die ganze Firma an der Börse kostet (Kurs mal Anzahl Aktien).</p>
-    <p><b>Umsatz- und Gewinnwachstum:</b> wie viel mehr die Firma im letzten Quartal umgesetzt bzw. verdient hat als im selben Quartal ein Jahr davor. Das schwankt von Quartal zu Quartal.</p>
+    <p><b>Umsatz- und Gewinnwachstum:</b> wie viel mehr die Firma im letzten Geschäftsjahr umgesetzt bzw. verdient hat als im Jahr davor.</p>
+    <p><b>Schulden/EK (Verschuldungsgrad):</b> Schulden geteilt durch das Geld der Eigentümer. 0,5 heißt: halb so viele Schulden wie Eigenkapital. Über 2 gilt meist als hoch, bei Banken und Versorgern ist es aber normal.</p>
     <p><b>Ausschüttungsquote:</b> welcher Teil vom Gewinn als Dividende ausgezahlt wird. Über 100 % zahlt die Firma mehr aus, als sie verdient, das geht nicht ewig gut.</p>
     <p><b>Burggraben:</b> ein Vorsprung, den Konkurrenten schwer einholen, z. B. eine starke Marke oder ein Netz. Messen kann man das nicht direkt. Sparfuchs zeigt deshalb nur einen <i>Hinweis</i>: operative Marge (Gewinn vom Umsatz vor Zinsen und Steuern) und Eigenkapitalrendite (Gewinn im Verhältnis zum Geld der Eigentümer). Sind beide dauerhaft hoch, kann das auf einen Burggraben hindeuten.</p>
     <p><b>Handel pro Tag:</b> für wie viel Geld die Aktie im Schnitt täglich gehandelt wird. Viel Handel heißt meist: Du kannst leicht und zu einem fairen Preis kaufen und verkaufen. Echte Markttiefe (das Orderbuch mit allen Kauf- und Verkaufsaufträgen) gibt es leider nicht kostenlos.</p>
@@ -128,16 +129,16 @@ footer{color:var(--mut);font-size:13px;text-align:center;padding:10px 16px 30px}
 const DATEN=window.SPARFUCHS||{stand:null,werte:[]};
 // n Name, i ISIN, k Kürzel, a A=Aktie E=ETF, p Kurs €, echt = echter Tageskurs, t Kursdatum, d Dividendenrendite %, s Sorten: div ari wachs, w Kurztext
 const D=DATEN.werte.map(x=>({n:x.name,i:x.isin,k:x.kuerzel,a:x.art,p:x.kurs||x.beispielkurs,echt:!!x.kurs,t:x.datum,d:x.dividendeEcht??x.dividende,s:x.sorten,w:x.text,z:x.kennzahlen||{}}));
-const R=Object.assign({dividendeAb:3},DATEN.regeln);
+const R=Object.assign({dividendeAb:3,umsatzWachstumAb:15,burggrabenMargeAb:20,burggrabenRenditeAb:15},DATEN.regeln);
 const zahl=(v,nk=1)=>v.toLocaleString("de-DE",{maximumFractionDigits:nk});
 const pz=v=>(v>0?"+":"")+zahl(v)+" %";
 const geld=mio=>mio>=1000?zahl(mio/1000)+" Mrd €":zahl(mio,mio<10?1:0)+" Mio €";
 function kennzahlenHtml(z){
-  const f=[["KGV",z.kgv,v=>zahl(v)],["Marktwert",z.marktwertMrd,v=>geld(v*1000)],["Umsatz",z.umsatzWachstum,pz],["Gewinn",z.gewinnWachstum,pz],["Ausschüttung",z.ausschuettung,v=>zahl(v,0)+" %"],["Marge",z.marge,v=>zahl(v)+" %"],["Eigenkap.-Rendite",z.eigenkapitalRendite,v=>zahl(v)+" %"],["Handel/Tag",z.handelMioProTag,geld]].filter(x=>x[1]!=null);
+  const f=[["KGV",z.kgv,v=>zahl(v)],["Marktwert",z.marktwertMrd,v=>geld(v*1000)],["Umsatz",z.umsatzWachstum,pz],["Gewinn",z.gewinnWachstum,pz],["Ausschüttung",z.ausschuettung,v=>zahl(v,0)+" %"],["Marge",z.marge,v=>zahl(v)+" %"],["Eigenkap.-Rendite",z.eigenkapitalRendite,v=>zahl(v)+" %"],["Schulden/EK",z.verschuldung,v=>zahl(v,2)],["Handel/Tag",z.handelMioProTag,geld]].filter(x=>x[1]!=null);
   return f.length?`<dl class="kz">${f.map(([l,v,fn])=>`<div><dt>${l}</dt><dd>${fn(v)}</dd></div>`).join("")}</dl>`:"";
 }
 const tag=s=>s?new Date(s).toLocaleDateString("de-DE",{day:"2-digit",month:"2-digit",year:"numeric"}):"";
-const SORTEN=[["div","Dividende ab 3 %"],["ari","Dividenden-Aristokraten"],["wachs","Wachstum (mögliche Tenbagger)"]];
+const SORTEN=[["div","Dividende ab 3 %"],["ari","Dividenden-Aristokraten"],["wachs","Wachstum (mögliche Tenbagger)"],["moat","Burggraben-Hinweis"]];
 const ARTEN=[["alle","Alles"],["A","Nur Aktien"],["E","Nur ETFs"]];
 const QUICK=[5,10,25,50,100];
 const $=i=>document.getElementById(i);
@@ -195,7 +196,7 @@ $("sort").addEventListener("change",e=>{S.sort=e.target.value;save();render()});
 addEventListener("claude:export",e=>e.detail.setRows("#list",D.map(x=>({Name:x.n,Kürzel:x.k,ISIN:x.i,Art:x.a=="E"?"ETF":"Aktie",[D.some(x=>x.echt)?"Kurs €":"Beispielkurs €"]:x.p,"Kursdatum":x.t||"","Dividende %":x.d,Sorte:x.s.join(", ")}))));
 function toast(m){const d=document.createElement("div");d.className="toast";d.textContent=m;document.body.append(d);setTimeout(()=>d.remove(),2200)}
 $("stand").textContent=DATEN.stand?`Die Kurse kommen einmal am Tag automatisch von ${DATEN.quelle} (zuletzt geholt am ${tag(DATEN.stand)}) und sind dadurch nicht ganz aktuell.`:"Die Kurse hier sind noch Beispielwerte zum Ausprobieren und nicht aktuell.";
-$("regeln").textContent=`„Dividende“ bekommt jeder Wert mit mindestens ${R.dividendeAb} % Dividendenrendite in den letzten 12 Monaten. „Wachstum“ und „Dividenden-Aristokraten“ sind noch von Hand eingetragen und werden nicht automatisch geprüft. Alle Zahlen kommen täglich von Yahoo Finance und können Fehler enthalten.`;
+$("regeln").textContent=`„Dividende“ bekommt jeder Wert mit mindestens ${R.dividendeAb} % Dividendenrendite in den letzten 12 Monaten. „Wachstum“ bekommt jede Aktie, deren Umsatz im letzten Geschäftsjahr um mindestens ${R.umsatzWachstumAb} % gestiegen ist. „Burggraben-Hinweis“ bekommt jede Aktie mit mindestens ${R.burggrabenMargeAb} % operativer Marge und mindestens ${R.burggrabenRenditeAb} % Eigenkapitalrendite. Kennzahlen gibt es kostenlos nur für US-Aktien. Bei europäischen Aktien und ETFs ist „Wachstum“ deshalb von Hand eingetragen. Die Dividenden-Aristokraten sind ebenfalls von Hand eingetragen und werden nicht automatisch geprüft. Alle Zahlen kommen täglich von Yahoo Finance und können Fehler enthalten.`;
 render();
 }
 </script>

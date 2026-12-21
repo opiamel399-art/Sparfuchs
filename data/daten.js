@@ -4,7 +4,10 @@ window.SPARFUCHS = {
  "stand": null,
  "quelle": "Yahoo Finance",
  "regeln": {
-  "dividendeAb": 3
+  "dividendeAb": 3,
+  "umsatzWachstumAb": 15,
+  "burggrabenMargeAb": 20,
+  "burggrabenRenditeAb": 15
  },
  "werte": [
   {

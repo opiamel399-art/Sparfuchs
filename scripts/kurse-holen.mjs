@@ -2,8 +2,8 @@
 // und schreibt sie nach data/daten.js (die App liest diese Datei).
 //
 // Quelle: Yahoo Finance (kostenlos, kein API-Schlüssel nötig).
-// Zusätzlich berechnet es das Handelsvolumen und vergibt das Schild „Dividende“
-// nach einer festen Regel (siehe REGELN).
+// Zusätzlich berechnet es das Handelsvolumen, holt Kennzahlen für US-Aktien von FMP
+// und vergibt die Schilder nach festen Regeln (siehe REGELN).
 // Kurse werden in Euro umgerechnet, wenn ein Wert nur in Dollar, Pfund usw. gehandelt wird.
 // Fällt die Abfrage für einen Wert aus, bleibt sein letzter bekannter Kurs stehen.
 //
@@ -24,8 +24,15 @@ const MAX_ALTER_TAGE = 10; // ältere Kurse gelten als veraltet
 
 // Feste Regeln für die Schilder. „Aristokraten“ und „Wachstum“ bleiben von Hand in data/werte.json.
 export const REGELN = {
-  dividendeAb: 3, // „Dividende“: Dividendenrendite der letzten 12 Monate mindestens 3 %
+  dividendeAb: 3,          // „Dividende“: Dividendenrendite der letzten 12 Monate mindestens 3 %
+  umsatzWachstumAb: 15,    // „Wachstum“ (Aktien mit Kennzahlen): Umsatz im letzten Geschäftsjahr mindestens 15 % gestiegen
+  burggrabenMargeAb: 20,   // „Burggraben-Hinweis“: operative Marge mindestens 20 % ...
+  burggrabenRenditeAb: 15, // ... und Eigenkapitalrendite mindestens 15 %. Nur eine Annäherung, kein Beweis.
 };
+
+// Kennzahlen kommen von Financial Modeling Prep (FMP). Der Gratis-Tarif liefert nur US-Firmen.
+// Der Schlüssel steht als GitHub-Secret FMP_API_KEY bereit, nie im Code.
+const FMP_KEY = process.env.FMP_API_KEY || "";
 
 const pause = ms => new Promise(r => setTimeout(r, ms));
 
@@ -66,6 +73,36 @@ async function chart(symbol) {
   chartCache.set(symbol, out);
   await pause(250);
   return out;
+}
+
+const zahlOderNull = v => (typeof v === "number" && isFinite(v) ? v : null);
+const pro = v => (zahlOderNull(v) === null ? null : Math.round(v * 1000) / 10);
+let fmpFehler = 0;
+
+async function fmp(pfad, symbol) {
+  const res = await fetch(`https://financialmodelingprep.com/stable/${pfad}?symbol=${encodeURIComponent(symbol)}&limit=1&apikey=${FMP_KEY}`, { headers: { Accept: "application/json" } });
+  await pause(300);
+  if (!res.ok) { if (fmpFehler++ < 3) console.log(`  FMP ${pfad} ${symbol}: HTTP ${res.status} ${(await res.text()).slice(0, 150)}`); return {}; }
+  const j = await res.json();
+  return (Array.isArray(j) ? j[0] : j) || {};
+}
+
+async function kennzahlenFmp(symbol) {
+  const [ra, km, wa] = [await fmp("ratios-ttm", symbol), await fmp("key-metrics-ttm", symbol), await fmp("financial-growth", symbol)];
+  const kgv = zahlOderNull(ra.priceToEarningsRatioTTM);
+  const ekr = zahlOderNull(km.returnOnEquityTTM);
+  const mw = zahlOderNull(km.marketCap);
+  const z = {
+    kgv: kgv && kgv > 0 && kgv < 1000 ? Math.round(kgv * 10) / 10 : null,
+    marktwertMrd: mw ? Math.round((await inEuro(mw, "USD")) / 1e8) / 10 : null,
+    umsatzWachstum: pro(wa.revenueGrowth),
+    gewinnWachstum: pro(wa.netIncomeGrowth),
+    ausschuettung: pro(ra.dividendPayoutRatioTTM),
+    marge: pro(ra.operatingProfitMarginTTM),
+    eigenkapitalRendite: ekr !== null && Math.abs(ekr) < 5 ? pro(ekr) : null,
+    verschuldung: zahlOderNull(ra.debtToEquityRatioTTM) === null ? null : Math.round(ra.debtToEquityRatioTTM * 100) / 100,
+  };
+  return Object.values(z).some(v => v !== null) ? z : {};
 }
 
 const frisch = c => c && Date.now() - c.zeit < MAX_ALTER_TAGE * 864e5;
@@ -131,8 +168,15 @@ async function holeWert(w) {
     if (eur && (!handel || eur > handel)) handel = eur;
   }
 
+  // 4. Kennzahlen von FMP, nur für US-Aktien (Yahoo-Kürzel ohne Punkt = US-Börse).
+  let kz = {};
+  const us = treffer.find(q => !q.symbol.includes(".") && /^(NYQ|NMS|NGM|NCM|ASE|PCX|BTS)$/.test(q.exchange || ""));
+  if (FMP_KEY && w.art === "A" && us) {
+    try { kz = await kennzahlenFmp(us.symbol); } catch (e) { console.log(`  FMP ${w.name}: ${e.message}`); }
+  }
+
   return {
-    kennzahlen: { handelMioProTag: handel ? Math.round(handel / 1e5) / 10 : null },
+    kennzahlen: { ...kz, handelMioProTag: handel ? Math.round(handel / 1e5) / 10 : null },
     kurs: Math.round(kursEur * (kursEur < 10 ? 1000 : 100)) / (kursEur < 10 ? 1000 : 100),
     datum: new Date(preis.zeit).toISOString().slice(0, 10),
     symbol: preis.symbol,
@@ -142,13 +186,18 @@ async function holeWert(w) {
   };
 }
 
-// Schilder vergeben: „ari“ und „wachs“ kommen von Hand aus werte.json, „div“ nach REGELN.
+// Schilder vergeben: „ari“ kommt von Hand aus werte.json. „wachs“ nach REGELN, wenn Kennzahlen da sind,
+// sonst (ETFs, europäische Aktien) von Hand. „div“ und „moat“ nach REGELN.
 function mitSorten(x) {
-  const hand = x.sorten.filter(s => s === "ari" || s === "wachs");
+  const k = x.kennzahlen || {};
+  const hatWachstum = typeof k.umsatzWachstum === "number";
+  const hand = x.sorten.filter(s => s === "ari" || (s === "wachs" && !hatWachstum));
   const div = x.dividendeEcht ?? x.dividende ?? 0;
   const s = new Set(hand);
   if (div >= REGELN.dividendeAb) s.add("div");
-  return { ...x, sorten: ["div", "ari", "wachs"].filter(z => s.has(z)) };
+  if (hatWachstum && k.umsatzWachstum >= REGELN.umsatzWachstumAb) s.add("wachs");
+  if ((k.marge ?? -Infinity) >= REGELN.burggrabenMargeAb && (k.eigenkapitalRendite ?? -Infinity) >= REGELN.burggrabenRenditeAb) s.add("moat");
+  return { ...x, sorten: ["div", "ari", "wachs", "moat"].filter(z => s.has(z)) };
 }
 
 async function alteDaten() {
@@ -170,10 +219,11 @@ for (const w of werte) {
   if (OFFLINE) { neu.push(mitSorten(basis)); continue; }
   try {
     const k = await holeWert(w);
+    if (!("kgv" in k.kennzahlen) && basis.kennzahlen) k.kennzahlen = { ...basis.kennzahlen, handelMioProTag: k.kennzahlen.handelMioProTag }; // Kennzahlen von gestern behalten
     neu.push(mitSorten({ ...w, ...k }));
     ok++;
     const z = k.kennzahlen || {};
-    console.log(`✓ ${w.name.padEnd(40)} ${String(k.kurs).padStart(9)} €  ${k.symbol} (${k.boerse}, ${k.originalWaehrung})  Div ${k.dividendeEcht ?? "-"} %  Handel ${z.handelMioProTag ?? "-"} Mio €/Tag`);
+    console.log(`✓ ${w.name.padEnd(40)} ${String(k.kurs).padStart(9)} €  ${k.symbol} (${k.boerse}, ${k.originalWaehrung})  Div ${k.dividendeEcht ?? "-"} %  Handel ${z.handelMioProTag ?? "-"} Mio €/Tag${"kgv" in z ? `  KGV ${z.kgv ?? "-"}  Mrd ${z.marktwertMrd ?? "-"}  Umsatz ${z.umsatzWachstum ?? "-"} %  Gewinn ${z.gewinnWachstum ?? "-"} %  Aussch. ${z.ausschuettung ?? "-"} %  Marge ${z.marge ?? "-"} %  EKR ${z.eigenkapitalRendite ?? "-"} %  Schulden/EK ${z.verschuldung ?? "-"}` : ""}`);
   } catch (e) {
     neu.push(mitSorten(basis));
     fehler.push(`${w.name} (${w.isin}): ${e.message}`);

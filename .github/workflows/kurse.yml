@@ -29,6 +29,8 @@ jobs:
           node-version: 22
       - name: Kurse von Yahoo Finance holen
         run: node scripts/kurse-holen.mjs
+        env:
+          FMP_API_KEY: ${{ secrets.FMP_API_KEY }}
       - name: Neue Kurse speichern
         if: github.event_name != 'pull_request'
         run: |
