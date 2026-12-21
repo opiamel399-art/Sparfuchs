@@ -186,7 +186,14 @@ async function holeWert(w) {
 
   // Technik-Score an der Börse mit dem meisten Handel (dort sind Volumen und Kursverlauf am aussagekräftigsten).
   const welt = await chart(WELT_ETF);
-  const technik = technikScore(liquide.reihe, welt ? renditeN(welt.reihe.close, 63) : null);
+  const welt3M = welt ? renditeN(welt.reihe.close, 63) : null;
+  let technik = technikScore(liquide.reihe, welt3M);
+  // Zu kurzer Kursverlauf? Dann die anderen Börsen probieren.
+  for (const s of symbole.slice(0, 8)) {
+    if (technik) break;
+    const c = await chart(s);
+    if (frisch(c)) technik = technikScore(c.reihe, welt3M);
+  }
 
   // 4. Kennzahlen von FMP, nur für US-Aktien (Yahoo-Kürzel ohne Punkt = US-Börse).
   let kz = {};
