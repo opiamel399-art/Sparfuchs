@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sparfuchs</title>
+<meta name="claude:search" content="Sparfuchs ist ein einfacher Aktien- und ETF-Finder zum Sparen. Man gibt einen Höchstbetrag wie 10 Euro ein und sieht passende Aktien und ETFs, mit ISIN, Watchlist und Filtern für Dividenden, Dividenden-Aristokraten und Wachstumswerte. Grün-rosa Handy-Oberfläche mit Socken-Symbol, ähnlich einem Aktien-Screener.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#04140d);--ink:light-dark(#0b1510,#eaf6ef);--mut:light-dark(#4b5a52,#9fb8aa);--em:#00a86b;--emd:light-dark(#00875a,#3ddc97);--pk:light-dark(#ffd6e0,#4a2430);--pki:light-dark(#7a1f3a,#ffd6e0);--card:light-dark(#f4faf7,#0b2219);--line:light-dark(#d5e6dc,#1d3a2d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip}
+header{background:var(--em);color:#fff;padding:18px 16px 22px}
+.wrap{max-width:760px;margin:0 auto}
+.top{display:flex;align-items:center;gap:12px}
+.top svg{width:52px;height:52px;flex:none}
+h1{font-size:34px;line-height:1.05;margin:0;font-weight:800}
+.sub{margin:2px 0 0;opacity:.95;font-size:15px}
+.ask{margin-top:18px;background:#fff;color:#0b1510;border-radius:18px;padding:14px}
+.ask label{font-weight:600;display:block;margin-bottom:6px}
+.row{display:flex;align-items:center;gap:8px}
+.money{flex:1;display:flex;align-items:center;border:2px solid #0b1510;border-radius:12px;padding:0 12px;background:#fff}
+.money span{font-weight:800;font-size:22px}
+#betrag{border:0;outline:0;font-family:inherit;font-size:28px;font-weight:800;width:100%;padding:10px 6px;background:transparent;color:#0b1510}
+.money:focus-within{outline:3px solid var(--pk);outline-offset:2px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+button{font:inherit;cursor:pointer}
+.chip{min-height:44px;padding:0 14px;border-radius:999px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font-weight:600}
+.ask .chip{background:#fff;color:#0b1510;border-color:#cfe3d8}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.ask .chip[aria-pressed=true]{background:#0b1510;color:#fff;border-color:#0b1510}
+button:focus-visible{outline:3px solid var(--pk);outline-offset:2px}
+main{padding:16px}
+h2{font-size:15px;margin:18px 0 6px;color:var(--mut);font-weight:600}
+.filters .chip{display:inline-flex;align-items:center;gap:6px}
+.sortrow{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-top:18px}
+.count{font-weight:800;font-size:20px}
+select{font:inherit;font-size:16px;min-height:44px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);padding:0 10px}
+.list{display:grid;gap:10px;margin-top:10px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px}
+.c1{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.nm{font-weight:800;font-size:18px;line-height:1.2}
+.meta{color:var(--mut);font-size:14px}
+.pr{font-weight:800;font-size:22px;white-space:nowrap;text-align:right}
+.pr small{display:block;font-weight:400;font-size:13px;color:var(--mut)}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.tag{font-size:13px;padding:2px 9px;border-radius:999px;background:var(--pk);color:var(--pki);font-weight:600}
+.tag.e{background:var(--em);color:#fff}
+.calc{border-top:1px dashed var(--line);padding-top:8px;font-size:15px}
+.calc b{color:var(--emd)}
+.why{font-size:14px;color:var(--mut);margin:6px 0 0}
+.star{border:0;background:transparent;font-size:26px;min-width:44px;min-height:44px;color:var(--mut);line-height:1}
+.star[aria-pressed=true]{color:#e0a100}
+.c2{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.isin{border:0;background:transparent;color:var(--ink);font:inherit;font-size:14px;font-weight:600;padding:6px 0;min-height:36px;text-align:left;letter-spacing:.02em}.isin span{color:var(--emd);font-weight:400;margin-left:4px}
+#watch{background:var(--card);border:2px solid #e0a100;border-radius:16px;padding:12px 14px;margin-top:12px}#watch h3{margin:0 0 6px;font-size:20px}.wl{display:flex;align-items:center;gap:8px;padding:8px 0;border-top:1px solid var(--line)}.wl div{flex:1}.wl b{display:block}.del{min-height:44px;padding:0 12px;border-radius:10px;border:2px solid #c2410c;background:transparent;color:light-dark(#c2410c,#fb923c);font-weight:700}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:999px;font-weight:600}
+.empty{padding:24px;text-align:center;background:var(--card);border-radius:16px;color:var(--mut)}
+.more{width:100%;min-height:48px;margin-top:10px;border-radius:12px;border:2px solid var(--em);background:transparent;color:var(--emd);font-weight:800}
+details{background:var(--card);border-radius:14px;padding:4px 14px;margin-top:10px;border:1px solid var(--line)}
+summary{min-height:44px;display:flex;align-items:center;font-weight:600;cursor:pointer}
+.warn{background:var(--pk);color:var(--pki);border-radius:16px;padding:14px;margin-top:22px;font-size:14px}
+.warn b{display:block;font-size:16px;margin-bottom:4px}
+footer{color:var(--mut);font-size:13px;text-align:center;padding:10px 16px 30px}
+@media(prefers-reduced-motion:no-preference){.card{animation:in .2s ease-out}@keyframes in{from{opacity:0;transform:translateY(4px)}}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <div class="top">
+    <svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#fff"/><path d="M22 8h20v26c0 2 1 3 3 4l6 4c5 3 6 9 3 13s-9 5-13 2L24 47c-2-1-3-3-3-5V8z" fill="#ff8fab" stroke="#0b1510" stroke-width="2.5" stroke-linejoin="round"/><rect x="20" y="6" width="24" height="9" rx="3" fill="#fff" stroke="#0b1510" stroke-width="2.5"/><path d="M21 22h21M21 29h21" stroke="#fff" stroke-width="3"/><circle cx="32" cy="10.5" r="0" /><circle cx="15" cy="44" r="9" fill="#ffc531" stroke="#0b1510" stroke-width="2.5"/><text x="15" y="48.5" font-size="12" font-weight="800" text-anchor="middle" fill="#0b1510" font-family="system-ui">€</text></svg>
+    <div><h1>Sparfuchs</h1><p class="sub">Aktien und ETFs für kleines Geld finden</p></div>
+  </div>
+  <div class="ask">
+    <label for="betrag">Wie viel möchtest du pro Stück höchstens ausgeben?</label>
+    <div class="row"><div class="money"><input id="betrag" type="number" inputmode="decimal" min="1" step="1" value="10" aria-label="Höchstbetrag in Euro"><span>€</span></div></div>
+    <div class="chips" id="quick"></div>
+  </div>
+</div></header>
+
+<main class="wrap">
+  <h2>Was suchst du?</h2>
+  <div class="chips" id="art"></div>
+  <h2>Besondere Sorte</h2>
+  <div class="chips filters" id="sorte"></div>
+
+  <div class="sortrow">
+    <div class="count" id="count" aria-live="polite"></div>
+    <label><span class="meta">Sortieren: </span><select id="sort"><option value="p">Günstigste zuerst</option><option value="d">Höchste Dividende zuerst</option><option value="n">Name A bis Z</option></select></label>
+  </div>
+  <section id="watch" hidden></section>
+  <div class="list" id="list"></div>
+  <button class="more" id="teurer" aria-pressed="false">Auch teurere zeigen (mit Sparplan geht auch ein Bruchstück)</button>
+
+  <details><summary>Was bedeuten die Begriffe?</summary>
+    <p><b>Aktie:</b> ein kleines Stück einer Firma. <b>ETF:</b> ein Korb mit vielen Aktien auf einmal, gut für Anfänger, weil das Risiko verteilt ist.</p>
+    <p><b>Dividende:</b> ein Teil vom Gewinn, den die Firma jedes Jahr an dich auszahlt. Die Prozentzahl heißt Dividendenrendite.</p>
+    <p><b>Dividenden-Aristokrat:</b> Firma, die ihre Dividende seit mindestens 25 Jahren jedes Jahr erhöht hat. Gilt als solide, ist aber keine Garantie.</p>
+    <p><b>Tenbagger:</b> eine Aktie, die sich verzehnfacht. Das weiß man immer erst hinterher. Hier stehen junge Wachstumsfirmen, die das Ziel haben, stark zu wachsen. Sie können aber genauso stark fallen.</p>
+    <p><b>Sparplan:</b> du zahlst jeden Monat einen festen Betrag ein, zum Beispiel 25 €. Bei vielen Banken kaufst du dann auch Bruchstücke, also z. B. 0,2 einer teuren Aktie.</p>
+  </details>
+
+  <div class="warn"><b>Keine Anlageberatung</b>Sparfuchs ist eine Such- und Lernhilfe, keine Empfehlung zum Kauf. Aktien und ETFs können an Wert verlieren, auch bis zum Totalverlust. Die Kurse hier sind Beispielwerte zum Ausprobieren (Stand Prototyp) und nicht aktuell. Bitte vor dem Kauf den echten Kurs bei deiner Bank prüfen.</div>
+</main>
+<footer>Sparfuchs Prototyp · © Mattes · alle Rechte vorbehalten</footer>
+
+<script>
+{
+const D=[
+// n Name, k Kürzel, a A=Aktie E=ETF, p Beispielkurs €, d Dividendenrendite %, s Sorten: div ari wachs, w Kurztext
+{n:"Vodafone",i:"GB00BH4HKS39",k:"VOD · Großbritannien",a:"A",p:0.9,d:5.0,s:["div"],w:"Telefon und Internet, zahlt regelmäßig Dividende."},
+{n:"Lloyds Banking",i:"GB0008706128",k:"LLOY · Großbritannien",a:"A",p:1.1,d:4.5,s:["div"],w:"Große britische Bank."},
+{n:"Plug Power",i:"US72919P2020",k:"PLUG · USA",a:"A",p:2.0,d:0,s:["wachs"],w:"Wasserstoff, sehr spekulativ, schwankt stark."},
+{n:"Glencore",i:"JE00B4T3BW64",k:"GLEN · Schweiz",a:"A",p:3.6,d:3.0,s:["div"],w:"Rohstoffe und Bergbau."},
+{n:"Barclays",i:"GB0031348658",k:"BARC · Großbritannien",a:"A",p:3.5,d:2.5,s:["div"],w:"Britische Bank."},
+{n:"Telefónica",i:"ES0178430E18",k:"TEF · Spanien",a:"A",p:4.4,d:6.5,s:["div"],w:"Telefonfirma, in Deutschland bekannt als O2."},
+{n:"Nokia",i:"FI0009000681",k:"NOKIA · Finnland",a:"A",p:4.8,d:2.8,s:["div"],w:"Netzwerktechnik für Mobilfunk."},
+{n:"BP",i:"GB0007980591",k:"BP · Großbritannien",a:"A",p:4.9,d:5.5,s:["div"],w:"Öl und Energie."},
+{n:"Intesa Sanpaolo",i:"IT0000072618",k:"ISP · Italien",a:"A",p:5.0,d:7.0,s:["div"],w:"Größte Bank Italiens, hohe Dividende."},
+{n:"Snam",i:"IT0003153415",k:"SRG · Italien",a:"A",p:5.0,d:6.0,s:["div"],w:"Gasnetze in Italien, eher ruhig."},
+{n:"ProSiebenSat.1",i:"DE000PSM7770",k:"PSM · Deutschland",a:"A",p:5.5,d:1.0,s:[],w:"Fernsehen, Kurs schwankt."},
+{n:"Lufthansa",i:"DE0008232125",k:"LHA · Deutschland",a:"A",p:7.0,d:4.0,s:["div"],w:"Fluggesellschaft."},
+{n:"Enel",i:"IT0003128367",k:"ENEL · Italien",a:"A",p:7.5,d:6.0,s:["div"],w:"Strom und erneuerbare Energie."},
+{n:"Banco Santander",i:"ES0113900J37",k:"SAN · Spanien",a:"A",p:7.5,d:3.5,s:["div"],w:"Große spanische Bank."},
+{n:"Ericsson",i:"SE0000108656",k:"ERIC B · Schweden",a:"A",p:7.5,d:3.5,s:["div"],w:"Mobilfunk-Technik."},
+{n:"Ford",i:"US3453708600",k:"F · USA",a:"A",p:9.5,d:6.0,s:["div"],w:"Autobauer, hohe Dividende."},
+{n:"SoFi Technologies",i:"US83406F1021",k:"SOFI · USA",a:"A",p:14,d:0,s:["wachs"],w:"Online-Bank, wächst schnell, spekulativ."},
+{n:"Nu Holdings",i:"KYG6683N1034",k:"NU · Brasilien",a:"A",p:12,d:0,s:["wachs"],w:"Handy-Bank in Südamerika, starkes Wachstum."},
+{n:"E.ON",i:"DE000ENAG999",k:"EOAN · Deutschland",a:"A",p:15,d:3.8,s:["div"],w:"Strom- und Gasnetze."},
+{n:"Iberdrola",i:"ES0144580Y14",k:"IBE · Spanien",a:"A",p:16,d:3.8,s:["div"],w:"Ökostrom und Netze."},
+{n:"Pfizer",i:"US7170811035",k:"PFE · USA",a:"A",p:22,d:6.5,s:["div"],w:"Pharma, hohe Dividende."},
+{n:"Rocket Lab",i:"US7731211089",k:"RKLB · USA",a:"A",p:65,d:0,s:["wachs"],w:"Raketen und Satelliten, sehr spekulativ."},
+{n:"Deutsche Telekom",i:"DE0005557508",k:"DTE · Deutschland",a:"A",p:29,d:3.0,s:["div"],w:"Telefon und Internet, gilt als solide."},
+{n:"Hims & Hers",i:"US4330001060",k:"HIMS · USA",a:"A",p:35,d:0,s:["wachs"],w:"Online-Gesundheit, schwankt stark."},
+{n:"Verizon",i:"US92343V1044",k:"VZ · USA",a:"A",p:38,d:6.3,s:["div"],w:"Größter US-Mobilfunker."},
+{n:"Realty Income",i:"US7561091049",k:"O · USA",a:"A",p:50,d:5.5,s:["div","ari"],w:"Vermietet Läden, zahlt Dividende jeden Monat."},
+{n:"Coca-Cola",i:"US1912161007",k:"KO · USA",a:"A",p:62,d:2.9,s:["div","ari"],w:"Seit über 60 Jahren jedes Jahr mehr Dividende."},
+{n:"Palantir",i:"US69608A1088",k:"PLTR · USA",a:"A",p:130,d:0,s:["wachs"],w:"Software und Datenanalyse, sehr hoch bewertet."},
+{n:"Altria",i:"US02209S1033",k:"MO · USA",a:"A",p:52,d:7.0,s:["div"],w:"Tabak, sehr hohe Dividende."},
+{n:"Kimberly-Clark",i:"US4943681035",k:"KMB · USA",a:"A",p:115,d:4.0,s:["div","ari"],w:"Hygieneartikel wie Taschentücher."},
+{n:"PepsiCo",i:"US7134481081",k:"PEP · USA",a:"A",p:130,d:3.8,s:["div","ari"],w:"Getränke und Snacks."},
+{n:"Procter & Gamble",i:"US7427181091",k:"PG · USA",a:"A",p:145,d:2.6,s:["div","ari"],w:"Haushaltsprodukte, über 65 Jahre Dividende erhöht."},
+{n:"Johnson & Johnson",i:"US4781601046",k:"JNJ · USA",a:"A",p:150,d:3.2,s:["div","ari"],w:"Medizin und Pharma."},
+{n:"Chevron",i:"US1667641005",k:"CVX · USA",a:"A",p:135,d:4.4,s:["div","ari"],w:"Öl und Gas."},
+{n:"AbbVie",i:"US00287Y1091",k:"ABBV · USA",a:"A",p:170,d:3.5,s:["div","ari"],w:"Pharma."},
+{n:"Fuchs SE",i:"DE000A3E5D64",k:"FPE3 · Deutschland",a:"A",p:45,d:2.6,s:["div","ari"],w:"Schmierstoffe, deutscher Dividenden-Aristokrat."},
+{n:"Allianz",i:"DE0008404005",k:"ALV · Deutschland",a:"A",p:340,d:4.5,s:["div"],w:"Versicherung, verlässliche Dividende."},
+{n:"Münchener Rück",i:"DE0008430026",k:"MUV2 · Deutschland",a:"A",p:530,d:3.8,s:["div"],w:"Rückversicherung."},
+{n:"Walmart",i:"US9311421039",k:"WMT · USA",a:"A",p:85,d:1.0,s:["div","ari"],w:"Größter Supermarkt der Welt."},
+{n:"McDonald's",i:"US5801351017",k:"MCD · USA",a:"A",p:270,d:2.4,s:["div","ari"],w:"Fast Food, Dividende seit Jahrzehnten erhöht."},
+{n:"Invesco FTSE All-World",i:"IE000716YHJ7",k:"FWRA · ETF",a:"E",p:7.5,d:0,s:[],w:"Ganze Welt in einem ETF, sehr günstiger Stückpreis."},
+{n:"iShares Global Clean Energy",i:"IE00B1XNHC34",k:"INRG · ETF",a:"E",p:7,d:1.5,s:["wachs"],w:"Saubere Energie weltweit, schwankt stark."},
+{n:"Fidelity Global Quality Income",i:"IE00BYXVGZ48",k:"FGQI · ETF",a:"E",p:9,d:2.5,s:["div"],w:"Weltweit solide Firmen mit Dividende."},
+{n:"iShares UK Dividend",i:"IE00B0M63060",k:"IUKD · ETF",a:"E",p:9,d:6.0,s:["div"],w:"Britische Firmen mit hoher Dividende."},
+{n:"Scalable MSCI AC World",i:"LU2903252349",k:"SCWX · ETF",a:"E",p:11,d:0,s:[],w:"Ganze Welt inkl. Schwellenländer."},
+{n:"Amundi Prime All Country World",i:"IE0003XJA0J9",k:"WEBN · ETF",a:"E",p:12,d:0,s:[],w:"Ganze Welt, sehr niedrige Kosten."},
+{n:"Global X SuperDividend",i:"IE00077FRP95",k:"SDIV · ETF",a:"E",p:11,d:10,s:["div"],w:"Sehr hohe Dividende, aber Kurs fällt oft. Vorsicht."},
+{n:"SPDR S&P Euro Dividend Aristocrats",i:"IE00B5M1WJ87",k:"SPYW · ETF",a:"E",p:26,d:4.0,s:["div","ari"],w:"Europäische Firmen, die Dividende lange erhöhen."},
+{n:"iShares STOXX Global Select Dividend 100",i:"DE000A0F5UH1",k:"ISPA · ETF",a:"E",p:31,d:5.0,s:["div"],w:"100 Firmen weltweit mit hoher Dividende."},
+{n:"SPDR MSCI World",i:"IE00BFY0GT14",k:"SWRD · ETF",a:"E",p:38,d:0,s:[],w:"Industrieländer weltweit, günstig."},
+{n:"SPDR S&P US Dividend Aristocrats",i:"IE00B6YX5D40",k:"USDV · ETF",a:"E",p:68,d:2.5,s:["div","ari"],w:"US-Firmen mit über 20 Jahren steigender Dividende."},
+{n:"Vanguard FTSE All-World High Dividend",i:"IE00B8GKDB10",k:"VHYL · ETF",a:"E",p:68,d:3.3,s:["div"],w:"Weltweit Firmen mit hoher Dividende, beliebt."},
+{n:"iShares Nasdaq 100",i:"IE00B53SZB19",k:"CNDX · ETF",a:"E",p:1100,d:0,s:["wachs"],w:"Die 100 großen US-Technikfirmen."},
+{n:"iShares Core MSCI World",i:"IE00B4L5Y983",k:"EUNL · ETF",a:"E",p:110,d:0,s:[],w:"Der bekannteste Welt-ETF."},
+{n:"Vanguard FTSE All-World",i:"IE00B3RBWM25",k:"VWRL · ETF",a:"E",p:135,d:1.6,s:["div"],w:"Ganze Welt, schüttet Dividende aus."}
+];
+const SORTEN=[["div","Dividende"],["ari","Dividenden-Aristokraten"],["wachs","Wachstum (mögliche Tenbagger)"]];
+const ARTEN=[["alle","Alles"],["A","Nur Aktien"],["E","Nur ETFs"]];
+const QUICK=[5,10,25,50,100];
+const $=i=>document.getElementById(i);
+let S={b:10,art:"alle",so:[],sort:"p",teuer:false,fav:[],nurFav:false};
+try{Object.assign(S,JSON.parse(localStorage.getItem("sparfuchs")||"{}"))}catch(e){}
+const save=()=>{try{localStorage.setItem("sparfuchs",JSON.stringify(S))}catch(e){}};
+const eur=x=>x.toLocaleString("de-DE",{minimumFractionDigits:x<10&&x%1?2:0,maximumFractionDigits:2})+" €";
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+function chips(){
+  $("quick").innerHTML=QUICK.map(q=>`<button class="chip" data-q="${q}" aria-pressed="${S.b==q}">bis ${q} €</button>`).join("");
+  $("art").innerHTML=ARTEN.map(([v,l])=>`<button class="chip" data-a="${v}" aria-pressed="${S.art==v}">${l}</button>`).join("")+`<button class="chip" id="favchip" aria-pressed="${S.nurFav}">★ Meine Watchlist</button>`;
+  $("sorte").innerHTML=SORTEN.map(([v,l])=>`<button class="chip" data-s="${v}" aria-pressed="${S.so.includes(v)}">${l}</button>`).join("");
+}
+function render(){
+  chips();
+  if(document.activeElement!==$("betrag"))$("betrag").value=S.b;$("sort").value=S.sort;
+  $("teurer").setAttribute("aria-pressed",S.teuer);
+  $("teurer").textContent=S.teuer?"Nur bis "+eur(S.b)+" zeigen":"Auch teurere zeigen (mit Sparplan geht auch ein Bruchstück)";
+  const b=+S.b||0;
+  let r=D.filter(x=>(S.art=="alle"||x.a==S.art)&&S.so.every(s=>x.s.includes(s))&&(!S.nurFav||S.fav.includes(x.n)));
+  const unter=r.filter(x=>x.p<=b);
+  if(!S.teuer)r=unter;
+  r.sort((x,y)=>S.sort=="d"?y.d-x.d||x.p-y.p:S.sort=="n"?x.n.localeCompare(y.n,"de"):x.p-y.p);
+  const W=D.filter(x=>S.fav.includes(x.n)),w=$("watch");w.hidden=!S.nurFav;
+  if(S.nurFav)w.innerHTML=`<h3>Meine Watchlist (${W.length})</h3>`+(W.length?W.map(x=>`<div class="wl"><div><b>${esc(x.n)}</b><span class="meta">ISIN ${x.i} · ${eur(x.p)}</span></div><button class="del" data-del="${esc(x.n)}" aria-label="${esc(x.n)} löschen">Löschen</button></div>`).join(""):`<p class="meta">Noch leer. Tippe bei einem Treffer auf den Stern ☆, um ihn hier zu speichern.</p>`);
+  $("count").textContent=S.teuer?`${r.length} Treffer (${unter.length} bis ${eur(b)})`:`${r.length} Treffer bis ${eur(b)}`;
+  if(!r.length){$("list").innerHTML=`<div class="empty">Nichts gefunden. Probier einen höheren Betrag oder weniger Filter.${S.nurFav?" Deine Watchlist ist leer oder ihre Werte sind teurer als der Betrag. Tipp: „Auch teurere zeigen“.":""}</div>`;return}
+  $("list").innerHTML=r.map(x=>{
+    const st=Math.floor(b/x.p), fav=S.fav.includes(x.n);
+    const tags=[`<span class="tag e">${x.a=="E"?"ETF":"Aktie"}</span>`].concat(x.s.map(s=>`<span class="tag">${SORTEN.find(z=>z[0]==s)[1].replace(" (mögliche Tenbagger)","")}</span>`)).join("");
+    const kauf=st>=1?`Für ${eur(b)} bekommst du <b>${st} ${st==1?"Stück":"Stück"}</b> (${eur(st*x.p)}).`:`Kostet mehr als ${eur(b)}. Mit Sparplan kaufst du <b>${(b/x.p).toLocaleString("de-DE",{maximumFractionDigits:3})} Stück</b>.`;
+    const anteil=st>=1?st*x.p:b;
+    const div=x.d>0?` Dividende ca. <b>${x.d.toLocaleString("de-DE")} %</b> im Jahr, also etwa ${eur(Math.round(anteil*x.d)/100)} auf diesen Betrag.`:" Zahlt keine oder kaum Dividende.";
+    return `<article class="card"><div class="c1"><div><div class="nm">${esc(x.n)}</div><div class="meta">${esc(x.k)}</div><button class="isin" data-c="${x.i}" aria-label="ISIN ${x.i} kopieren">ISIN ${x.i} <span>kopieren</span></button></div><div class="pr">${eur(x.p)}<small>Beispielkurs</small></div></div>
+    <div class="c2"><div class="tags">${tags}</div><button class="star" data-f="${esc(x.n)}" aria-pressed="${fav}" aria-label="${fav?"Von Watchlist nehmen":"Auf Watchlist"}">${fav?"★":"☆"}</button></div>
+    <div class="calc">${kauf}${div}</div><p class="why">${esc(x.w)}</p></article>`}).join("");
+}
+document.addEventListener("click",e=>{
+  const t=e.target.closest("button");if(!t)return;
+  if(t.dataset.q){S.b=+t.dataset.q}
+  else if(t.dataset.a){S.art=t.dataset.a}
+  else if(t.id=="favchip"){S.nurFav=!S.nurFav}
+  else if(t.dataset.s){const v=t.dataset.s;S.so=S.so.includes(v)?S.so.filter(z=>z!=v):[...S.so,v]}
+  else if(t.dataset.f){const v=t.dataset.f;S.fav=S.fav.includes(v)?S.fav.filter(z=>z!=v):[...S.fav,v]}
+  else if(t.dataset.del){const v=t.dataset.del;S.fav=S.fav.filter(z=>z!=v)}
+  else if(t.dataset.c){const v=t.dataset.c;navigator.clipboard?.writeText(v).then(()=>toast("ISIN kopiert: "+v),()=>toast("ISIN: "+v));return}
+  else if(t.id=="teurer"){S.teuer=!S.teuer}
+  else return;
+  save();render();
+});
+$("betrag").addEventListener("input",e=>{const v=parseFloat(e.target.value);if(v>0){S.b=v;save();render();}});
+$("sort").addEventListener("change",e=>{S.sort=e.target.value;save();render()});
+addEventListener("claude:export",e=>e.detail.setRows("#list",D.map(x=>({Name:x.n,Kürzel:x.k,ISIN:x.i,Art:x.a=="E"?"ETF":"Aktie","Beispielkurs €":x.p,"Dividende %":x.d,Sorte:x.s.join(", ")}))));
+function toast(m){const d=document.createElement("div");d.className="toast";d.textContent=m;document.body.append(d);setTimeout(()=>d.remove(),2200)}
+render();
+}
+</script>
+</body>
+</html>
