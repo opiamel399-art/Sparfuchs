@@ -34,7 +34,7 @@ export const REGELN = {
 
 // Kennzahlen kommen von Financial Modeling Prep (FMP). Der Gratis-Tarif liefert nur US-Firmen.
 // Der Schlüssel steht als GitHub-Secret FMP_API_KEY bereit, nie im Code.
-const FMP_KEY = process.env.FMP_API_KEY || "";
+const FMP_KEY = (process.env.FMP_API_KEY || "").trim(); // Leerzeichen beim Einfügen sind ein häufiger Fehler
 
 const pause = ms => new Promise(r => setTimeout(r, ms));
 
