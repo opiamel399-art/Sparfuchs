@@ -98,7 +98,7 @@ let fmpFehler = 0;
 async function fmp(pfad, symbol) {
   const res = await fetch(`https://financialmodelingprep.com/stable/${pfad}?symbol=${encodeURIComponent(symbol)}&limit=1&apikey=${FMP_KEY}`, { headers: { Accept: "application/json" } });
   await pause(300);
-  if (!res.ok) { if (fmpFehler++ < 3) console.log(`  FMP ${pfad} ${symbol}: HTTP ${res.status} ${(await res.text()).slice(0, 150)}`); return {}; }
+  if (!res.ok) { if (fmpFehler++ < 3 || res.status === 402) console.log(`  FMP ${pfad} ${symbol}: HTTP ${res.status} ${(await res.text()).slice(0, 150)}`); return {}; }
   const j = await res.json();
   return (Array.isArray(j) ? j[0] : j) || {};
 }
@@ -118,6 +118,10 @@ async function kennzahlenFmp(symbol) {
     eigenkapitalRendite: ekr !== null && Math.abs(ekr) < 5 ? pro(ekr) : null,
     verschuldung: zahlOderNull(ra.debtToEquityRatioTTM) === null ? null : Math.round(ra.debtToEquityRatioTTM * 100) / 100,
   };
+  // Negatives Eigenkapital (z. B. nach großen Aktienrückkäufen) macht EK-Rendite und Verschuldungsgrad sinnlos.
+  if (z.verschuldung !== null && z.verschuldung < 0) { z.verschuldung = null; z.eigenkapitalRendite = null; }
+  // Eine negative Ausschüttungsquote heißt: Verlust trotz Dividende. Als Zahl verwirrend, daher weglassen.
+  if (z.ausschuettung !== null && z.ausschuettung < 0) z.ausschuettung = null;
   return Object.values(z).some(v => v !== null) ? z : {};
 }
 
