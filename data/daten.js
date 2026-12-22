@@ -1,7 +1,7 @@
 // Automatisch erzeugt von scripts/kurse-holen.mjs. Bitte nicht von Hand ändern,
 // sondern data/werte.json bearbeiten.
 window.SPARFUCHS = {
- "stand": null,
+ "stand": "2026-12-22T03:27:28.380Z",
  "quelle": "Yahoo Finance",
  "regeln": {
   "dividendeAb": 3,
@@ -21,13 +21,30 @@ window.SPARFUCHS = {
    "text": "Telefon und Internet, zahlt regelmäßig Dividende.",
    "beispielkurs": 0.9,
    "dividende": 5,
-   "kurs": null,
-   "datum": null,
-   "symbol": null,
-   "boerse": null,
-   "dividendeEcht": null,
-   "kennzahlen": null,
-   "technik": null
+   "technik": {
+    "punkte": 82,
+    "teile": {
+     "trend": 30,
+     "momentum": 20,
+     "volumen": 15,
+     "wende": 7,
+     "spanne": 10
+    },
+    "lage52": 79,
+    "rsi14": 73.1,
+    "atrProzent": 2.4,
+    "relStaerke3M": 0.1,
+    "tage": 252
+   },
+   "kennzahlen": {
+    "handelMioProTag": 86.5
+   },
+   "kurs": 1.499,
+   "datum": "2026-12-21",
+   "symbol": "VOD.L",
+   "boerse": "LSE",
+   "originalWaehrung": "GBp",
+   "dividendeEcht": 3.1
   },
   {
    "name": "Lloyds Banking",
@@ -40,13 +57,30 @@ window.SPARFUCHS = {
    "text": "Große britische Bank.",
    "beispielkurs": 1.1,
    "dividende": 4.5,
-   "kurs": null,
-   "datum": null,
-   "symbol": null,
-   "boerse": null,
-   "dividendeEcht": null,
-   "kennzahlen": null,
-   "technik": null
+   "technik": {
+    "punkte": 5,
+    "teile": {
+     "trend": 0,
+     "momentum": 5,
+     "volumen": 0,
+     "wende": 0,
+     "spanne": 0
+    },
+    "lage52": 19,
+    "rsi14": 42.3,
+    "atrProzent": 2.3,
+    "relStaerke3M": -14.5,
+    "tage": 252
+   },
+   "kennzahlen": {
+    "handelMioProTag": 186.1
+   },
+   "kurs": 1.105,
+   "datum": "2026-12-21",
+   "symbol": "LLOY.L",
+   "boerse": "LSE",
+   "originalWaehrung": "GBp",
+   "dividendeEcht": 4.3
   },
   {
    "name": "Plug Power",
@@ -59,32 +93,64 @@ window.SPARFUCHS = {
    "text": "Wasserstoff, sehr spekulativ, schwankt stark.",
    "beispielkurs": 2,
    "dividende": 0,
-   "kurs": null,
-   "datum": null,
-   "symbol": null,
-   "boerse": null,
-   "dividendeEcht": null,
-   "kennzahlen": null,
-   "technik": null
+   "technik": {
+    "punkte": 30,
+    "teile": {
+     "trend": 10,
+     "momentum": 15,
+     "volumen": 5,
+     "wende": 0,
+     "spanne": 0
+    },
+    "lage52": 8,
+    "rsi14": 47.6,
+    "atrProzent": 8.1,
+    "relStaerke3M": -46.2,
+    "tage": 252
+   },
+   "kennzahlen": {
+    "handelMioProTag": 72.8
+   },
+   "kurs": 1.048,
+   "datum": "2026-12-21",
+   "symbol": "PLUG",
+   "boerse": "NasdaqCM",
+   "originalWaehrung": "USD",
+   "dividendeEcht": null
   },
   {
    "name": "Glencore",
    "isin": "JE00B4T3BW64",
    "kuerzel": "GLEN · Schweiz",
    "art": "A",
-   "sorten": [
-    "div"
-   ],
+   "sorten": [],
    "text": "Rohstoffe und Bergbau.",
    "beispielkurs": 3.6,
    "dividende": 3,
-   "kurs": null,
-   "datum": null,
-   "symbol": null,
-   "boerse": null,
-   "dividendeEcht": null,
-   "kennzahlen": null,
-   "technik": null
+   "technik": {
+    "punkte": 10,
+    "teile": {
+     "trend": 0,
+     "momentum": 10,
+     "volumen": 0,
+     "wende": 0,
+     "spanne": 0
+    },
+    "lage52": 27,
+    "rsi14": 47.2,
+    "atrProzent": 3,
+    "relStaerke3M": -12.8,
+    "tage": 252
+   },
+   "kennzahlen": {
+    "handelMioProTag": 198.5
+   },
+   "kurs": 5.696,
+   "datum": "2026-12-21",
+   "symbol": "GLEN.L",
+   "boerse": "LSE",
+   "originalWaehrung": "GBp",
+   "dividendeEcht": 2.6
   },
   {
    "name": "Barclays",
@@ -95,13 +161,30 @@ window.SPARFUCHS = {
    "text": "Britische Bank.",
    "beispielkurs": 3.5,
    "dividende": 2.5,
-   "kurs": null,
-   "datum": null,
-   "symbol": null,
-   "boerse": null,
-   "dividendeEcht": null,
-   "kennzahlen": null,
-   "technik": null
+   "technik": {
+    "punkte": 10,
+    "teile": {
+     "trend": 0,
+     "momentum": 10,
+     "volumen": 0,
+     "wende": 0,
+     "spanne": 0
+    },
+    "lage52": 22,
+    "rsi14": 45.3,
+    "atrProzent": 2.8,
+    "relStaerke3M": -13.1,
+    "tage": 252
+   },
+   "kennzahlen": {
+    "handelMioProTag": 212.5
+   },
+   "kurs": 4.828,
+   "datum": "2026-12-21",
+   "symbol": "BARC.L",
+   "boerse": "LSE",
+   "originalWaehrung": "GBp",
+   "dividendeEcht": 2.8
   },
   {
    "name": "Telefónica",
@@ -114,13 +197,30 @@ window.SPARFUCHS = {
    "text": "Telefonfirma, in Deutschland bekannt als O2.",
    "beispielkurs": 4.4,
    "dividende": 6.5,
-   "kurs": null,
-   "datum": null,
-   "symbol": null,
-   "boerse": null,
-   "dividendeEcht": null,
-   "kennzahlen": null,
-   "technik": null
+   "technik": {
+    "punkte": 83,
+    "teile": {
+     "trend": 30,
+     "momentum": 20,
+     "volumen": 20,
+     "wende": 8,
+     "spanne": 5
+    },
+    "lage52": 51,
+    "rsi14": 66.1,
+    "atrProzent": 1.9,
+    "relStaerke3M": 5.4,
+    "tage": 252
+   },
+   "kennzahlen": {
+    "handelMioProTag": 46.7
+   },
+   "kurs": 3.604,
+   "datum": "2026-12-21",
+   "symbol": "TEF.MC",
+   "boerse": "MCE",
+   "originalWaehrung": "EUR",
+   "dividendeEcht": 4.2
   },
   {
    "name": "Nokia",
@@ -131,13 +231,30 @@ window.SPARFUCHS = {
    "text": "Netzwerktechnik für Mobilfunk.",
    "beispielkurs": 4.8,
    "dividende": 2.8,
-   "kurs": null,
-   "datum": null,
-   "symbol": null,
-   "boerse": null,
-   "dividendeEcht": null,
-   "kennzahlen": null,
-   "technik": null
+   "technik": {
+    "punkte": 52,
+    "teile": {
+     "trend": 20,
+     "momentum": 20,
+     "volumen": 5,
+     "wende": 7,
+     "spanne": 0
+    },
+    "lage52": 26,
+    "rsi14": 56.5,
+    "atrProzent": 4.4,
+    "relStaerke3M": -16.4,
+    "tage": 252
+   },
+   "kennzahlen": {
+    "handelMioProTag": 113.5
+   },
+   "kurs": 7.79,
+   "datum": "2026-12-21",
+   "symbol": "NOKIA.HE",
+   "boerse": "Helsinki",
+   "originalWaehrung": "EUR",
+   "dividendeEcht": 1.8
   },
   {
    "name": "BP",
@@ -150,13 +267,30 @@ window.SPARFUCHS = {
    "text": "Öl und Energie.",
    "beispielkurs": 4.9,
    "dividende": 5.5,
-   "kurs": null,
-   "datum": null,
-   "symbol": null,
-   "boerse": null,
-   "dividendeEcht": null,
-   "kennzahlen": null,
-   "technik": null
+   "technik": {
+    "punkte": 35,
+    "teile": {
+     "trend": 10,
+     "momentum": 10,
+     "volumen": 10,
+     "wende": 0,
+     "spanne": 5
+    },
+    "lage52": 59,
+    "rsi14": 44.6,
+    "atrProzent": 2.5,
+    "relStaerke3M": 1.3,
+    "tage": 252
+   },
+   "kennzahlen": {
+    "handelMioProTag": 297.4
+   },
+   "kurs": 6.655,
+   "datum": "2026-12-21",
+   "symbol": "BP.L",
+   "boerse": "LSE",
+   "originalWaehrung": "GBp",
+   "dividendeEcht": 4.6
   },
   {
    "name": "Intesa Sanpaolo",
@@ -169,13 +303,30 @@ window.SPARFUCHS = {
    "text": "Größte Bank Italiens, hohe Dividende.",
    "beispielkurs": 5,
    "dividende": 7,
-   "kurs": null,
-   "datum": null,
-   "symbol": null,
-   "boerse": null,
-   "dividendeEcht": null,
-   "kennzahlen": null,
-   "technik": null
+   "technik": {
+    "punkte": 38,
+    "teile": {
+     "trend": 0,
+     "momentum": 10,
+     "volumen": 20,
+     "wende": 8,
+     "spanne": 0
+    },
+    "lage52": 38,
+    "rsi14": 42.7,
+    "atrProzent": 2.4,
+    "relStaerke3M": -16,
+    "tage": 252
+   },
+   "kennzahlen": {
+    "handelMioProTag": 305.5
+   },
+   "kurs": 5.661,
+   "datum": "2026-12-21",
+   "symbol": "ISP.MI",
+   "boerse": "Milan",
+   "originalWaehrung": "EUR",
+   "dividendeEcht": 7.2
   },
   {
    "name": "Snam",
@@ -188,13 +339,30 @@ window.SPARFUCHS = {
    "text": "Gasnetze in Italien, eher ruhig.",
    "beispielkurs": 5,
    "dividende": 6,
-   "kurs": null,
-   "datum": null,
-   "symbol": null,
-   "boerse": null,
-   "dividendeEcht": null,
-   "kennzahlen": null,
-   "technik": null
+   "technik": {
+    "punkte": 0,
+    "teile": {
+     "trend": 0,
+     "momentum": 0,
+     "volumen": 0,
+     "wende": 0,
+     "spanne": 0
+    },
+    "lage52": 36,
+    "rsi14": 38.2,
+    "atrProzent": 1.4,
+    "relStaerke3M": 5.5,
+    "tage": 252
+   },
+   "kennzahlen": {
+    "handelMioProTag": 33.4
+   },
+   "kurs": 5.932,
+   "datum": "2026-12-21",
+   "symbol": "SRG.MI",
+   "boerse": "Milan",
+   "originalWaehrung": "EUR",
+   "dividendeEcht": 5.1
   },
   {
    "name": "ProSiebenSat.1",
@@ -205,13 +373,30 @@ window.SPARFUCHS = {
    "text": "Fernsehen, Kurs schwankt.",
    "beispielkurs": 5.5,
    "dividende": 1,
-   "kurs": null,
-   "datum": null,
-   "symbol": null,
-   "boerse": null,
-   "dividendeEcht": null,
-   "kennzahlen": null,
-   "technik": null
+   "technik": {
+    "punkte": 5,
+    "teile": {
+     "trend": 0,
+     "momentum": 5,
+     "volumen": 0,
+     "wende": 0,
+     "spanne": 0
+    },
+    "lage52": 4,
+    "rsi14": 37.2,
+    "atrProzent": 4.6,
+    "relStaerke3M": -23.4,
+    "tage": 252
+   },
+   "kennzahlen": {
+    "handelMioProTag": 0.8
+   },
+   "kurs": 2.66,
+   "datum": "2026-12-21",
+   "symbol": "PSM.DE",
+   "boerse": "XETRA",
+   "originalWaehrung": "EUR",
+   "dividendeEcht": 1.9
   },
   {
    "name": "Lufthansa",
@@ -224,13 +409,30 @@ window.SPARFUCHS = {
    "text": "Fluggesellschaft.",
    "beispielkurs": 7,
    "dividende": 4,
-   "kurs": null,
-   "datum": null,
-   "symbol": null,
-   "boerse": null,
-   "dividendeEcht": null,
-   "kennzahlen": null,
-   "technik": null
+   "technik": {
+    "punkte": 30,
+    "teile": {
+     "trend": 20,
+     "momentum": 5,
+     "volumen": 0,
+     "wende": 0,
+     "spanne": 5
+    },
+    "lage52": 54,
+    "rsi14": 51.4,
+    "atrProzent": 2.2,
+    "relStaerke3M": 11.7,
+    "tage": 252
+   },
+   "kennzahlen": {
+    "handelMioProTag": 35.2
+   },
+   "kurs": 8.8,
+   "datum": "2026-12-21",
+   "symbol": "LHA.DE",
+   "boerse": "XETRA",
+   "originalWaehrung": "EUR",
+   "dividendeEcht": 3.8
   },
   {
    "name": "Enel",
@@ -243,51 +445,98 @@ window.SPARFUCHS = {
    "text": "Strom und erneuerbare Energie.",
    "beispielkurs": 7.5,
    "dividende": 6,
-   "kurs": null,
-   "datum": null,
-   "symbol": null,
-   "boerse": null,
-   "dividendeEcht": null,
-   "kennzahlen": null,
-   "technik": null
+   "technik": {
+    "punkte": 45,
+    "teile": {
+     "trend": 30,
+     "momentum": 5,
+     "volumen": 0,
+     "wende": 0,
+     "spanne": 10
+    },
+    "lage52": 73,
+    "rsi14": 53.1,
+    "atrProzent": 1.5,
+    "relStaerke3M": 11,
+    "tage": 252
+   },
+   "kennzahlen": {
+    "handelMioProTag": 166.8
+   },
+   "kurs": 9.938,
+   "datum": "2026-12-21",
+   "symbol": "ENEL.MI",
+   "boerse": "Milan",
+   "originalWaehrung": "EUR",
+   "dividendeEcht": 4.9
   },
   {
    "name": "Banco Santander",
    "isin": "ES0113900J37",
    "kuerzel": "SAN · Spanien",
    "art": "A",
-   "sorten": [
-    "div"
-   ],
+   "sorten": [],
    "text": "Große spanische Bank.",
    "beispielkurs": 7.5,
    "dividende": 3.5,
-   "kurs": null,
-   "datum": null,
-   "symbol": null,
-   "boerse": null,
-   "dividendeEcht": null,
-   "kennzahlen": null,
-   "technik": null
+   "technik": {
+    "punkte": 25,
+    "teile": {
+     "trend": 0,
+     "momentum": 10,
+     "volumen": 15,
+     "wende": 0,
+     "spanne": 0
+    },
+    "lage52": 36,
+    "rsi14": 46.4,
+    "atrProzent": 2.6,
+    "relStaerke3M": -16.6,
+    "tage": 252
+   },
+   "kennzahlen": {
+    "handelMioProTag": 277.1
+   },
+   "kurs": 10.43,
+   "datum": "2026-12-21",
+   "symbol": "SAN.MC",
+   "boerse": "MCE",
+   "originalWaehrung": "EUR",
+   "dividendeEcht": 2.4
   },
   {
    "name": "Ericsson",
    "isin": "SE0000108656",
    "kuerzel": "ERIC B · Schweden",
    "art": "A",
-   "sorten": [
-    "div"
-   ],
+   "sorten": [],
    "text": "Mobilfunk-Technik.",
    "beispielkurs": 7.5,
    "dividende": 3.5,
-   "kurs": null,
-   "datum": null,
-   "symbol": null,
-   "boerse": null,
-   "dividendeEcht": null,
-   "kennzahlen": null,
-   "technik": null
+   "technik": {
+    "punkte": 67,
+    "teile": {
+     "trend": 30,
+     "momentum": 20,
+     "volumen": 5,
+     "wende": 7,
+     "spanne": 5
+    },
+    "lage52": 56,
+    "rsi14": 60.4,
+    "atrProzent": 1.9,
+    "relStaerke3M": 13.9,
+    "tage": 252
+   },
+   "kennzahlen": {
+    "handelMioProTag": 76.5
+   },
+   "kurs": 9.834,
+   "datum": "2026-12-21",
+   "symbol": "ERIC-B.ST",
+   "boerse": "Stockholm",
+   "originalWaehrung": "SEK",
+   "dividendeEcht": 2.7
   },
   {
    "name": "Ford",
@@ -300,13 +549,38 @@ window.SPARFUCHS = {
    "text": "Autobauer, hohe Dividende.",
    "beispielkurs": 9.5,
    "dividende": 6,
-   "kurs": null,
-   "datum": null,
-   "symbol": null,
-   "boerse": null,
-   "dividendeEcht": null,
-   "kennzahlen": null,
-   "technik": null
+   "technik": {
+    "punkte": 70,
+    "teile": {
+     "trend": 20,
+     "momentum": 20,
+     "volumen": 15,
+     "wende": 15,
+     "spanne": 0
+    },
+    "lage52": 22,
+    "rsi14": 60.5,
+    "atrProzent": 3.2,
+    "relStaerke3M": -3.9,
+    "tage": 252
+   },
+   "kennzahlen": {
+    "kgv": null,
+    "marktwertMrd": 46.7,
+    "umsatzWachstum": 1.2,
+    "gewinnWachstum": -239.2,
+    "ausschuettung": null,
+    "marge": 1.9,
+    "eigenkapitalRendite": -21.3,
+    "verschuldung": 4.42,
+    "handelMioProTag": 537
+   },
+   "kurs": 11.69,
+   "datum": "2026-12-21",
+   "symbol": "F",
+   "boerse": "NYSE",
+   "originalWaehrung": "USD",
+   "dividendeEcht": 4.8
   },
   {
    "name": "SoFi Technologies",
@@ -319,13 +593,38 @@ window.SPARFUCHS = {
    "text": "Online-Bank, wächst schnell, spekulativ.",
    "beispielkurs": 14,
    "dividende": 0,
-   "kurs": null,
-   "datum": null,
-   "symbol": null,
-   "boerse": null,
-   "dividendeEcht": null,
-   "kennzahlen": null,
-   "technik": null
+   "technik": {
+    "punkte": 38,
+    "teile": {
+     "trend": 0,
+     "momentum": 20,
+     "volumen": 10,
+     "wende": 8,
+     "spanne": 0
+    },
+    "lage52": 7,
+    "rsi14": 45.9,
+    "atrProzent": 5,
+    "relStaerke3M": -23.2,
+    "tage": 252
+   },
+   "kennzahlen": {
+    "kgv": 22.5,
+    "marktwertMrd": 15.9,
+    "umsatzWachstum": 28.8,
+    "gewinnWachstum": -3.5,
+    "ausschuettung": 0,
+    "marge": 14.8,
+    "eigenkapitalRendite": 6.8,
+    "verschuldung": 0.35,
+    "handelMioProTag": 728.9
+   },
+   "kurs": 12.22,
+   "datum": "2026-12-21",
+   "symbol": "SOFI",
+   "boerse": "NasdaqGS",
+   "originalWaehrung": "USD",
+   "dividendeEcht": null
   },
   {
    "name": "Nu Holdings",
@@ -338,13 +637,30 @@ window.SPARFUCHS = {
    "text": "Handy-Bank in Südamerika, starkes Wachstum.",
    "beispielkurs": 12,
    "dividende": 0,
-   "kurs": null,
-   "datum": null,
-   "symbol": null,
-   "boerse": null,
-   "dividendeEcht": null,
-   "kennzahlen": null,
-   "technik": null
+   "technik": {
+    "punkte": 47,
+    "teile": {
+     "trend": 20,
+     "momentum": 20,
+     "volumen": 0,
+     "wende": 7,
+     "spanne": 0
+    },
+    "lage52": 21,
+    "rsi14": 54.1,
+    "atrProzent": 3.9,
+    "relStaerke3M": -8.4,
+    "tage": 252
+   },
+   "kennzahlen": {
+    "handelMioProTag": 952.9
+   },
+   "kurs": 12.04,
+   "datum": "2026-12-21",
+   "symbol": "NU",
+   "boerse": "NYSE",
+   "originalWaehrung": "USD",
+   "dividendeEcht": null
   },
   {
    "name": "E.ON",
@@ -357,32 +673,64 @@ window.SPARFUCHS = {
    "text": "Strom- und Gasnetze.",
    "beispielkurs": 15,
    "dividende": 3.8,
-   "kurs": null,
-   "datum": null,
-   "symbol": null,
-   "boerse": null,
-   "dividendeEcht": null,
-   "kennzahlen": null,
-   "technik": null
+   "technik": {
+    "punkte": 47,
+    "teile": {
+     "trend": 20,
+     "momentum": 10,
+     "volumen": 0,
+     "wende": 7,
+     "spanne": 10
+    },
+    "lage52": 67,
+    "rsi14": 47.8,
+    "atrProzent": 1.7,
+    "relStaerke3M": 8.5,
+    "tage": 252
+   },
+   "kennzahlen": {
+    "handelMioProTag": 69.4
+   },
+   "kurs": 18.8,
+   "datum": "2026-12-21",
+   "symbol": "EOAN.DE",
+   "boerse": "XETRA",
+   "originalWaehrung": "EUR",
+   "dividendeEcht": 3
   },
   {
    "name": "Iberdrola",
    "isin": "ES0144580Y14",
    "kuerzel": "IBE · Spanien",
    "art": "A",
-   "sorten": [
-    "div"
-   ],
+   "sorten": [],
    "text": "Ökostrom und Netze.",
    "beispielkurs": 16,
    "dividende": 3.8,
-   "kurs": null,
-   "datum": null,
-   "symbol": null,
-   "boerse": null,
-   "dividendeEcht": null,
-   "kennzahlen": null,
-   "technik": null
+   "technik": {
+    "punkte": 80,
+    "teile": {
+     "trend": 30,
+     "momentum": 15,
+     "volumen": 20,
+     "wende": 0,
+     "spanne": 15
+    },
+    "lage52": 88,
+    "rsi14": 57.1,
+    "atrProzent": 1.5,
+    "relStaerke3M": 17.3,
+    "tage": 252
+   },
+   "kennzahlen": {
+    "handelMioProTag": 213.1
+   },
+   "kurs": 23.47,
+   "datum": "2026-12-21",
+   "symbol": "IBE.MC",
+   "boerse": "MCE",
+   "originalWaehrung": "EUR",
+   "dividendeEcht": 2.9
   },
   {
    "name": "Pfizer",
@@ -395,13 +743,38 @@ window.SPARFUCHS = {
    "text": "Pharma, hohe Dividende.",
    "beispielkurs": 22,
    "dividende": 6.5,
-   "kurs": null,
-   "datum": null,
-   "symbol": null,
-   "boerse": null,
-   "dividendeEcht": null,
-   "kennzahlen": null,
-   "technik": null
+   "technik": {
+    "punkte": 5,
+    "teile": {
+     "trend": 0,
+     "momentum": 5,
+     "volumen": 0,
+     "wende": 0,
+     "spanne": 0
+    },
+    "lage52": 32,
+    "rsi14": 34.3,
+    "atrProzent": 2.7,
+    "relStaerke3M": -5.8,
+    "tage": 252
+   },
+   "kennzahlen": {
+    "kgv": 36.9,
+    "marktwertMrd": 139.2,
+    "umsatzWachstum": -1.6,
+    "gewinnWachstum": -3.2,
+    "ausschuettung": 242.8,
+    "marge": 23.8,
+    "eigenkapitalRendite": 4.6,
+    "verschuldung": 0.7,
+    "handelMioProTag": 944.7
+   },
+   "kurs": 24.42,
+   "datum": "2026-12-21",
+   "symbol": "PFE",
+   "boerse": "NYSE",
+   "originalWaehrung": "USD",
+   "dividendeEcht": 6.6
   },
   {
    "name": "Rocket Lab",
@@ -414,13 +787,30 @@ window.SPARFUCHS = {
    "text": "Raketen und Satelliten, sehr spekulativ.",
    "beispielkurs": 65,
    "dividende": 0,
-   "kurs": null,
-   "datum": null,
-   "symbol": null,
-   "boerse": null,
-   "dividendeEcht": null,
-   "kennzahlen": null,
-   "technik": null
+   "technik": {
+    "punkte": 62,
+    "teile": {
+     "trend": 20,
+     "momentum": 20,
+     "volumen": 15,
+     "wende": 7,
+     "spanne": 0
+    },
+    "lage52": 17,
+    "rsi14": 57.5,
+    "atrProzent": 7.3,
+    "relStaerke3M": -14.4,
+    "tage": 252
+   },
+   "kennzahlen": {
+    "handelMioProTag": 1044.7
+   },
+   "kurs": 57.17,
+   "datum": "2026-12-21",
+   "symbol": "RKLB",
+   "boerse": "NasdaqGS",
+   "originalWaehrung": "USD",
+   "dividendeEcht": null
   },
   {
    "name": "Deutsche Telekom",
@@ -433,13 +823,30 @@ window.SPARFUCHS = {
    "text": "Telefon und Internet, gilt als solide.",
    "beispielkurs": 29,
    "dividende": 3,
-   "kurs": null,
-   "datum": null,
-   "symbol": null,
-   "boerse": null,
-   "dividendeEcht": null,
-   "kennzahlen": null,
-   "technik": null
+   "technik": {
+    "punkte": 73,
+    "teile": {
+     "trend": 30,
+     "momentum": 20,
+     "volumen": 10,
+     "wende": 8,
+     "spanne": 5
+    },
+    "lage52": 41,
+    "rsi14": 63.8,
+    "atrProzent": 1.8,
+    "relStaerke3M": 3.8,
+    "tage": 252
+   },
+   "kennzahlen": {
+    "handelMioProTag": 187.2
+   },
+   "kurs": 28.47,
+   "datum": "2026-12-21",
+   "symbol": "DTE.DE",
+   "boerse": "XETRA",
+   "originalWaehrung": "EUR",
+   "dividendeEcht": 3.5
   },
   {
    "name": "Hims & Hers",
@@ -452,13 +859,30 @@ window.SPARFUCHS = {
    "text": "Online-Gesundheit, schwankt stark.",
    "beispielkurs": 35,
    "dividende": 0,
-   "kurs": null,
-   "datum": null,
-   "symbol": null,
-   "boerse": null,
-   "dividendeEcht": null,
-   "kennzahlen": null,
-   "technik": null
+   "technik": {
+    "punkte": 15,
+    "teile": {
+     "trend": 0,
+     "momentum": 10,
+     "volumen": 5,
+     "wende": 0,
+     "spanne": 0
+    },
+    "lage52": 7,
+    "rsi14": 34.7,
+    "atrProzent": 7.4,
+    "relStaerke3M": -55,
+    "tage": 252
+   },
+   "kennzahlen": {
+    "handelMioProTag": 247.1
+   },
+   "kurs": 12.58,
+   "datum": "2026-12-21",
+   "symbol": "US4330001060.SG",
+   "boerse": "Stuttgart",
+   "originalWaehrung": "EUR",
+   "dividendeEcht": null
   },
   {
    "name": "Verizon",
@@ -466,18 +890,44 @@ window.SPARFUCHS = {
    "kuerzel": "VZ · USA",
    "art": "A",
    "sorten": [
-    "div"
+    "div",
+    "moat"
    ],
    "text": "Größter US-Mobilfunker.",
    "beispielkurs": 38,
    "dividende": 6.3,
-   "kurs": null,
-   "datum": null,
-   "symbol": null,
-   "boerse": null,
-   "dividendeEcht": null,
-   "kennzahlen": null,
-   "technik": null
+   "technik": {
+    "punkte": 88,
+    "teile": {
+     "trend": 30,
+     "momentum": 20,
+     "volumen": 15,
+     "wende": 8,
+     "spanne": 15
+    },
+    "lage52": 88,
+    "rsi14": 68.1,
+    "atrProzent": 2.1,
+    "relStaerke3M": 8.7,
+    "tage": 252
+   },
+   "kennzahlen": {
+    "kgv": 12.8,
+    "marktwertMrd": 194.5,
+    "umsatzWachstum": 2.5,
+    "gewinnWachstum": -1.9,
+    "ausschuettung": 71.4,
+    "marge": 20.9,
+    "eigenkapitalRendite": 15.7,
+    "verschuldung": 1.78,
+    "handelMioProTag": 1068.4
+   },
+   "kurs": 46.94,
+   "datum": "2026-12-21",
+   "symbol": "VZ",
+   "boerse": "NYSE",
+   "originalWaehrung": "USD",
+   "dividendeEcht": 5.6
   },
   {
    "name": "Realty Income",
@@ -491,13 +941,30 @@ window.SPARFUCHS = {
    "text": "Vermietet Läden, zahlt Dividende jeden Monat.",
    "beispielkurs": 50,
    "dividende": 5.5,
-   "kurs": null,
-   "datum": null,
-   "symbol": null,
-   "boerse": null,
-   "dividendeEcht": null,
-   "kennzahlen": null,
-   "technik": null
+   "technik": {
+    "punkte": 20,
+    "teile": {
+     "trend": 10,
+     "momentum": 10,
+     "volumen": 0,
+     "wende": 0,
+     "spanne": 0
+    },
+    "lage52": 34,
+    "rsi14": 46.2,
+    "atrProzent": 1.6,
+    "relStaerke3M": 3.7,
+    "tage": 252
+   },
+   "kennzahlen": {
+    "handelMioProTag": 387.9
+   },
+   "kurs": 54.47,
+   "datum": "2026-12-21",
+   "symbol": "O",
+   "boerse": "NYSE",
+   "originalWaehrung": "USD",
+   "dividendeEcht": 5.6
   },
   {
    "name": "Coca-Cola",
@@ -505,18 +972,44 @@ window.SPARFUCHS = {
    "kuerzel": "KO · USA",
    "art": "A",
    "sorten": [
-    "ari"
+    "ari",
+    "moat"
    ],
    "text": "Seit über 60 Jahren jedes Jahr mehr Dividende.",
    "beispielkurs": 62,
    "dividende": 2.9,
-   "kurs": null,
-   "datum": null,
-   "symbol": null,
-   "boerse": null,
-   "dividendeEcht": null,
-   "kennzahlen": null,
-   "technik": null
+   "technik": {
+    "punkte": 20,
+    "teile": {
+     "trend": 10,
+     "momentum": 0,
+     "volumen": 0,
+     "wende": 0,
+     "spanne": 10
+    },
+    "lage52": 77,
+    "rsi14": 39.9,
+    "atrProzent": 1.7,
+    "relStaerke3M": 5.4,
+    "tage": 252
+   },
+   "kennzahlen": {
+    "kgv": 27.3,
+    "marktwertMrd": 373.3,
+    "umsatzWachstum": 1.9,
+    "gewinnWachstum": 23.3,
+    "ausschuettung": 76.8,
+    "marge": 30,
+    "eigenkapitalRendite": 42,
+    "verschuldung": 1.11,
+    "handelMioProTag": 1650.8
+   },
+   "kurs": 86.78,
+   "datum": "2026-12-21",
+   "symbol": "KO",
+   "boerse": "NYSE",
+   "originalWaehrung": "USD",
+   "dividendeEcht": 2.3
   },
   {
    "name": "Palantir",
@@ -524,18 +1017,44 @@ window.SPARFUCHS = {
    "kuerzel": "PLTR · USA",
    "art": "A",
    "sorten": [
-    "wachs"
+    "wachs",
+    "moat"
    ],
    "text": "Software und Datenanalyse, sehr hoch bewertet.",
    "beispielkurs": 130,
    "dividende": 0,
-   "kurs": null,
-   "datum": null,
-   "symbol": null,
-   "boerse": null,
-   "dividendeEcht": null,
-   "kennzahlen": null,
-   "technik": null
+   "technik": {
+    "punkte": 82,
+    "teile": {
+     "trend": 30,
+     "momentum": 20,
+     "volumen": 10,
+     "wende": 7,
+     "spanne": 15
+    },
+    "lage52": 94,
+    "rsi14": 68.8,
+    "atrProzent": 4.3,
+    "relStaerke3M": 12.6,
+    "tage": 252
+   },
+   "kennzahlen": {
+    "kgv": 135.3,
+    "marktwertMrd": 446.7,
+    "umsatzWachstum": 56.2,
+    "gewinnWachstum": 251.6,
+    "ausschuettung": 0,
+    "marge": 45.6,
+    "eigenkapitalRendite": 39.8,
+    "verschuldung": 0.02,
+    "handelMioProTag": 3843.5
+   },
+   "kurs": 193.78,
+   "datum": "2026-12-21",
+   "symbol": "US69608A1088.SG",
+   "boerse": "Stuttgart",
+   "originalWaehrung": "EUR",
+   "dividendeEcht": null
   },
   {
    "name": "Altria",
@@ -548,13 +1067,30 @@ window.SPARFUCHS = {
    "text": "Tabak, sehr hohe Dividende.",
    "beispielkurs": 52,
    "dividende": 7,
-   "kurs": null,
-   "datum": null,
-   "symbol": null,
-   "boerse": null,
-   "dividendeEcht": null,
-   "kennzahlen": null,
-   "technik": null
+   "technik": {
+    "punkte": 35,
+    "teile": {
+     "trend": 10,
+     "momentum": 10,
+     "volumen": 0,
+     "wende": 0,
+     "spanne": 15
+    },
+    "lage52": 82,
+    "rsi14": 48.6,
+    "atrProzent": 2.3,
+    "relStaerke3M": 11.1,
+    "tage": 252
+   },
+   "kennzahlen": {
+    "handelMioProTag": 569.1
+   },
+   "kurs": 70.9,
+   "datum": "2026-12-21",
+   "symbol": "MO",
+   "boerse": "NYSE",
+   "originalWaehrung": "USD",
+   "dividendeEcht": 5.7
   },
   {
    "name": "Kimberly-Clark",
@@ -568,13 +1104,30 @@ window.SPARFUCHS = {
    "text": "Hygieneartikel wie Taschentücher.",
    "beispielkurs": 115,
    "dividende": 4,
-   "kurs": null,
-   "datum": null,
-   "symbol": null,
-   "boerse": null,
-   "dividendeEcht": null,
-   "kennzahlen": null,
-   "technik": null
+   "technik": {
+    "punkte": 10,
+    "teile": {
+     "trend": 0,
+     "momentum": 5,
+     "volumen": 0,
+     "wende": 0,
+     "spanne": 5
+    },
+    "lage52": 42,
+    "rsi14": 38.1,
+    "atrProzent": 2.4,
+    "relStaerke3M": 4.4,
+    "tage": 252
+   },
+   "kennzahlen": {
+    "handelMioProTag": 725.9
+   },
+   "kurs": 95.96,
+   "datum": "2026-12-21",
+   "symbol": "KMB",
+   "boerse": "NasdaqGS",
+   "originalWaehrung": "USD",
+   "dividendeEcht": 5
   },
   {
    "name": "PepsiCo",
@@ -588,13 +1141,38 @@ window.SPARFUCHS = {
    "text": "Getränke und Snacks.",
    "beispielkurs": 130,
    "dividende": 3.8,
-   "kurs": null,
-   "datum": null,
-   "symbol": null,
-   "boerse": null,
-   "dividendeEcht": null,
-   "kennzahlen": null,
-   "technik": null
+   "technik": {
+    "punkte": 5,
+    "teile": {
+     "trend": 0,
+     "momentum": 5,
+     "volumen": 0,
+     "wende": 0,
+     "spanne": 0
+    },
+    "lage52": 28,
+    "rsi14": 46.6,
+    "atrProzent": 2.3,
+    "relStaerke3M": 5,
+    "tage": 252
+   },
+   "kennzahlen": {
+    "kgv": 17.2,
+    "marktwertMrd": 174.4,
+    "umsatzWachstum": 2.3,
+    "gewinnWachstum": -14,
+    "ausschuettung": 72.3,
+    "marge": 15.3,
+    "eigenkapitalRendite": 50.6,
+    "verschuldung": 2.33,
+    "handelMioProTag": 1267.1
+   },
+   "kurs": 127.99,
+   "datum": "2026-12-21",
+   "symbol": "PEP",
+   "boerse": "NasdaqGS",
+   "originalWaehrung": "USD",
+   "dividendeEcht": 4.3
   },
   {
    "name": "Procter & Gamble",
@@ -607,13 +1185,30 @@ window.SPARFUCHS = {
    "text": "Haushaltsprodukte, über 65 Jahre Dividende erhöht.",
    "beispielkurs": 145,
    "dividende": 2.6,
-   "kurs": null,
-   "datum": null,
-   "symbol": null,
-   "boerse": null,
-   "dividendeEcht": null,
-   "kennzahlen": null,
-   "technik": null
+   "technik": {
+    "punkte": 75,
+    "teile": {
+     "trend": 30,
+     "momentum": 15,
+     "volumen": 15,
+     "wende": 0,
+     "spanne": 15
+    },
+    "lage52": 87,
+    "rsi14": 54.8,
+    "atrProzent": 1.6,
+    "relStaerke3M": 17.4,
+    "tage": 252
+   },
+   "kennzahlen": {
+    "handelMioProTag": 1499.3
+   },
+   "kurs": 161.87,
+   "datum": "2026-12-21",
+   "symbol": "PG",
+   "boerse": "NYSE",
+   "originalWaehrung": "USD",
+   "dividendeEcht": 2.5
   },
   {
    "name": "Johnson & Johnson",
@@ -621,19 +1216,44 @@ window.SPARFUCHS = {
    "kuerzel": "JNJ · USA",
    "art": "A",
    "sorten": [
-    "div",
-    "ari"
+    "ari",
+    "moat"
    ],
    "text": "Medizin und Pharma.",
    "beispielkurs": 150,
    "dividende": 3.2,
-   "kurs": null,
-   "datum": null,
-   "symbol": null,
-   "boerse": null,
-   "dividendeEcht": null,
-   "kennzahlen": null,
-   "technik": null
+   "technik": {
+    "punkte": 20,
+    "teile": {
+     "trend": 10,
+     "momentum": 5,
+     "volumen": 0,
+     "wende": 0,
+     "spanne": 5
+    },
+    "lage52": 60,
+    "rsi14": 36.4,
+    "atrProzent": 2.3,
+    "relStaerke3M": -4.8,
+    "tage": 252
+   },
+   "kennzahlen": {
+    "kgv": 38.4,
+    "marktwertMrd": 572.9,
+    "umsatzWachstum": 6,
+    "gewinnWachstum": 90.6,
+    "ausschuettung": 79,
+    "marge": 25.2,
+    "eigenkapitalRendite": 19.6,
+    "verschuldung": 0.55,
+    "handelMioProTag": 2003.8
+   },
+   "kurs": 237.99,
+   "datum": "2026-12-21",
+   "symbol": "JNJ",
+   "boerse": "NYSE",
+   "originalWaehrung": "USD",
+   "dividendeEcht": 2.1
   },
   {
    "name": "Chevron",
@@ -647,13 +1267,38 @@ window.SPARFUCHS = {
    "text": "Öl und Gas.",
    "beispielkurs": 135,
    "dividende": 4.4,
-   "kurs": null,
-   "datum": null,
-   "symbol": null,
-   "boerse": null,
-   "dividendeEcht": null,
-   "kennzahlen": null,
-   "technik": null
+   "technik": {
+    "punkte": 45,
+    "teile": {
+     "trend": 10,
+     "momentum": 10,
+     "volumen": 15,
+     "wende": 0,
+     "spanne": 10
+    },
+    "lage52": 64,
+    "rsi14": 46.4,
+    "atrProzent": 2.2,
+    "relStaerke3M": 1.6,
+    "tage": 252
+   },
+   "kennzahlen": {
+    "kgv": 14.9,
+    "marktwertMrd": 372.9,
+    "umsatzWachstum": -4.6,
+    "gewinnWachstum": -30.4,
+    "ausschuettung": 51.6,
+    "marge": 17.8,
+    "eigenkapitalRendite": 14.3,
+    "verschuldung": 0.17,
+    "handelMioProTag": 1622.2
+   },
+   "kurs": 191.09,
+   "datum": "2026-12-21",
+   "symbol": "CVX",
+   "boerse": "NYSE",
+   "originalWaehrung": "USD",
+   "dividendeEcht": 3.5
   },
   {
    "name": "AbbVie",
@@ -661,19 +1306,43 @@ window.SPARFUCHS = {
    "kuerzel": "ABBV · USA",
    "art": "A",
    "sorten": [
-    "div",
     "ari"
    ],
    "text": "Pharma.",
    "beispielkurs": 170,
    "dividende": 3.5,
-   "kurs": null,
-   "datum": null,
-   "symbol": null,
-   "boerse": null,
-   "dividendeEcht": null,
-   "kennzahlen": null,
-   "technik": null
+   "technik": {
+    "punkte": 55,
+    "teile": {
+     "trend": 10,
+     "momentum": 15,
+     "volumen": 15,
+     "wende": 0,
+     "spanne": 15
+    },
+    "lage52": 86,
+    "rsi14": 49.5,
+    "atrProzent": 2.3,
+    "relStaerke3M": 9,
+    "tage": 252
+   },
+   "kennzahlen": {
+    "kgv": 49.3,
+    "marktwertMrd": 475.1,
+    "umsatzWachstum": 8.6,
+    "gewinnWachstum": -1.2,
+    "ausschuettung": 117.4,
+    "marge": 32.2,
+    "eigenkapitalRendite": null,
+    "verschuldung": null,
+    "handelMioProTag": 1504.2
+   },
+   "kurs": 268.76,
+   "datum": "2026-12-21",
+   "symbol": "ABBV",
+   "boerse": "NYSE",
+   "originalWaehrung": "USD",
+   "dividendeEcht": 2.4
   },
   {
    "name": "Fuchs SE",
@@ -686,13 +1355,30 @@ window.SPARFUCHS = {
    "text": "Schmierstoffe, deutscher Dividenden-Aristokrat.",
    "beispielkurs": 45,
    "dividende": 2.6,
-   "kurs": null,
-   "datum": null,
-   "symbol": null,
-   "boerse": null,
-   "dividendeEcht": null,
-   "kennzahlen": null,
-   "technik": null
+   "technik": {
+    "punkte": 20,
+    "teile": {
+     "trend": 10,
+     "momentum": 0,
+     "volumen": 0,
+     "wende": 0,
+     "spanne": 10
+    },
+    "lage52": 70,
+    "rsi14": 38.6,
+    "atrProzent": 1.7,
+    "relStaerke3M": 0,
+    "tage": 252
+   },
+   "kennzahlen": {
+    "handelMioProTag": 5.1
+   },
+   "kurs": 42.36,
+   "datum": "2026-12-21",
+   "symbol": "FPE3.DE",
+   "boerse": "XETRA",
+   "originalWaehrung": "EUR",
+   "dividendeEcht": 2.9
   },
   {
    "name": "Allianz",
@@ -705,13 +1391,30 @@ window.SPARFUCHS = {
    "text": "Versicherung, verlässliche Dividende.",
    "beispielkurs": 340,
    "dividende": 4.5,
-   "kurs": null,
-   "datum": null,
-   "symbol": null,
-   "boerse": null,
-   "dividendeEcht": null,
-   "kennzahlen": null,
-   "technik": null
+   "technik": {
+    "punkte": 90,
+    "teile": {
+     "trend": 30,
+     "momentum": 15,
+     "volumen": 15,
+     "wende": 15,
+     "spanne": 15
+    },
+    "lage52": 89,
+    "rsi14": 54.2,
+    "atrProzent": 1.6,
+    "relStaerke3M": 8.3,
+    "tage": 252
+   },
+   "kennzahlen": {
+    "handelMioProTag": 230.7
+   },
+   "kurs": 467.3,
+   "datum": "2026-12-21",
+   "symbol": "ALV.DE",
+   "boerse": "XETRA",
+   "originalWaehrung": "EUR",
+   "dividendeEcht": 3.7
   },
   {
    "name": "Münchener Rück",
@@ -724,13 +1427,30 @@ window.SPARFUCHS = {
    "text": "Rückversicherung.",
    "beispielkurs": 530,
    "dividende": 3.8,
-   "kurs": null,
-   "datum": null,
-   "symbol": null,
-   "boerse": null,
-   "dividendeEcht": null,
-   "kennzahlen": null,
-   "technik": null
+   "technik": {
+    "punkte": 77,
+    "teile": {
+     "trend": 30,
+     "momentum": 15,
+     "volumen": 10,
+     "wende": 7,
+     "spanne": 15
+    },
+    "lage52": 85,
+    "rsi14": 51.9,
+    "atrProzent": 1.6,
+    "relStaerke3M": 15.9,
+    "tage": 252
+   },
+   "kennzahlen": {
+    "handelMioProTag": 146.1
+   },
+   "kurs": 581,
+   "datum": "2026-12-21",
+   "symbol": "MUV2.DE",
+   "boerse": "XETRA",
+   "originalWaehrung": "EUR",
+   "dividendeEcht": 4.1
   },
   {
    "name": "Walmart",
@@ -743,13 +1463,38 @@ window.SPARFUCHS = {
    "text": "Größter Supermarkt der Welt.",
    "beispielkurs": 85,
    "dividende": 1,
-   "kurs": null,
-   "datum": null,
-   "symbol": null,
-   "boerse": null,
-   "dividendeEcht": null,
-   "kennzahlen": null,
-   "technik": null
+   "technik": {
+    "punkte": 20,
+    "teile": {
+     "trend": 10,
+     "momentum": 5,
+     "volumen": 0,
+     "wende": 0,
+     "spanne": 5
+    },
+    "lage52": 59,
+    "rsi14": 42.1,
+    "atrProzent": 2.1,
+    "relStaerke3M": 11.2,
+    "tage": 252
+   },
+   "kennzahlen": {
+    "kgv": 46.4,
+    "marktwertMrd": 901.1,
+    "umsatzWachstum": 4.7,
+    "gewinnWachstum": 12.6,
+    "ausschuettung": 37.3,
+    "marge": 4.5,
+    "eigenkapitalRendite": 21.3,
+    "verschuldung": 0.81,
+    "handelMioProTag": 2629.9
+   },
+   "kurs": 113.8,
+   "datum": "2026-12-21",
+   "symbol": "WMT",
+   "boerse": "NasdaqGS",
+   "originalWaehrung": "USD",
+   "dividendeEcht": 0.8
   },
   {
    "name": "McDonald's",
@@ -762,13 +1507,30 @@ window.SPARFUCHS = {
    "text": "Fast Food, Dividende seit Jahrzehnten erhöht.",
    "beispielkurs": 270,
    "dividende": 2.4,
-   "kurs": null,
-   "datum": null,
-   "symbol": null,
-   "boerse": null,
-   "dividendeEcht": null,
-   "kennzahlen": null,
-   "technik": null
+   "technik": {
+    "punkte": 45,
+    "teile": {
+     "trend": 30,
+     "momentum": 10,
+     "volumen": 0,
+     "wende": 0,
+     "spanne": 5
+    },
+    "lage52": 47,
+    "rsi14": 55.2,
+    "atrProzent": 1.9,
+    "relStaerke3M": 13.1,
+    "tage": 252
+   },
+   "kennzahlen": {
+    "handelMioProTag": 1283.6
+   },
+   "kurs": 263.34,
+   "datum": "2026-12-21",
+   "symbol": "MCD",
+   "boerse": "NYSE",
+   "originalWaehrung": "USD",
+   "dividendeEcht": 2.7
   },
   {
    "name": "Invesco FTSE All-World",
@@ -779,13 +1541,16 @@ window.SPARFUCHS = {
    "text": "Ganze Welt in einem ETF, sehr günstiger Stückpreis.",
    "beispielkurs": 7.5,
    "dividende": 0,
-   "kurs": null,
-   "datum": null,
-   "symbol": null,
-   "boerse": null,
-   "dividendeEcht": null,
-   "kennzahlen": null,
-   "technik": null
+   "technik": null,
+   "kennzahlen": {
+    "handelMioProTag": null
+   },
+   "kurs": 8.387,
+   "datum": "2026-12-21",
+   "symbol": "IE000716YHJ7.SG",
+   "boerse": "Stuttgart",
+   "originalWaehrung": "EUR",
+   "dividendeEcht": null
   },
   {
    "name": "iShares Global Clean Energy",
@@ -798,30 +1563,66 @@ window.SPARFUCHS = {
    "text": "Saubere Energie weltweit, schwankt stark.",
    "beispielkurs": 7,
    "dividende": 1.5,
-   "kurs": null,
-   "datum": null,
-   "symbol": null,
-   "boerse": null,
-   "dividendeEcht": null,
-   "kennzahlen": null,
-   "technik": null
+   "technik": {
+    "punkte": 25,
+    "teile": {
+     "trend": 10,
+     "momentum": 15,
+     "volumen": 0,
+     "wende": 0,
+     "spanne": 0
+    },
+    "lage52": 17,
+    "rsi14": 54.2,
+    "atrProzent": 2.4,
+    "relStaerke3M": -11.6,
+    "tage": 252
+   },
+   "kennzahlen": {
+    "handelMioProTag": 3.4
+   },
+   "kurs": 7.934,
+   "datum": "2026-12-21",
+   "symbol": "INRG.L",
+   "boerse": "LSE",
+   "originalWaehrung": "GBp",
+   "dividendeEcht": 0.6
   },
   {
    "name": "Fidelity Global Quality Income",
    "isin": "IE00BYXVGZ48",
    "kuerzel": "FGQI · ETF",
    "art": "E",
-   "sorten": [],
+   "sorten": [
+    "div"
+   ],
    "text": "Weltweit solide Firmen mit Dividende.",
    "beispielkurs": 9,
    "dividende": 2.5,
-   "kurs": null,
-   "datum": null,
-   "symbol": null,
-   "boerse": null,
-   "dividendeEcht": null,
-   "kennzahlen": null,
-   "technik": null
+   "technik": {
+    "punkte": 5,
+    "teile": {
+     "trend": 0,
+     "momentum": 0,
+     "volumen": 0,
+     "wende": 0,
+     "spanne": 5
+    },
+    "lage52": 42,
+    "rsi14": 38.8,
+    "atrProzent": 1.4,
+    "relStaerke3M": -6.2,
+    "tage": 252
+   },
+   "kennzahlen": {
+    "handelMioProTag": 0.2
+   },
+   "kurs": 10.41,
+   "datum": "2026-12-21",
+   "symbol": "FGQI.L",
+   "boerse": "LSE",
+   "originalWaehrung": "USD",
+   "dividendeEcht": 3.3
   },
   {
    "name": "iShares UK Dividend",
@@ -834,13 +1635,30 @@ window.SPARFUCHS = {
    "text": "Britische Firmen mit hoher Dividende.",
    "beispielkurs": 9,
    "dividende": 6,
-   "kurs": null,
-   "datum": null,
-   "symbol": null,
-   "boerse": null,
-   "dividendeEcht": null,
-   "kennzahlen": null,
-   "technik": null
+   "technik": {
+    "punkte": 20,
+    "teile": {
+     "trend": 10,
+     "momentum": 0,
+     "volumen": 0,
+     "wende": 0,
+     "spanne": 10
+    },
+    "lage52": 73,
+    "rsi14": 40.7,
+    "atrProzent": 0.8,
+    "relStaerke3M": -1.3,
+    "tage": 252
+   },
+   "kennzahlen": {
+    "handelMioProTag": 0.1
+   },
+   "kurs": 11.95,
+   "datum": "2026-12-21",
+   "symbol": "IUKD.SW",
+   "boerse": "Swiss",
+   "originalWaehrung": "CHF",
+   "dividendeEcht": 4.5
   },
   {
    "name": "Scalable MSCI AC World",
@@ -851,13 +1669,30 @@ window.SPARFUCHS = {
    "text": "Ganze Welt inkl. Schwellenländer.",
    "beispielkurs": 11,
    "dividende": 0,
-   "kurs": null,
-   "datum": null,
-   "symbol": null,
-   "boerse": null,
-   "dividendeEcht": null,
-   "kennzahlen": null,
-   "technik": null
+   "technik": {
+    "punkte": 45,
+    "teile": {
+     "trend": 20,
+     "momentum": 15,
+     "volumen": 0,
+     "wende": 0,
+     "spanne": 10
+    },
+    "lage52": 77,
+    "rsi14": 50.7,
+    "atrProzent": 1.5,
+    "relStaerke3M": -1.2,
+    "tage": 252
+   },
+   "kennzahlen": {
+    "handelMioProTag": 1
+   },
+   "kurs": 12.17,
+   "datum": "2026-12-21",
+   "symbol": "SCWX.DE",
+   "boerse": "XETRA",
+   "originalWaehrung": "EUR",
+   "dividendeEcht": null
   },
   {
    "name": "Amundi Prime All Country World",
@@ -868,13 +1703,30 @@ window.SPARFUCHS = {
    "text": "Ganze Welt, sehr niedrige Kosten.",
    "beispielkurs": 12,
    "dividende": 0,
-   "kurs": null,
-   "datum": null,
-   "symbol": null,
-   "boerse": null,
-   "dividendeEcht": null,
-   "kennzahlen": null,
-   "technik": null
+   "technik": {
+    "punkte": 60,
+    "teile": {
+     "trend": 20,
+     "momentum": 15,
+     "volumen": 15,
+     "wende": 0,
+     "spanne": 10
+    },
+    "lage52": 77,
+    "rsi14": 50.8,
+    "atrProzent": 1.6,
+    "relStaerke3M": -1.3,
+    "tage": 252
+   },
+   "kennzahlen": {
+    "handelMioProTag": 11.4
+   },
+   "kurs": 13.09,
+   "datum": "2026-12-21",
+   "symbol": "WEBN.DE",
+   "boerse": "XETRA",
+   "originalWaehrung": "EUR",
+   "dividendeEcht": null
   },
   {
    "name": "Global X SuperDividend",
@@ -887,13 +1739,16 @@ window.SPARFUCHS = {
    "text": "Sehr hohe Dividende, aber Kurs fällt oft. Vorsicht.",
    "beispielkurs": 11,
    "dividende": 10,
-   "kurs": null,
-   "datum": null,
-   "symbol": null,
-   "boerse": null,
-   "dividendeEcht": null,
-   "kennzahlen": null,
-   "technik": null
+   "technik": null,
+   "kennzahlen": {
+    "handelMioProTag": null
+   },
+   "kurs": 7.69,
+   "datum": "2026-12-21",
+   "symbol": "IE00077FRP95.SG",
+   "boerse": "Stuttgart",
+   "originalWaehrung": "EUR",
+   "dividendeEcht": null
   },
   {
    "name": "SPDR S&P Euro Dividend Aristocrats",
@@ -907,13 +1762,30 @@ window.SPARFUCHS = {
    "text": "Europäische Firmen, die Dividende lange erhöhen.",
    "beispielkurs": 26,
    "dividende": 4,
-   "kurs": null,
-   "datum": null,
-   "symbol": null,
-   "boerse": null,
-   "dividendeEcht": null,
-   "kennzahlen": null,
-   "technik": null
+   "technik": {
+    "punkte": 35,
+    "teile": {
+     "trend": 20,
+     "momentum": 5,
+     "volumen": 0,
+     "wende": 0,
+     "spanne": 10
+    },
+    "lage52": 73,
+    "rsi14": 47.8,
+    "atrProzent": 1,
+    "relStaerke3M": 0.8,
+    "tage": 252
+   },
+   "kennzahlen": {
+    "handelMioProTag": 0.4
+   },
+   "kurs": 31.47,
+   "datum": "2026-12-21",
+   "symbol": "EUDV.L",
+   "boerse": "LSE",
+   "originalWaehrung": "GBP",
+   "dividendeEcht": 3.6
   },
   {
    "name": "iShares STOXX Global Select Dividend 100",
@@ -926,13 +1798,30 @@ window.SPARFUCHS = {
    "text": "100 Firmen weltweit mit hoher Dividende.",
    "beispielkurs": 31,
    "dividende": 5,
-   "kurs": null,
-   "datum": null,
-   "symbol": null,
-   "boerse": null,
-   "dividendeEcht": null,
-   "kennzahlen": null,
-   "technik": null
+   "technik": {
+    "punkte": 20,
+    "teile": {
+     "trend": 10,
+     "momentum": 0,
+     "volumen": 0,
+     "wende": 0,
+     "spanne": 10
+    },
+    "lage52": 68,
+    "rsi14": 38.3,
+    "atrProzent": 1.1,
+    "relStaerke3M": -3.2,
+    "tage": 252
+   },
+   "kennzahlen": {
+    "handelMioProTag": 7.7
+   },
+   "kurs": 39.46,
+   "datum": "2026-12-21",
+   "symbol": "ISPA.DE",
+   "boerse": "XETRA",
+   "originalWaehrung": "EUR",
+   "dividendeEcht": 3.9
   },
   {
    "name": "SPDR MSCI World",
@@ -943,13 +1832,30 @@ window.SPARFUCHS = {
    "text": "Industrieländer weltweit, günstig.",
    "beispielkurs": 38,
    "dividende": 0,
-   "kurs": null,
-   "datum": null,
-   "symbol": null,
-   "boerse": null,
-   "dividendeEcht": null,
-   "kennzahlen": null,
-   "technik": null
+   "technik": {
+    "punkte": 60,
+    "teile": {
+     "trend": 20,
+     "momentum": 15,
+     "volumen": 10,
+     "wende": 0,
+     "spanne": 15
+    },
+    "lage52": 81,
+    "rsi14": 50.5,
+    "atrProzent": 1.5,
+    "relStaerke3M": -0.1,
+    "tage": 252
+   },
+   "kennzahlen": {
+    "handelMioProTag": 5.3
+   },
+   "kurs": 47.74,
+   "datum": "2026-12-21",
+   "symbol": "SPPW.DE",
+   "boerse": "XETRA",
+   "originalWaehrung": "EUR",
+   "dividendeEcht": null
   },
   {
    "name": "SPDR S&P US Dividend Aristocrats",
@@ -962,32 +1868,64 @@ window.SPARFUCHS = {
    "text": "US-Firmen mit über 20 Jahren steigender Dividende.",
    "beispielkurs": 68,
    "dividende": 2.5,
-   "kurs": null,
-   "datum": null,
-   "symbol": null,
-   "boerse": null,
-   "dividendeEcht": null,
-   "kennzahlen": null,
-   "technik": null
+   "technik": {
+    "punkte": 42,
+    "teile": {
+     "trend": 20,
+     "momentum": 5,
+     "volumen": 0,
+     "wende": 7,
+     "spanne": 10
+    },
+    "lage52": 77,
+    "rsi14": 42.9,
+    "atrProzent": 1.1,
+    "relStaerke3M": 11.7,
+    "tage": 252
+   },
+   "kennzahlen": {
+    "handelMioProTag": 1.5
+   },
+   "kurs": 80.71,
+   "datum": "2026-12-21",
+   "symbol": "SPYD.DE",
+   "boerse": "XETRA",
+   "originalWaehrung": "EUR",
+   "dividendeEcht": 1.9
   },
   {
    "name": "Vanguard FTSE All-World High Dividend",
    "isin": "IE00B8GKDB10",
    "kuerzel": "VHYL · ETF",
    "art": "E",
-   "sorten": [
-    "div"
-   ],
+   "sorten": [],
    "text": "Weltweit Firmen mit hoher Dividende, beliebt.",
    "beispielkurs": 68,
    "dividende": 3.3,
-   "kurs": null,
-   "datum": null,
-   "symbol": null,
-   "boerse": null,
-   "dividendeEcht": null,
-   "kennzahlen": null,
-   "technik": null
+   "technik": {
+    "punkte": 25,
+    "teile": {
+     "trend": 10,
+     "momentum": 5,
+     "volumen": 0,
+     "wende": 0,
+     "spanne": 10
+    },
+    "lage52": 74,
+    "rsi14": 42.8,
+    "atrProzent": 1.2,
+    "relStaerke3M": -1.3,
+    "tage": 252
+   },
+   "kennzahlen": {
+    "handelMioProTag": 11.3
+   },
+   "kurs": 82.27,
+   "datum": "2026-12-21",
+   "symbol": "VHYL.L",
+   "boerse": "LSE",
+   "originalWaehrung": "GBP",
+   "dividendeEcht": 2.6
   },
   {
    "name": "iShares Nasdaq 100",
@@ -1000,13 +1938,30 @@ window.SPARFUCHS = {
    "text": "Die 100 großen US-Technikfirmen.",
    "beispielkurs": 1100,
    "dividende": 0,
-   "kurs": null,
-   "datum": null,
-   "symbol": null,
-   "boerse": null,
-   "dividendeEcht": null,
-   "kennzahlen": null,
-   "technik": null
+   "technik": {
+    "punkte": 35,
+    "teile": {
+     "trend": 10,
+     "momentum": 15,
+     "volumen": 5,
+     "wende": 0,
+     "spanne": 5
+    },
+    "lage52": 49,
+    "rsi14": 52,
+    "atrProzent": 2.4,
+    "relStaerke3M": -9.4,
+    "tage": 252
+   },
+   "kennzahlen": {
+    "handelMioProTag": 5.4
+   },
+   "kurs": 1491.35,
+   "datum": "2026-12-21",
+   "symbol": "CSNDX.SW",
+   "boerse": "Swiss",
+   "originalWaehrung": "USD",
+   "dividendeEcht": null
   },
   {
    "name": "iShares Core MSCI World",
@@ -1017,13 +1972,30 @@ window.SPARFUCHS = {
    "text": "Der bekannteste Welt-ETF.",
    "beispielkurs": 110,
    "dividende": 0,
-   "kurs": null,
-   "datum": null,
-   "symbol": null,
-   "boerse": null,
-   "dividendeEcht": null,
-   "kennzahlen": null,
-   "technik": null
+   "technik": {
+    "punkte": 5,
+    "teile": {
+     "trend": 0,
+     "momentum": 5,
+     "volumen": 0,
+     "wende": 0,
+     "spanne": 0
+    },
+    "lage52": 36,
+    "rsi14": 44.8,
+    "atrProzent": 1.7,
+    "relStaerke3M": -6.6,
+    "tage": 252
+   },
+   "kennzahlen": {
+    "handelMioProTag": 113.5
+   },
+   "kurs": 130.69,
+   "datum": "2026-12-21",
+   "symbol": "IWDA.L",
+   "boerse": "LSE",
+   "originalWaehrung": "USD",
+   "dividendeEcht": null
   },
   {
    "name": "Vanguard FTSE All-World",
@@ -1034,13 +2006,30 @@ window.SPARFUCHS = {
    "text": "Ganze Welt, schüttet Dividende aus.",
    "beispielkurs": 135,
    "dividende": 1.6,
-   "kurs": null,
-   "datum": null,
-   "symbol": null,
-   "boerse": null,
-   "dividendeEcht": null,
-   "kennzahlen": null,
-   "technik": null
+   "technik": {
+    "punkte": 10,
+    "teile": {
+     "trend": 0,
+     "momentum": 5,
+     "volumen": 0,
+     "wende": 0,
+     "spanne": 5
+    },
+    "lage52": 43,
+    "rsi14": 43.8,
+    "atrProzent": 1.6,
+    "relStaerke3M": -8,
+    "tage": 252
+   },
+   "kennzahlen": {
+    "handelMioProTag": 3.7
+   },
+   "kurs": 163.6,
+   "datum": "2026-12-21",
+   "symbol": "VWRD.L",
+   "boerse": "LSE",
+   "originalWaehrung": "USD",
+   "dividendeEcht": 1.4
   }
  ]
 };
