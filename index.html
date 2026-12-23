@@ -51,7 +51,7 @@ select{font:inherit;font-size:16px;min-height:44px;border-radius:12px;border:2px
 .c1{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
 .nm{font-weight:800;font-size:18px;line-height:1.2}
 .meta{color:var(--mut);font-size:14px}
-.pr{font-weight:800;font-size:22px;white-space:nowrap;text-align:right}
+.pr{flex:none;font-weight:800;font-size:22px;white-space:nowrap;text-align:right}
 .pr small{display:block;font-weight:400;font-size:13px;color:var(--mut)}
 .tags{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
 .tag{font-size:13px;padding:2px 9px;border-radius:999px;background:var(--pk);color:var(--pki);font-weight:600}
@@ -69,6 +69,7 @@ select{font:inherit;font-size:16px;min-height:44px;border-radius:12px;border:2px
 #watch{background:var(--card);border:2px solid #e0a100;border-radius:16px;padding:12px 14px;margin-top:12px}#watch h3{margin:0 0 6px;font-size:20px}.wl{display:flex;align-items:center;gap:8px;padding:8px 0;border-top:1px solid var(--line)}.wl div{flex:1}.wl b{display:block}.del{min-height:44px;padding:0 12px;border-radius:10px;border:2px solid #c2410c;background:transparent;color:light-dark(#c2410c,#fb923c);font-weight:700}
 .toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:999px;font-weight:600}
 .empty{padding:24px;text-align:center;background:var(--card);border-radius:16px;color:var(--mut)}
+.empty b{color:var(--ink)}.empty .more{display:block;background:var(--bg)}.trenner{margin:10px 0 0;font-size:17px;color:var(--ink)}
 .more{width:100%;min-height:48px;margin-top:10px;border-radius:12px;border:2px solid var(--em);background:transparent;color:var(--emd);font-weight:800}
 details{background:var(--card);border-radius:14px;padding:4px 14px;margin-top:10px;border:1px solid var(--line)}
 summary{min-height:44px;display:flex;align-items:center;font-weight:600;cursor:pointer}
@@ -156,6 +157,7 @@ const QUICK=[5,10,25,50,100];
 const $=i=>document.getElementById(i);
 let S={b:10,art:"alle",so:[],sort:"p",teuer:false,fav:[],nurFav:false};
 try{Object.assign(S,JSON.parse(localStorage.getItem("sparfuchs")||"{}"))}catch(e){}
+S.teuer=false; // nach jedem Öffnen gilt wieder der eingegebene Betrag
 const save=()=>{try{localStorage.setItem("sparfuchs",JSON.stringify(S))}catch(e){}};
 const eur=x=>x.toLocaleString("de-DE",{minimumFractionDigits:x<10&&x%1?2:0,maximumFractionDigits:2})+" €";
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -165,22 +167,38 @@ function chips(){
   $("art").innerHTML=ARTEN.map(([v,l])=>`<button class="chip" data-a="${v}" aria-pressed="${S.art==v}">${l}</button>`).join("")+`<button class="chip" id="favchip" aria-pressed="${S.nurFav}">★ Meine Watchlist</button>`;
   $("sorte").innerHTML=SORTEN.map(([v,l])=>`<button class="chip" data-s="${v}" aria-pressed="${S.so.includes(v)}">${l}</button>`).join("");
 }
+const suche=f=>D.filter(x=>(f.art=="alle"||x.a==f.art)&&f.so.every(s=>x.s.includes(s))&&(!f.nurFav||S.fav.includes(x.n)));
+const name=v=>SORTEN.find(z=>z[0]==v)[1].replace(" (mögliche Tenbagger)","");
+// Bei 0 Treffern: für jeden aktiven Filter zählen, wie viele Treffer es ohne ihn gäbe
+function leerHtml(b,teurere){
+  const zaehl=f=>suche({...S,...f}).filter(x=>x.p<=b).length;
+  const aktiv=S.so.map(v=>`„${name(v)}“`);
+  if(S.art!="alle")aktiv.unshift(`„${ARTEN.find(z=>z[0]==S.art)[1]}“`);
+  if(S.nurFav)aktiv.unshift("„Meine Watchlist“");
+  const wege=S.so.map(v=>[`data-s="${v}"`,`„${name(v)}“ ausschalten`,zaehl({so:S.so.filter(z=>z!=v)})]);
+  if(S.art!="alle")wege.push([`data-a="alle"`,"Aktien und ETFs zeigen",zaehl({art:"alle"})]);
+  if(S.nurFav)wege.push([`data-w="1"`,"Watchlist ausschalten",zaehl({nurFav:false})]);
+  let k=wege.filter(w=>w[2]).sort((x,y)=>y[2]-x[2]);
+  if(!k.length&&aktiv.length>1)k=[[`data-alles="1"`,"Alle Filter ausschalten",zaehl({art:"alle",so:[],nurFav:false})]].filter(w=>w[2]);
+  const grund=aktiv.length>1?`Kein Wert bis ${eur(b)} erfüllt <b>${aktiv.slice(0,-1).join(", ")} und ${aktiv.at(-1)}</b> gleichzeitig.`:aktiv.length?`Kein Wert bis ${eur(b)} passt zu <b>${aktiv[0]}</b>.`:`Kein Wert in der Liste kostet höchstens ${eur(b)}.`;
+  const mehr=teurere&&!S.teuer?` Teurer als ${eur(b)}: ${teurere} ${teurere==1?"passender Wert":"passende Werte"}.`:"";
+  return `<div class="empty">${grund}${mehr}${k.map(([d,l,n])=>`<button class="more" ${d}>${l} (${n} Treffer)</button>`).join("")}</div>`;
+}
 function render(){
   chips();
   if(document.activeElement!==$("betrag"))$("betrag").value=S.b;$("sort").value=S.sort;
   $("teurer").setAttribute("aria-pressed",S.teuer);
-  $("teurer").textContent=S.teuer?"Nur bis "+eur(S.b)+" zeigen":"Auch teurere zeigen (mit Sparplan geht auch ein Bruchstück)";
   const b=+S.b||0;
-  let r=D.filter(x=>(S.art=="alle"||x.a==S.art)&&S.so.every(s=>x.s.includes(s))&&(!S.nurFav||S.fav.includes(x.n)));
-  const unter=r.filter(x=>x.p<=b);
-  if(!S.teuer)r=unter;
+  const r=suche(S);
   const oben=(v,auf)=>v==null?Infinity:auf?v:-v;
   r.sort((x,y)=>S.sort=="d"?y.d-x.d||x.p-y.p:S.sort=="n"?x.n.localeCompare(y.n,"de"):S.sort=="k"?oben(x.z.kgv,1)-oben(y.z.kgv,1)||x.p-y.p:S.sort=="w"?oben(x.z.umsatzWachstum)-oben(y.z.umsatzWachstum)||x.p-y.p:S.sort=="t"?oben(x.tc?.punkte)-oben(y.tc?.punkte)||x.p-y.p:x.p-y.p);
   const W=D.filter(x=>S.fav.includes(x.n)),w=$("watch");w.hidden=!S.nurFav;
   if(S.nurFav)w.innerHTML=`<h3>Meine Watchlist (${W.length})</h3>`+(W.length?W.map(x=>`<div class="wl"><div><b>${esc(x.n)}</b><span class="meta">ISIN ${x.i} · ${eur(x.p)}</span></div><button class="del" data-del="${esc(x.n)}" aria-label="${esc(x.n)} löschen">Löschen</button></div>`).join(""):`<p class="meta">Noch leer. Tippe bei einem Treffer auf den Stern ☆, um ihn hier zu speichern.</p>`);
-  $("count").textContent=S.teuer?`${r.length} Treffer (${unter.length} bis ${eur(b)})`:`${r.length} Treffer bis ${eur(b)}`;
-  if(!r.length){$("list").innerHTML=`<div class="empty">Nichts gefunden. Probier einen höheren Betrag oder weniger Filter.${S.nurFav?" Deine Watchlist ist leer oder ihre Werte sind teurer als der Betrag. Tipp: „Auch teurere zeigen“.":""}</div>`;return}
-  $("list").innerHTML=r.map(x=>{
+  const unter=r.filter(x=>x.p<=b),ueber=r.filter(x=>x.p>b);
+  $("count").textContent=`${unter.length} Treffer bis ${eur(b)}`;
+  $("teurer").hidden=!ueber.length;
+  $("teurer").textContent=S.teuer?"Nur bis "+eur(b)+" zeigen":`Auch ${ueber.length} teurere zeigen (mit Sparplan geht auch ein Bruchstück)`;
+  const karte=x=>{
     const st=Math.floor(b/x.p), fav=S.fav.includes(x.n);
     const tags=[`<span class="tag e">${x.a=="E"?"ETF":"Aktie"}</span>`].concat(x.s.map(s=>`<span class="tag">${SORTEN.find(z=>z[0]==s)[1].replace(" (mögliche Tenbagger)","").replace(" ab 3 %","")}</span>`)).join("");
     const kauf=st>=1?`Für ${eur(b)} bekommst du <b>${st} ${st==1?"Stück":"Stück"}</b> (${eur(st*x.p)}).`:`Kostet mehr als ${eur(b)}. Mit Sparplan kaufst du <b>${(b/x.p).toLocaleString("de-DE",{maximumFractionDigits:3})} Stück</b>.`;
@@ -188,13 +206,15 @@ function render(){
     const div=x.d>0?` Dividende ca. <b>${x.d.toLocaleString("de-DE")} %</b> im Jahr, also etwa ${eur(Math.round(anteil*x.d)/100)} auf diesen Betrag.`:" Zahlt keine oder kaum Dividende.";
     return `<article class="card"><div class="c1"><div><div class="nm">${esc(x.n)}</div><div class="meta">${esc(x.k)}</div><button class="isin" data-c="${x.i}" aria-label="ISIN ${x.i} kopieren">ISIN ${x.i} <span>kopieren</span></button></div><div class="pr">${eur(x.p)}<small>${x.echt?"Kurs vom "+tag(x.t):"Beispielkurs"}</small></div></div>
     <div class="c2"><div class="tags">${tags}</div><button class="star" data-f="${esc(x.n)}" aria-pressed="${fav}" aria-label="${fav?"Von Watchlist nehmen":"Auf Watchlist"}">${fav?"★":"☆"}</button></div>
-    <div class="calc">${kauf}${div}</div>${technikHtml(x.tc)}${kennzahlenHtml(x.z)}<p class="why">${esc(x.w)}</p></article>`}).join("");
+    <div class="calc">${kauf}${div}</div>${technikHtml(x.tc)}${kennzahlenHtml(x.z)}<p class="why">${esc(x.w)}</p></article>`};
+  $("list").innerHTML=(unter.length?unter.map(karte).join(""):leerHtml(b,ueber.length))+(S.teuer&&ueber.length?`<h2 class="trenner">${ueber.length} teurere (über ${eur(b)})</h2>`+ueber.map(karte).join(""):"");
 }
 document.addEventListener("click",e=>{
   const t=e.target.closest("button");if(!t)return;
   if(t.dataset.q){S.b=+t.dataset.q}
   else if(t.dataset.a){S.art=t.dataset.a}
-  else if(t.id=="favchip"){S.nurFav=!S.nurFav}
+  else if(t.dataset.alles){S.art="alle";S.so=[];S.nurFav=false}
+  else if(t.id=="favchip"||t.dataset.w){S.nurFav=!S.nurFav}
   else if(t.dataset.s){const v=t.dataset.s;S.so=S.so.includes(v)?S.so.filter(z=>z!=v):[...S.so,v]}
   else if(t.dataset.f){const v=t.dataset.f;S.fav=S.fav.includes(v)?S.fav.filter(z=>z!=v):[...S.fav,v]}
   else if(t.dataset.del){const v=t.dataset.del;S.fav=S.fav.filter(z=>z!=v)}
