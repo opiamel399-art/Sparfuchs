@@ -102,9 +102,9 @@ footer{color:var(--mut);font-size:13px;text-align:center;padding:10px 16px 30px}
     <div class="count" id="count" aria-live="polite"></div>
     <label><span class="meta">Sortieren: </span><select id="sort"><option value="p">Günstigste zuerst</option><option value="d">Höchste Dividende zuerst</option><option value="k">Niedrigstes KGV zuerst</option><option value="w">Stärkstes Wachstum zuerst</option><option value="t">Höchster Technik-Score zuerst</option><option value="n">Name A bis Z</option></select></label>
   </div>
+  <button class="more" id="teurer" aria-pressed="false">Auch teurere zeigen (mit Sparplan geht auch ein Bruchstück)</button>
   <section id="watch" hidden></section>
   <div class="list" id="list"></div>
-  <button class="more" id="teurer" aria-pressed="false">Auch teurere zeigen (mit Sparplan geht auch ein Bruchstück)</button>
 
   <details><summary>Was bedeuten die Begriffe?</summary>
     <p><b>Aktie:</b> ein kleines Stück einer Firma. <b>ETF:</b> ein Korb mit vielen Aktien auf einmal, gut für Anfänger, weil das Risiko verteilt ist.</p>
@@ -195,7 +195,7 @@ function render(){
   const W=D.filter(x=>S.fav.includes(x.n)),w=$("watch");w.hidden=!S.nurFav;
   if(S.nurFav)w.innerHTML=`<h3>Meine Watchlist (${W.length})</h3>`+(W.length?W.map(x=>`<div class="wl"><div><b>${esc(x.n)}</b><span class="meta">ISIN ${x.i} · ${eur(x.p)}</span></div><button class="del" data-del="${esc(x.n)}" aria-label="${esc(x.n)} löschen">Löschen</button></div>`).join(""):`<p class="meta">Noch leer. Tippe bei einem Treffer auf den Stern ☆, um ihn hier zu speichern.</p>`);
   const unter=r.filter(x=>x.p<=b),ueber=r.filter(x=>x.p>b);
-  $("count").textContent=`${unter.length} Treffer bis ${eur(b)}`;
+  $("count").textContent=`${unter.length} Treffer bis ${eur(b)}`+(S.teuer&&ueber.length?` + ${ueber.length} teurere`:"");
   $("teurer").hidden=!ueber.length;
   $("teurer").textContent=S.teuer?"Nur bis "+eur(b)+" zeigen":`Auch ${ueber.length} teurere zeigen (mit Sparplan geht auch ein Bruchstück)`;
   const karte=x=>{
