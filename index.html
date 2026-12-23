@@ -100,7 +100,7 @@ footer{color:var(--mut);font-size:13px;text-align:center;padding:10px 16px 30px}
 
   <div class="sortrow">
     <div class="count" id="count" aria-live="polite"></div>
-    <label><span class="meta">Sortieren: </span><select id="sort"><option value="p">Günstigste zuerst</option><option value="d">Höchste Dividende zuerst</option><option value="k">Niedrigstes KGV zuerst</option><option value="w">Stärkstes Wachstum zuerst</option><option value="t">Höchster Technik-Score zuerst</option><option value="n">Name A bis Z</option></select></label>
+    <label><span class="meta">Sortieren: </span><select id="sort"><option value="t">Höchster Technik-Score zuerst</option><option value="p">Günstigste zuerst</option><option value="d">Höchste Dividende zuerst</option><option value="k">Niedrigstes KGV zuerst</option><option value="w">Stärkstes Wachstum zuerst</option><option value="n">Name A bis Z</option></select></label>
   </div>
   <button class="more" id="teurer" aria-pressed="false">Auch teurere zeigen (mit Sparplan geht auch ein Bruchstück)</button>
   <section id="watch" hidden></section>
@@ -155,9 +155,10 @@ const SORTEN=[["div","Dividende ab 3 %"],["ari","Dividenden-Aristokraten"],["wac
 const ARTEN=[["alle","Alles"],["A","Nur Aktien"],["E","Nur ETFs"]];
 const QUICK=[5,10,25,50,100];
 const $=i=>document.getElementById(i);
-let S={b:10,art:"alle",so:[],sort:"p",teuer:false,fav:[],nurFav:false};
+let S={b:10,art:"alle",so:[],sort:"t",teuer:false,fav:[],nurFav:false};
 try{Object.assign(S,JSON.parse(localStorage.getItem("sparfuchs")||"{}"))}catch(e){}
 S.teuer=false; // nach jedem Öffnen gilt wieder der eingegebene Betrag
+S.sort="t"; // und der höchste Technik-Score steht oben, auch wenn früher eine andere Sortierung gespeichert wurde
 const save=()=>{try{localStorage.setItem("sparfuchs",JSON.stringify(S))}catch(e){}};
 const eur=x=>x.toLocaleString("de-DE",{minimumFractionDigits:x<10&&x%1?2:0,maximumFractionDigits:2})+" €";
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
