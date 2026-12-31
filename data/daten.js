@@ -1,7 +1,7 @@
 // Automatisch erzeugt von scripts/kurse-holen.mjs. Bitte nicht von Hand ändern,
 // sondern data/werte.json bearbeiten.
 window.SPARFUCHS = {
- "stand": "2026-12-30T02:54:21.960Z",
+ "stand": "2026-12-31T02:54:45.186Z",
  "quelle": "Yahoo Finance",
  "regeln": {
   "dividendeAb": 3,
@@ -33,14 +33,14 @@ window.SPARFUCHS = {
     "lage52": 83,
     "rsi14": 71.9,
     "atrProzent": 2.2,
-    "relStaerke3M": -1,
+    "relStaerke3M": -1.5,
     "tage": 252
    },
    "kennzahlen": {
     "handelMioProTag": 84.6
    },
-   "kurs": 1.509,
-   "datum": "2026-12-29",
+   "kurs": 1.516,
+   "datum": "2026-12-30",
    "symbol": "VOD.L",
    "boerse": "LSE",
    "originalWaehrung": "GBp",
@@ -69,14 +69,14 @@ window.SPARFUCHS = {
     "lage52": 27,
     "rsi14": 53.2,
     "atrProzent": 1.9,
-    "relStaerke3M": -14.2,
+    "relStaerke3M": -14.7,
     "tage": 252
    },
    "kennzahlen": {
-    "handelMioProTag": 180.1
+    "handelMioProTag": 180.2
    },
-   "kurs": 1.139,
-   "datum": "2026-12-29",
+   "kurs": 1.138,
+   "datum": "2026-12-30",
    "symbol": "LLOY.L",
    "boerse": "LSE",
    "originalWaehrung": "GBp",
@@ -103,16 +103,16 @@ window.SPARFUCHS = {
      "spanne": 0
     },
     "lage52": 7,
-    "rsi14": 43.7,
-    "atrProzent": 7.5,
-    "relStaerke3M": -46.6,
+    "rsi14": 42.7,
+    "atrProzent": 7.3,
+    "relStaerke3M": -48.6,
     "tage": 252
    },
    "kennzahlen": {
     "handelMioProTag": 70.2
    },
-   "kurs": 1.007,
-   "datum": "2026-12-29",
+   "kurs": 1,
+   "datum": "2026-12-30",
    "symbol": "PLUG",
    "boerse": "NasdaqCM",
    "originalWaehrung": "USD",
@@ -139,14 +139,14 @@ window.SPARFUCHS = {
     "lage52": 29,
     "rsi14": 53.5,
     "atrProzent": 2.6,
-    "relStaerke3M": -14.6,
+    "relStaerke3M": -15.1,
     "tage": 252
    },
    "kennzahlen": {
     "handelMioProTag": 192.1
    },
-   "kurs": 5.823,
-   "datum": "2026-12-29",
+   "kurs": 5.886,
+   "datum": "2026-12-30",
    "symbol": "GLEN.L",
    "boerse": "LSE",
    "originalWaehrung": "GBp",
@@ -173,14 +173,14 @@ window.SPARFUCHS = {
     "lage52": 28,
     "rsi14": 51.7,
     "atrProzent": 2.3,
-    "relStaerke3M": -13.3,
+    "relStaerke3M": -13.8,
     "tage": 252
    },
    "kennzahlen": {
     "handelMioProTag": 203.4
    },
-   "kurs": 4.916,
-   "datum": "2026-12-29",
+   "kurs": 4.914,
+   "datum": "2026-12-30",
    "symbol": "BARC.L",
    "boerse": "LSE",
    "originalWaehrung": "GBp",
@@ -198,25 +198,25 @@ window.SPARFUCHS = {
    "beispielkurs": 4.4,
    "dividende": 6.5,
    "technik": {
-    "punkte": 60,
+    "punkte": 55,
     "teile": {
      "trend": 30,
-     "momentum": 20,
+     "momentum": 15,
      "volumen": 0,
      "wende": 0,
      "spanne": 10
     },
-    "lage52": 60,
-    "rsi14": 67.6,
+    "lage52": 61,
+    "rsi14": 68,
     "atrProzent": 1.7,
-    "relStaerke3M": 7.4,
+    "relStaerke3M": 8.7,
     "tage": 252
    },
    "kennzahlen": {
     "handelMioProTag": 46.7
    },
-   "kurs": 3.735,
-   "datum": "2026-12-29",
+   "kurs": 3.756,
+   "datum": "2026-12-30",
    "symbol": "TEF.MC",
    "boerse": "MCE",
    "originalWaehrung": "EUR",
@@ -232,25 +232,25 @@ window.SPARFUCHS = {
    "beispielkurs": 4.8,
    "dividende": 2.8,
    "technik": {
-    "punkte": 42,
+    "punkte": 47,
     "teile": {
      "trend": 20,
-     "momentum": 15,
+     "momentum": 20,
      "volumen": 0,
      "wende": 7,
      "spanne": 0
     },
-    "lage52": 26,
-    "rsi14": 56.1,
-    "atrProzent": 4,
-    "relStaerke3M": -15.1,
+    "lage52": 27,
+    "rsi14": 56.9,
+    "atrProzent": 3.8,
+    "relStaerke3M": -18.4,
     "tage": 252
    },
    "kennzahlen": {
-    "handelMioProTag": 108.3
+    "handelMioProTag": 107.5
    },
-   "kurs": 7.772,
-   "datum": "2026-12-29",
+   "kurs": 7.87,
+   "datum": "2026-12-30",
    "symbol": "NOKIA.HE",
    "boerse": "Helsinki",
    "originalWaehrung": "EUR",
@@ -279,14 +279,14 @@ window.SPARFUCHS = {
     "lage52": 72,
     "rsi14": 57.9,
     "atrProzent": 2.3,
-    "relStaerke3M": 2,
+    "relStaerke3M": 1.5,
     "tage": 252
    },
    "kennzahlen": {
-    "handelMioProTag": 286.6
+    "handelMioProTag": 286.7
    },
-   "kurs": 6.907,
-   "datum": "2026-12-29",
+   "kurs": 6.898,
+   "datum": "2026-12-30",
    "symbol": "BP.L",
    "boerse": "LSE",
    "originalWaehrung": "GBp",
@@ -304,25 +304,25 @@ window.SPARFUCHS = {
    "beispielkurs": 5,
    "dividende": 7,
    "technik": {
-    "punkte": 53,
+    "punkte": 43,
     "teile": {
      "trend": 10,
      "momentum": 20,
-     "volumen": 10,
+     "volumen": 0,
      "wende": 8,
      "spanne": 5
     },
-    "lage52": 47,
-    "rsi14": 52.7,
-    "atrProzent": 2.1,
-    "relStaerke3M": -16.8,
+    "lage52": 48,
+    "rsi14": 54.4,
+    "atrProzent": 2,
+    "relStaerke3M": -16.7,
     "tage": 252
    },
    "kennzahlen": {
-    "handelMioProTag": 292.8
+    "handelMioProTag": 285.8
    },
-   "kurs": 5.84,
-   "datum": "2026-12-29",
+   "kurs": 5.859,
+   "datum": "2026-12-30",
    "symbol": "ISP.MI",
    "boerse": "Milan",
    "originalWaehrung": "EUR",
@@ -340,25 +340,25 @@ window.SPARFUCHS = {
    "beispielkurs": 5,
    "dividende": 6,
    "technik": {
-    "punkte": 35,
+    "punkte": 25,
     "teile": {
      "trend": 10,
      "momentum": 10,
-     "volumen": 10,
+     "volumen": 0,
      "wende": 0,
      "spanne": 5
     },
-    "lage52": 42,
-    "rsi14": 47.9,
+    "lage52": 41,
+    "rsi14": 46,
     "atrProzent": 1.3,
-    "relStaerke3M": 5,
+    "relStaerke3M": 3.7,
     "tage": 252
    },
    "kennzahlen": {
-    "handelMioProTag": 33.2
+    "handelMioProTag": 33
    },
-   "kurs": 6,
-   "datum": "2026-12-29",
+   "kurs": 6.022,
+   "datum": "2026-12-30",
    "symbol": "SRG.MI",
    "boerse": "Milan",
    "originalWaehrung": "EUR",
@@ -374,25 +374,25 @@ window.SPARFUCHS = {
    "beispielkurs": 5.5,
    "dividende": 1,
    "technik": {
-    "punkte": 30,
+    "punkte": 35,
     "teile": {
      "trend": 10,
-     "momentum": 15,
+     "momentum": 20,
      "volumen": 5,
      "wende": 0,
      "spanne": 0
     },
-    "lage52": 10,
-    "rsi14": 49.4,
-    "atrProzent": 4,
-    "relStaerke3M": -16.7,
+    "lage52": 13,
+    "rsi14": 53.8,
+    "atrProzent": 3.9,
+    "relStaerke3M": -15.8,
     "tage": 252
    },
    "kennzahlen": {
     "handelMioProTag": 0.8
    },
-   "kurs": 2.816,
-   "datum": "2026-12-29",
+   "kurs": 2.788,
+   "datum": "2026-12-30",
    "symbol": "PSM.DE",
    "boerse": "XETRA",
    "originalWaehrung": "EUR",
@@ -418,17 +418,17 @@ window.SPARFUCHS = {
      "wende": 0,
      "spanne": 5
     },
-    "lage52": 57,
-    "rsi14": 54.3,
-    "atrProzent": 2.1,
-    "relStaerke3M": 12.3,
+    "lage52": 58,
+    "rsi14": 54.8,
+    "atrProzent": 2,
+    "relStaerke3M": 11.6,
     "tage": 252
    },
    "kennzahlen": {
-    "handelMioProTag": 35.2
+    "handelMioProTag": 35
    },
-   "kurs": 8.87,
-   "datum": "2026-12-29",
+   "kurs": 8.976,
+   "datum": "2026-12-30",
    "symbol": "LHA.DE",
    "boerse": "XETRA",
    "originalWaehrung": "EUR",
@@ -446,25 +446,25 @@ window.SPARFUCHS = {
    "beispielkurs": 7.5,
    "dividende": 6,
    "technik": {
-    "punkte": 93,
+    "punkte": 73,
     "teile": {
      "trend": 30,
      "momentum": 20,
-     "volumen": 20,
+     "volumen": 0,
      "wende": 8,
      "spanne": 15
     },
-    "lage52": 89,
-    "rsi14": 63.9,
+    "lage52": 84,
+    "rsi14": 58.9,
     "atrProzent": 1.4,
-    "relStaerke3M": 13.4,
+    "relStaerke3M": 11.1,
     "tage": 252
    },
    "kennzahlen": {
-    "handelMioProTag": 162.9
+    "handelMioProTag": 162.3
    },
-   "kurs": 10.03,
-   "datum": "2026-12-29",
+   "kurs": 10.08,
+   "datum": "2026-12-30",
    "symbol": "ENEL.MI",
    "boerse": "Milan",
    "originalWaehrung": "EUR",
@@ -480,25 +480,25 @@ window.SPARFUCHS = {
    "beispielkurs": 7.5,
    "dividende": 3.5,
    "technik": {
-    "punkte": 38,
+    "punkte": 55,
     "teile": {
-     "trend": 10,
+     "trend": 20,
      "momentum": 15,
      "volumen": 0,
-     "wende": 8,
+     "wende": 15,
      "spanne": 5
     },
-    "lage52": 42,
-    "rsi14": 52.6,
-    "atrProzent": 2.2,
-    "relStaerke3M": -17.1,
+    "lage52": 44,
+    "rsi14": 54.5,
+    "atrProzent": 2.1,
+    "relStaerke3M": -15.8,
     "tage": 252
    },
    "kennzahlen": {
-    "handelMioProTag": 262.6
+    "handelMioProTag": 258
    },
-   "kurs": 10.77,
-   "datum": "2026-12-29",
+   "kurs": 10.8,
+   "datum": "2026-12-30",
    "symbol": "SAN.MC",
    "boerse": "MCE",
    "originalWaehrung": "EUR",
@@ -514,25 +514,25 @@ window.SPARFUCHS = {
    "beispielkurs": 7.5,
    "dividende": 3.5,
    "technik": {
-    "punkte": 80,
+    "punkte": 75,
     "teile": {
      "trend": 30,
      "momentum": 20,
-     "volumen": 5,
+     "volumen": 0,
      "wende": 15,
      "spanne": 10
     },
-    "lage52": 63,
-    "rsi14": 65.4,
-    "atrProzent": 1.9,
-    "relStaerke3M": 18.9,
+    "lage52": 64,
+    "rsi14": 65.7,
+    "atrProzent": 1.8,
+    "relStaerke3M": 17.8,
     "tage": 252
    },
    "kennzahlen": {
-    "handelMioProTag": 75.3
+    "handelMioProTag": 74.4
    },
-   "kurs": 10.03,
-   "datum": "2026-12-29",
+   "kurs": 10.09,
+   "datum": "2026-12-30",
    "symbol": "ERIC-B.ST",
    "boerse": "Stockholm",
    "originalWaehrung": "SEK",
@@ -550,23 +550,23 @@ window.SPARFUCHS = {
    "beispielkurs": 9.5,
    "dividende": 6,
    "technik": {
-    "punkte": 50,
+    "punkte": 45,
     "teile": {
      "trend": 20,
-     "momentum": 15,
+     "momentum": 10,
      "volumen": 0,
      "wende": 15,
      "spanne": 0
     },
-    "lage52": 22,
-    "rsi14": 58.7,
-    "atrProzent": 2.8,
-    "relStaerke3M": -0.9,
+    "lage52": 21,
+    "rsi14": 56.8,
+    "atrProzent": 2.7,
+    "relStaerke3M": -0.1,
     "tage": 252
    },
    "kennzahlen": {
     "kgv": null,
-    "marktwertMrd": 47,
+    "marktwertMrd": 46.8,
     "umsatzWachstum": 1.2,
     "gewinnWachstum": -239.2,
     "ausschuettung": null,
@@ -575,8 +575,8 @@ window.SPARFUCHS = {
     "verschuldung": 4.42,
     "handelMioProTag": 528.1
    },
-   "kurs": 11.78,
-   "datum": "2026-12-29",
+   "kurs": 11.72,
+   "datum": "2026-12-30",
    "symbol": "F",
    "boerse": "NYSE",
    "originalWaehrung": "USD",
@@ -603,24 +603,24 @@ window.SPARFUCHS = {
      "spanne": 0
     },
     "lage52": 6,
-    "rsi14": 43.2,
-    "atrProzent": 4.4,
-    "relStaerke3M": -22.3,
+    "rsi14": 42.4,
+    "atrProzent": 4.3,
+    "relStaerke3M": -22.4,
     "tage": 252
    },
    "kennzahlen": {
-    "kgv": 22,
-    "marktwertMrd": 15.6,
+    "kgv": 21.9,
+    "marktwertMrd": 15.5,
     "umsatzWachstum": 28.8,
     "gewinnWachstum": -3.5,
     "ausschuettung": 0,
     "marge": 14.8,
     "eigenkapitalRendite": 6.8,
     "verschuldung": 0.35,
-    "handelMioProTag": 719.6
+    "handelMioProTag": 717.9
    },
-   "kurs": 12.02,
-   "datum": "2026-12-29",
+   "kurs": 11.98,
+   "datum": "2026-12-30",
    "symbol": "SOFI",
    "boerse": "NasdaqGS",
    "originalWaehrung": "USD",
@@ -638,25 +638,25 @@ window.SPARFUCHS = {
    "beispielkurs": 12,
    "dividende": 0,
    "technik": {
-    "punkte": 42,
+    "punkte": 32,
     "teile": {
      "trend": 20,
-     "momentum": 15,
+     "momentum": 5,
      "volumen": 0,
      "wende": 7,
      "spanne": 0
     },
-    "lage52": 23,
-    "rsi14": 53.9,
+    "lage52": 21,
+    "rsi14": 50.8,
     "atrProzent": 3.4,
-    "relStaerke3M": 2.8,
+    "relStaerke3M": -2,
     "tage": 252
    },
    "kennzahlen": {
-    "handelMioProTag": 888.6
+    "handelMioProTag": 853.4
    },
-   "kurs": 12.25,
-   "datum": "2026-12-29",
+   "kurs": 12.08,
+   "datum": "2026-12-30",
    "symbol": "NU",
    "boerse": "NYSE",
    "originalWaehrung": "USD",
@@ -672,25 +672,25 @@ window.SPARFUCHS = {
    "beispielkurs": 15,
    "dividende": 3.8,
    "technik": {
-    "punkte": 72,
+    "punkte": 75,
     "teile": {
      "trend": 30,
-     "momentum": 15,
-     "volumen": 10,
-     "wende": 7,
+     "momentum": 20,
+     "volumen": 0,
+     "wende": 15,
      "spanne": 10
     },
-    "lage52": 76,
-    "rsi14": 59.2,
-    "atrProzent": 1.6,
-    "relStaerke3M": 10.3,
+    "lage52": 75,
+    "rsi14": 58.3,
+    "atrProzent": 1.5,
+    "relStaerke3M": 11.2,
     "tage": 252
    },
    "kennzahlen": {
-    "handelMioProTag": 67.8
+    "handelMioProTag": 67.2
    },
-   "kurs": 19.35,
-   "datum": "2026-12-29",
+   "kurs": 19.39,
+   "datum": "2026-12-30",
    "symbol": "EOAN.DE",
    "boerse": "XETRA",
    "originalWaehrung": "EUR",
@@ -706,25 +706,25 @@ window.SPARFUCHS = {
    "beispielkurs": 16,
    "dividende": 3.8,
    "technik": {
-    "punkte": 73,
+    "punkte": 68,
     "teile": {
      "trend": 30,
-     "momentum": 20,
+     "momentum": 15,
      "volumen": 0,
      "wende": 8,
      "spanne": 15
     },
-    "lage52": 96,
-    "rsi14": 64.6,
+    "lage52": 94,
+    "rsi14": 61.1,
     "atrProzent": 1.3,
-    "relStaerke3M": 14.2,
+    "relStaerke3M": 12.4,
     "tage": 252
    },
    "kennzahlen": {
-    "handelMioProTag": 208.3
+    "handelMioProTag": 208.2
    },
    "kurs": 23.82,
-   "datum": "2026-12-29",
+   "datum": "2026-12-30",
    "symbol": "IBE.MC",
    "boerse": "MCE",
    "originalWaehrung": "EUR",
@@ -742,37 +742,37 @@ window.SPARFUCHS = {
    "beispielkurs": 22,
    "dividende": 6.5,
    "technik": {
-    "punkte": 18,
+    "punkte": 13,
     "teile": {
      "trend": 0,
-     "momentum": 10,
+     "momentum": 5,
      "volumen": 0,
      "wende": 8,
      "spanne": 0
     },
-    "lage52": 39,
-    "rsi14": 41.3,
-    "atrProzent": 2.1,
-    "relStaerke3M": -9.8,
+    "lage52": 37,
+    "rsi14": 40.1,
+    "atrProzent": 2,
+    "relStaerke3M": -10.1,
     "tage": 252
    },
    "kennzahlen": {
-    "kgv": 37.7,
-    "marktwertMrd": 143,
+    "kgv": 37.6,
+    "marktwertMrd": 142.7,
     "umsatzWachstum": -1.6,
     "gewinnWachstum": -3.2,
     "ausschuettung": 242.8,
     "marge": 23.8,
     "eigenkapitalRendite": 4.6,
     "verschuldung": 0.7,
-    "handelMioProTag": 930.2
+    "handelMioProTag": 929.6
    },
-   "kurs": 25.09,
-   "datum": "2026-12-29",
+   "kurs": 25.04,
+   "datum": "2026-12-30",
    "symbol": "PFE",
    "boerse": "NYSE",
    "originalWaehrung": "USD",
-   "dividendeEcht": 6.4
+   "dividendeEcht": 6.5
   },
   {
    "name": "Rocket Lab",
@@ -794,17 +794,17 @@ window.SPARFUCHS = {
      "wende": 0,
      "spanne": 0
     },
-    "lage52": 11,
-    "rsi14": 45.5,
-    "atrProzent": 7.5,
-    "relStaerke3M": -25.7,
+    "lage52": 10,
+    "rsi14": 45.1,
+    "atrProzent": 7.3,
+    "relStaerke3M": -26.5,
     "tage": 252
    },
    "kennzahlen": {
-    "handelMioProTag": 986.6
+    "handelMioProTag": 978.1
    },
-   "kurs": 50.49,
-   "datum": "2026-12-29",
+   "kurs": 50.42,
+   "datum": "2026-12-30",
    "symbol": "RKLB",
    "boerse": "NasdaqGS",
    "originalWaehrung": "USD",
@@ -821,29 +821,30 @@ window.SPARFUCHS = {
    "text": "Telefon und Internet, gilt als solide.",
    "beispielkurs": 29,
    "dividende": 3,
-   "kurs": 29.24,
-   "datum": "2026-12-28",
-   "symbol": "DTE.DE",
-   "boerse": "XETRA",
-   "dividendeEcht": 3.4,
-   "kennzahlen": {
-    "handelMioProTag": 185.4
-   },
    "technik": {
-    "punkte": 68,
+    "punkte": 63,
     "teile": {
      "trend": 30,
      "momentum": 20,
-     "volumen": 5,
+     "volumen": 0,
      "wende": 8,
      "spanne": 5
     },
-    "lage52": 53,
-    "rsi14": 74,
-    "atrProzent": 1.7,
-    "relStaerke3M": 7,
+    "lage52": 54,
+    "rsi14": 74.9,
+    "atrProzent": 1.6,
+    "relStaerke3M": 8,
     "tage": 252
-   }
+   },
+   "kennzahlen": {
+    "handelMioProTag": 184.5
+   },
+   "kurs": 29.37,
+   "datum": "2026-12-30",
+   "symbol": "DTE.DE",
+   "boerse": "XETRA",
+   "originalWaehrung": "EUR",
+   "dividendeEcht": 3.4
   },
   {
    "name": "Hims & Hers",
@@ -865,20 +866,20 @@ window.SPARFUCHS = {
      "wende": 0,
      "spanne": 0
     },
-    "lage52": 4,
-    "rsi14": 31.4,
+    "lage52": 2,
+    "rsi14": 29.9,
     "atrProzent": 6.8,
-    "relStaerke3M": -58.8,
+    "relStaerke3M": -61.9,
     "tage": 252
    },
    "kennzahlen": {
-    "handelMioProTag": 236.5
+    "handelMioProTag": 235.3
    },
-   "kurs": 11.83,
-   "datum": "2026-12-29",
-   "symbol": "US4330001060.SG",
-   "boerse": "Stuttgart",
-   "originalWaehrung": "EUR",
+   "kurs": 11.59,
+   "datum": "2026-12-30",
+   "symbol": "HIMS",
+   "boerse": "NYSE",
+   "originalWaehrung": "USD",
    "dividendeEcht": null
   },
   {
@@ -894,33 +895,33 @@ window.SPARFUCHS = {
    "beispielkurs": 38,
    "dividende": 6.3,
    "technik": {
-    "punkte": 73,
+    "punkte": 68,
     "teile": {
      "trend": 30,
-     "momentum": 20,
+     "momentum": 15,
      "volumen": 0,
      "wende": 8,
      "spanne": 15
     },
-    "lage52": 98,
-    "rsi14": 73.8,
+    "lage52": 97,
+    "rsi14": 71,
     "atrProzent": 1.7,
-    "relStaerke3M": 9.2,
+    "relStaerke3M": 8.5,
     "tage": 252
    },
    "kennzahlen": {
     "kgv": 13.1,
-    "marktwertMrd": 200.6,
+    "marktwertMrd": 200.3,
     "umsatzWachstum": 2.5,
     "gewinnWachstum": -1.9,
     "ausschuettung": 71.4,
     "marge": 20.9,
     "eigenkapitalRendite": 15.7,
     "verschuldung": 1.78,
-    "handelMioProTag": 1053.8
+    "handelMioProTag": 1049.8
    },
-   "kurs": 48.4,
-   "datum": "2026-12-29",
+   "kurs": 48.32,
+   "datum": "2026-12-30",
    "symbol": "VZ",
    "boerse": "NYSE",
    "originalWaehrung": "USD",
@@ -939,29 +940,29 @@ window.SPARFUCHS = {
    "beispielkurs": 50,
    "dividende": 5.5,
    "technik": {
-    "punkte": 63,
+    "punkte": 33,
     "teile": {
-     "trend": 30,
-     "momentum": 20,
+     "trend": 10,
+     "momentum": 15,
      "volumen": 0,
      "wende": 8,
-     "spanne": 5
+     "spanne": 0
     },
-    "lage52": 44,
-    "rsi14": 56.2,
+    "lage52": 39,
+    "rsi14": 49.6,
     "atrProzent": 1.4,
-    "relStaerke3M": 5.6,
+    "relStaerke3M": 5.3,
     "tage": 252
    },
    "kennzahlen": {
-    "handelMioProTag": 364.2
+    "handelMioProTag": 362
    },
-   "kurs": 56.17,
-   "datum": "2026-12-29",
+   "kurs": 55.56,
+   "datum": "2026-12-30",
    "symbol": "O",
    "boerse": "NYSE",
    "originalWaehrung": "USD",
-   "dividendeEcht": 5.4
+   "dividendeEcht": 5.5
   },
   {
    "name": "Coca-Cola",
@@ -976,18 +977,18 @@ window.SPARFUCHS = {
    "beispielkurs": 62,
    "dividende": 2.9,
    "technik": {
-    "punkte": 58,
+    "punkte": 53,
     "teile": {
-     "trend": 20,
-     "momentum": 15,
+     "trend": 10,
+     "momentum": 20,
      "volumen": 0,
      "wende": 8,
      "spanne": 15
     },
-    "lage52": 82,
-    "rsi14": 51.2,
-    "atrProzent": 1.5,
-    "relStaerke3M": 6.4,
+    "lage52": 81,
+    "rsi14": 47.7,
+    "atrProzent": 1.4,
+    "relStaerke3M": 6.1,
     "tage": 252
    },
    "kennzahlen": {
@@ -999,14 +1000,14 @@ window.SPARFUCHS = {
     "marge": 30,
     "eigenkapitalRendite": 42,
     "verschuldung": 1.11,
-    "handelMioProTag": 1632.8
+    "handelMioProTag": 1621
    },
-   "kurs": 89.09,
-   "datum": "2026-12-29",
+   "kurs": 88.76,
+   "datum": "2026-12-30",
    "symbol": "KO",
    "boerse": "NYSE",
    "originalWaehrung": "USD",
-   "dividendeEcht": 2.2
+   "dividendeEcht": 2.3
   },
   {
    "name": "Palantir",
@@ -1029,25 +1030,25 @@ window.SPARFUCHS = {
      "wende": 7,
      "spanne": 15
     },
-    "lage52": 96,
-    "rsi14": 68.2,
-    "atrProzent": 3.6,
-    "relStaerke3M": 8.9,
+    "lage52": 97,
+    "rsi14": 70.6,
+    "atrProzent": 3.5,
+    "relStaerke3M": 10.6,
     "tage": 252
    },
    "kennzahlen": {
-    "kgv": 136.3,
-    "marktwertMrd": 452.5,
+    "kgv": 139.2,
+    "marktwertMrd": 463.2,
     "umsatzWachstum": 56.2,
     "gewinnWachstum": 251.6,
     "ausschuettung": 0,
     "marge": 45.6,
     "eigenkapitalRendite": 39.8,
     "verschuldung": 0.02,
-    "handelMioProTag": 3834.7
+    "handelMioProTag": 3864.2
    },
-   "kurs": 196.02,
-   "datum": "2026-12-29",
+   "kurs": 197.84,
+   "datum": "2026-12-30",
    "symbol": "US69608A1088.SG",
    "boerse": "Stuttgart",
    "originalWaehrung": "EUR",
@@ -1065,25 +1066,25 @@ window.SPARFUCHS = {
    "beispielkurs": 52,
    "dividende": 7,
    "technik": {
-    "punkte": 80,
+    "punkte": 75,
     "teile": {
      "trend": 30,
-     "momentum": 20,
+     "momentum": 15,
      "volumen": 0,
      "wende": 15,
      "spanne": 15
     },
-    "lage52": 90,
-    "rsi14": 56.4,
+    "lage52": 88,
+    "rsi14": 53.6,
     "atrProzent": 2,
-    "relStaerke3M": 10.5,
+    "relStaerke3M": 11.5,
     "tage": 252
    },
    "kennzahlen": {
-    "handelMioProTag": 569.5
+    "handelMioProTag": 565.7
    },
-   "kurs": 73.17,
-   "datum": "2026-12-29",
+   "kurs": 72.87,
+   "datum": "2026-12-30",
    "symbol": "MO",
    "boerse": "NYSE",
    "originalWaehrung": "USD",
@@ -1110,21 +1111,21 @@ window.SPARFUCHS = {
      "wende": 0,
      "spanne": 0
     },
-    "lage52": 37,
-    "rsi14": 38.4,
+    "lage52": 30,
+    "rsi14": 34.2,
     "atrProzent": 2.2,
-    "relStaerke3M": -0.2,
+    "relStaerke3M": -0.8,
     "tage": 252
    },
    "kennzahlen": {
-    "handelMioProTag": 738.1
+    "handelMioProTag": 742.1
    },
-   "kurs": 95.46,
-   "datum": "2026-12-29",
+   "kurs": 94.09,
+   "datum": "2026-12-30",
    "symbol": "KMB",
    "boerse": "NasdaqGS",
    "originalWaehrung": "USD",
-   "dividendeEcht": 5
+   "dividendeEcht": 5.1
   },
   {
    "name": "PepsiCo",
@@ -1139,37 +1140,37 @@ window.SPARFUCHS = {
    "beispielkurs": 130,
    "dividende": 3.8,
    "technik": {
-    "punkte": 60,
+    "punkte": 13,
     "teile": {
-     "trend": 30,
-     "momentum": 15,
+     "trend": 0,
+     "momentum": 5,
      "volumen": 0,
-     "wende": 15,
+     "wende": 8,
      "spanne": 0
     },
-    "lage52": 38,
-    "rsi14": 57,
+    "lage52": 32,
+    "rsi14": 49.3,
     "atrProzent": 1.9,
-    "relStaerke3M": 7.6,
+    "relStaerke3M": 6.3,
     "tage": 252
    },
    "kennzahlen": {
-    "kgv": 17.8,
-    "marktwertMrd": 181.8,
+    "kgv": 17.4,
+    "marktwertMrd": 178.4,
     "umsatzWachstum": 2.3,
     "gewinnWachstum": -14,
     "ausschuettung": 72.3,
     "marge": 15.3,
     "eigenkapitalRendite": 50.6,
     "verschuldung": 2.33,
-    "handelMioProTag": 1244.8
+    "handelMioProTag": 1242.2
    },
-   "kurs": 133.44,
-   "datum": "2026-12-29",
+   "kurs": 130.89,
+   "datum": "2026-12-30",
    "symbol": "PEP",
    "boerse": "NasdaqGS",
    "originalWaehrung": "USD",
-   "dividendeEcht": 4.1
+   "dividendeEcht": 4.2
   },
   {
    "name": "Procter & Gamble",
@@ -1183,25 +1184,25 @@ window.SPARFUCHS = {
    "beispielkurs": 145,
    "dividende": 2.6,
    "technik": {
-    "punkte": 65,
+    "punkte": 55,
     "teile": {
      "trend": 30,
-     "momentum": 20,
+     "momentum": 10,
      "volumen": 0,
      "wende": 0,
      "spanne": 15
     },
-    "lage52": 93,
-    "rsi14": 58.9,
+    "lage52": 89,
+    "rsi14": 53.6,
     "atrProzent": 1.4,
-    "relStaerke3M": 15.5,
+    "relStaerke3M": 16.5,
     "tage": 252
    },
    "kennzahlen": {
-    "handelMioProTag": 1494.1
+    "handelMioProTag": 1495.8
    },
-   "kurs": 164.92,
-   "datum": "2026-12-29",
+   "kurs": 163.96,
+   "datum": "2026-12-30",
    "symbol": "PG",
    "boerse": "NYSE",
    "originalWaehrung": "USD",
@@ -1228,29 +1229,29 @@ window.SPARFUCHS = {
      "wende": 8,
      "spanne": 10
     },
-    "lage52": 66,
-    "rsi14": 46.4,
-    "atrProzent": 1.9,
-    "relStaerke3M": -5.6,
+    "lage52": 64,
+    "rsi14": 43.5,
+    "atrProzent": 1.8,
+    "relStaerke3M": -5.8,
     "tage": 252
    },
    "kennzahlen": {
-    "kgv": 39.2,
-    "marktwertMrd": 588.4,
+    "kgv": 38.9,
+    "marktwertMrd": 585.6,
     "umsatzWachstum": 6,
     "gewinnWachstum": 90.6,
     "ausschuettung": 79,
     "marge": 25.2,
     "eigenkapitalRendite": 19.6,
     "verschuldung": 0.55,
-    "handelMioProTag": 1936.4
+    "handelMioProTag": 1916.6
    },
-   "kurs": 244.4,
-   "datum": "2026-12-29",
+   "kurs": 243.26,
+   "datum": "2026-12-30",
    "symbol": "JNJ",
    "boerse": "NYSE",
    "originalWaehrung": "USD",
-   "dividendeEcht": 2
+   "dividendeEcht": 2.1
   },
   {
    "name": "Chevron",
@@ -1265,18 +1266,18 @@ window.SPARFUCHS = {
    "beispielkurs": 135,
    "dividende": 4.4,
    "technik": {
-    "punkte": 75,
+    "punkte": 53,
     "teile": {
-     "trend": 30,
-     "momentum": 20,
+     "trend": 20,
+     "momentum": 15,
      "volumen": 0,
-     "wende": 15,
+     "wende": 8,
      "spanne": 10
     },
-    "lage52": 75,
-    "rsi14": 59.8,
+    "lage52": 73,
+    "rsi14": 56.5,
     "atrProzent": 1.9,
-    "relStaerke3M": 2.6,
+    "relStaerke3M": 1.2,
     "tage": 252
    },
    "kennzahlen": {
@@ -1288,10 +1289,10 @@ window.SPARFUCHS = {
     "marge": 17.8,
     "eigenkapitalRendite": 14.3,
     "verschuldung": 0.17,
-    "handelMioProTag": 1605.8
+    "handelMioProTag": 1604.7
    },
-   "kurs": 202.38,
-   "datum": "2026-12-29",
+   "kurs": 201,
+   "datum": "2026-12-30",
    "symbol": "CVX",
    "boerse": "NYSE",
    "originalWaehrung": "USD",
@@ -1309,37 +1310,37 @@ window.SPARFUCHS = {
    "beispielkurs": 170,
    "dividende": 3.5,
    "technik": {
-    "punkte": 80,
+    "punkte": 75,
     "teile": {
      "trend": 30,
-     "momentum": 20,
+     "momentum": 15,
      "volumen": 0,
      "wende": 15,
      "spanne": 15
     },
-    "lage52": 93,
-    "rsi14": 60,
+    "lage52": 90,
+    "rsi14": 54.5,
     "atrProzent": 1.9,
-    "relStaerke3M": 9.4,
+    "relStaerke3M": 8.4,
     "tage": 252
    },
    "kennzahlen": {
-    "kgv": 50.6,
-    "marktwertMrd": 490.6,
+    "kgv": 50.1,
+    "marktwertMrd": 486.8,
     "umsatzWachstum": 8.6,
     "gewinnWachstum": -1.2,
     "ausschuettung": 117.4,
     "marge": 32.2,
     "eigenkapitalRendite": null,
     "verschuldung": null,
-    "handelMioProTag": 1486.9
+    "handelMioProTag": 1470.8
    },
-   "kurs": 277.55,
-   "datum": "2026-12-29",
+   "kurs": 275.38,
+   "datum": "2026-12-30",
    "symbol": "ABBV",
    "boerse": "NYSE",
    "originalWaehrung": "USD",
-   "dividendeEcht": 2.3
+   "dividendeEcht": 2.4
   },
   {
    "name": "Fuchs SE",
@@ -1353,25 +1354,25 @@ window.SPARFUCHS = {
    "beispielkurs": 45,
    "dividende": 2.6,
    "technik": {
-    "punkte": 63,
+    "punkte": 80,
     "teile": {
-     "trend": 20,
+     "trend": 30,
      "momentum": 20,
-     "volumen": 5,
-     "wende": 8,
-     "spanne": 10
+     "volumen": 0,
+     "wende": 15,
+     "spanne": 15
     },
-    "lage52": 78,
-    "rsi14": 52.3,
+    "lage52": 81,
+    "rsi14": 57.3,
     "atrProzent": 1.5,
-    "relStaerke3M": -2,
+    "relStaerke3M": -1.2,
     "tage": 252
    },
    "kennzahlen": {
-    "handelMioProTag": 5
+    "handelMioProTag": 5.1
    },
-   "kurs": 43.8,
-   "datum": "2026-12-29",
+   "kurs": 43.58,
+   "datum": "2026-12-30",
    "symbol": "FPE3.DE",
    "boerse": "XETRA",
    "originalWaehrung": "EUR",
@@ -1389,25 +1390,25 @@ window.SPARFUCHS = {
    "beispielkurs": 340,
    "dividende": 4.5,
    "technik": {
-    "punkte": 95,
+    "punkte": 80,
     "teile": {
      "trend": 30,
      "momentum": 20,
-     "volumen": 15,
+     "volumen": 0,
      "wende": 15,
      "spanne": 15
     },
-    "lage52": 100,
-    "rsi14": 68,
+    "lage52": 99,
+    "rsi14": 67.4,
     "atrProzent": 1.5,
-    "relStaerke3M": 11.5,
+    "relStaerke3M": 11.6,
     "tage": 252
    },
    "kennzahlen": {
-    "handelMioProTag": 229.6
+    "handelMioProTag": 228.8
    },
-   "kurs": 485.5,
-   "datum": "2026-12-29",
+   "kurs": 486.4,
+   "datum": "2026-12-30",
    "symbol": "ALV.DE",
    "boerse": "XETRA",
    "originalWaehrung": "EUR",
@@ -1425,25 +1426,25 @@ window.SPARFUCHS = {
    "beispielkurs": 530,
    "dividende": 3.8,
    "technik": {
-    "punkte": 85,
+    "punkte": 80,
     "teile": {
      "trend": 30,
      "momentum": 20,
-     "volumen": 5,
+     "volumen": 0,
      "wende": 15,
      "spanne": 15
     },
-    "lage52": 98,
-    "rsi14": 65.1,
+    "lage52": 97,
+    "rsi14": 63.7,
     "atrProzent": 1.5,
-    "relStaerke3M": 14,
+    "relStaerke3M": 14.7,
     "tage": 252
    },
    "kennzahlen": {
-    "handelMioProTag": 144.3
+    "handelMioProTag": 143.3
    },
-   "kurs": 598.4,
-   "datum": "2026-12-29",
+   "kurs": 600,
+   "datum": "2026-12-30",
    "symbol": "MUV2.DE",
    "boerse": "XETRA",
    "originalWaehrung": "EUR",
@@ -1461,33 +1462,33 @@ window.SPARFUCHS = {
    "beispielkurs": 85,
    "dividende": 1,
    "technik": {
-    "punkte": 53,
+    "punkte": 38,
     "teile": {
-     "trend": 20,
-     "momentum": 15,
+     "trend": 10,
+     "momentum": 10,
      "volumen": 0,
      "wende": 8,
      "spanne": 10
     },
-    "lage52": 68,
-    "rsi14": 52.1,
+    "lage52": 64,
+    "rsi14": 47.4,
     "atrProzent": 1.8,
-    "relStaerke3M": 14,
+    "relStaerke3M": 15.5,
     "tage": 252
    },
    "kennzahlen": {
-    "kgv": 47.6,
-    "marktwertMrd": 928.2,
+    "kgv": 47.1,
+    "marktwertMrd": 920.8,
     "umsatzWachstum": 4.7,
     "gewinnWachstum": 12.6,
     "ausschuettung": 37.3,
     "marge": 4.5,
     "eigenkapitalRendite": 21.3,
     "verschuldung": 0.81,
-    "handelMioProTag": 2623.2
+    "handelMioProTag": 2624.2
    },
-   "kurs": 117.22,
-   "datum": "2026-12-29",
+   "kurs": 116.29,
+   "datum": "2026-12-30",
    "symbol": "WMT",
    "boerse": "NasdaqGS",
    "originalWaehrung": "USD",
@@ -1505,25 +1506,25 @@ window.SPARFUCHS = {
    "beispielkurs": 270,
    "dividende": 2.4,
    "technik": {
-    "punkte": 55,
+    "punkte": 63,
     "teile": {
      "trend": 30,
      "momentum": 20,
      "volumen": 0,
-     "wende": 0,
+     "wende": 8,
      "spanne": 5
     },
-    "lage52": 54,
-    "rsi14": 65.4,
-    "atrProzent": 1.6,
-    "relStaerke3M": 21.3,
+    "lage52": 53,
+    "rsi14": 62.5,
+    "atrProzent": 1.5,
+    "relStaerke3M": 21.8,
     "tage": 252
    },
    "kennzahlen": {
-    "handelMioProTag": 1242
+    "handelMioProTag": 1232.4
    },
-   "kurs": 272.94,
-   "datum": "2026-12-29",
+   "kurs": 272.3,
+   "datum": "2026-12-30",
    "symbol": "MCD",
    "boerse": "NYSE",
    "originalWaehrung": "USD",
@@ -1542,8 +1543,8 @@ window.SPARFUCHS = {
    "kennzahlen": {
     "handelMioProTag": null
    },
-   "kurs": 8.492,
-   "datum": "2026-12-29",
+   "kurs": 8.531,
+   "datum": "2026-12-30",
    "symbol": "IE000716YHJ7.SG",
    "boerse": "Stuttgart",
    "originalWaehrung": "EUR",
@@ -1572,14 +1573,14 @@ window.SPARFUCHS = {
     "lage52": 17,
     "rsi14": 54.1,
     "atrProzent": 2.1,
-    "relStaerke3M": -10.9,
+    "relStaerke3M": -11.4,
     "tage": 252
    },
    "kennzahlen": {
     "handelMioProTag": 3.8
    },
-   "kurs": 8.009,
-   "datum": "2026-12-29",
+   "kurs": 7.977,
+   "datum": "2026-12-30",
    "symbol": "INRG.L",
    "boerse": "LSE",
    "originalWaehrung": "GBp",
@@ -1608,14 +1609,14 @@ window.SPARFUCHS = {
     "lage52": 59,
     "rsi14": 51.6,
     "atrProzent": 1.3,
-    "relStaerke3M": -6,
+    "relStaerke3M": -6.5,
     "tage": 252
    },
    "kennzahlen": {
     "handelMioProTag": 0.2
    },
-   "kurs": 10.59,
-   "datum": "2026-12-29",
+   "kurs": 10.58,
+   "datum": "2026-12-30",
    "symbol": "FGQI.L",
    "boerse": "LSE",
    "originalWaehrung": "USD",
@@ -1633,29 +1634,29 @@ window.SPARFUCHS = {
    "beispielkurs": 9,
    "dividende": 6,
    "technik": {
-    "punkte": 90,
+    "punkte": 95,
     "teile": {
      "trend": 30,
      "momentum": 15,
-     "volumen": 15,
+     "volumen": 20,
      "wende": 15,
      "spanne": 15
     },
-    "lage52": 93,
-    "rsi14": 58.7,
+    "lage52": 90,
+    "rsi14": 55,
     "atrProzent": 0.8,
-    "relStaerke3M": 0.6,
+    "relStaerke3M": -2.3,
     "tage": 252
    },
    "kennzahlen": {
     "handelMioProTag": 0.1
    },
-   "kurs": 12.27,
-   "datum": "2026-12-29",
+   "kurs": 12.25,
+   "datum": "2026-12-30",
    "symbol": "IUKD.SW",
    "boerse": "Swiss",
    "originalWaehrung": "CHF",
-   "dividendeEcht": 4.4
+   "dividendeEcht": 4.5
   },
   {
    "name": "Scalable MSCI AC World",
@@ -1675,17 +1676,17 @@ window.SPARFUCHS = {
      "wende": 15,
      "spanne": 15
     },
-    "lage52": 93,
-    "rsi14": 59.8,
-    "atrProzent": 1.4,
-    "relStaerke3M": -1.5,
+    "lage52": 95,
+    "rsi14": 60.7,
+    "atrProzent": 1.3,
+    "relStaerke3M": -1.4,
     "tage": 252
    },
    "kennzahlen": {
     "handelMioProTag": 0.9
    },
-   "kurs": 12.35,
-   "datum": "2026-12-29",
+   "kurs": 12.4,
+   "datum": "2026-12-30",
    "symbol": "SCWX.DE",
    "boerse": "XETRA",
    "originalWaehrung": "EUR",
@@ -1709,17 +1710,17 @@ window.SPARFUCHS = {
      "wende": 15,
      "spanne": 15
     },
-    "lage52": 92,
-    "rsi14": 59.6,
+    "lage52": 94,
+    "rsi14": 60.6,
     "atrProzent": 1.4,
-    "relStaerke3M": -1.7,
+    "relStaerke3M": -1.5,
     "tage": 252
    },
    "kennzahlen": {
-    "handelMioProTag": 11.6
+    "handelMioProTag": 11.7
    },
-   "kurs": 13.27,
-   "datum": "2026-12-29",
+   "kurs": 13.34,
+   "datum": "2026-12-30",
    "symbol": "WEBN.DE",
    "boerse": "XETRA",
    "originalWaehrung": "EUR",
@@ -1740,8 +1741,8 @@ window.SPARFUCHS = {
    "kennzahlen": {
     "handelMioProTag": null
    },
-   "kurs": 7.885,
-   "datum": "2026-12-29",
+   "kurs": 7.972,
+   "datum": "2026-12-30",
    "symbol": "IE00077FRP95.SG",
    "boerse": "Stuttgart",
    "originalWaehrung": "EUR",
@@ -1760,25 +1761,25 @@ window.SPARFUCHS = {
    "beispielkurs": 26,
    "dividende": 4,
    "technik": {
-    "punkte": 8,
+    "punkte": 85,
     "teile": {
-     "trend": 0,
-     "momentum": 0,
-     "volumen": 0,
-     "wende": 8,
-     "spanne": 0
+     "trend": 30,
+     "momentum": 20,
+     "volumen": 5,
+     "wende": 15,
+     "spanne": 15
     },
-    "lage52": 10,
-    "rsi14": 23.8,
-    "atrProzent": 2.5,
-    "relStaerke3M": -12.2,
+    "lage52": 99,
+    "rsi14": 67.6,
+    "atrProzent": 0.9,
+    "relStaerke3M": 5.2,
     "tage": 252
    },
    "kennzahlen": {
-    "handelMioProTag": 2.7
+    "handelMioProTag": 2.8
    },
-   "kurs": 32.4,
-   "datum": "2026-12-29",
+   "kurs": 32.41,
+   "datum": "2026-12-30",
    "symbol": "EUDV.L",
    "boerse": "LSE",
    "originalWaehrung": "GBP",
@@ -1796,29 +1797,29 @@ window.SPARFUCHS = {
    "beispielkurs": 31,
    "dividende": 5,
    "technik": {
-    "punkte": 85,
+    "punkte": 80,
     "teile": {
      "trend": 30,
      "momentum": 20,
-     "volumen": 5,
+     "volumen": 0,
      "wende": 15,
      "spanne": 15
     },
-    "lage52": 92,
-    "rsi14": 59.7,
-    "atrProzent": 1.1,
-    "relStaerke3M": -0.6,
+    "lage52": 95,
+    "rsi14": 61.5,
+    "atrProzent": 1,
+    "relStaerke3M": -1,
     "tage": 252
    },
    "kennzahlen": {
-    "handelMioProTag": 7.7
+    "handelMioProTag": 7.5
    },
-   "kurs": 40.74,
-   "datum": "2026-12-29",
+   "kurs": 40.98,
+   "datum": "2026-12-30",
    "symbol": "ISPA.DE",
    "boerse": "XETRA",
    "originalWaehrung": "EUR",
-   "dividendeEcht": 3.8
+   "dividendeEcht": 3.7
   },
   {
    "name": "SPDR MSCI World",
@@ -1839,16 +1840,16 @@ window.SPARFUCHS = {
      "spanne": 15
     },
     "lage52": 99,
-    "rsi14": 61,
-    "atrProzent": 1.4,
+    "rsi14": 61.7,
+    "atrProzent": 1.3,
     "relStaerke3M": -0.2,
     "tage": 252
    },
    "kennzahlen": {
-    "handelMioProTag": 5.4
+    "handelMioProTag": 5.3
    },
-   "kurs": 48.47,
-   "datum": "2026-12-29",
+   "kurs": 48.74,
+   "datum": "2026-12-30",
    "symbol": "SPPW.DE",
    "boerse": "XETRA",
    "originalWaehrung": "EUR",
@@ -1866,25 +1867,25 @@ window.SPARFUCHS = {
    "beispielkurs": 68,
    "dividende": 2.5,
    "technik": {
-    "punkte": 77,
+    "punkte": 67,
     "teile": {
      "trend": 30,
-     "momentum": 20,
-     "volumen": 5,
+     "momentum": 15,
+     "volumen": 0,
      "wende": 7,
      "spanne": 15
     },
-    "lage52": 90,
-    "rsi14": 60.5,
-    "atrProzent": 1.1,
-    "relStaerke3M": 12.7,
+    "lage52": 89,
+    "rsi14": 58.8,
+    "atrProzent": 1,
+    "relStaerke3M": 12,
     "tage": 252
    },
    "kennzahlen": {
     "handelMioProTag": 1.5
    },
-   "kurs": 82.64,
-   "datum": "2026-12-29",
+   "kurs": 83.34,
+   "datum": "2026-12-30",
    "symbol": "SPYD.DE",
    "boerse": "XETRA",
    "originalWaehrung": "EUR",
@@ -1911,14 +1912,14 @@ window.SPARFUCHS = {
     "lage52": 96,
     "rsi14": 59.9,
     "atrProzent": 1,
-    "relStaerke3M": -0.6,
+    "relStaerke3M": -1.1,
     "tage": 252
    },
    "kennzahlen": {
     "handelMioProTag": 11.5
    },
-   "kurs": 84.31,
-   "datum": "2026-12-29",
+   "kurs": 84.39,
+   "datum": "2026-12-30",
    "symbol": "VHYL.L",
    "boerse": "LSE",
    "originalWaehrung": "GBP",
@@ -1944,17 +1945,17 @@ window.SPARFUCHS = {
      "wende": 7,
      "spanne": 5
     },
-    "lage52": 56,
-    "rsi14": 55.9,
-    "atrProzent": 2.1,
-    "relStaerke3M": -11.7,
+    "lage52": 57,
+    "rsi14": 56.4,
+    "atrProzent": 2,
+    "relStaerke3M": -11.1,
     "tage": 252
    },
    "kennzahlen": {
     "handelMioProTag": 5.4
    },
-   "kurs": 1505.74,
-   "datum": "2026-12-29",
+   "kurs": 1498.82,
+   "datum": "2026-12-30",
    "symbol": "CSNDX.SW",
    "boerse": "Swiss",
    "originalWaehrung": "USD",
@@ -1981,14 +1982,14 @@ window.SPARFUCHS = {
     "lage52": 47,
     "rsi14": 55.2,
     "atrProzent": 1.4,
-    "relStaerke3M": -6.1,
+    "relStaerke3M": -6.6,
     "tage": 252
    },
    "kennzahlen": {
-    "handelMioProTag": 108.6
+    "handelMioProTag": 109.4
    },
-   "kurs": 132.81,
-   "datum": "2026-12-29",
+   "kurs": 132.58,
+   "datum": "2026-12-30",
    "symbol": "IWDA.L",
    "boerse": "LSE",
    "originalWaehrung": "USD",
@@ -2015,14 +2016,14 @@ window.SPARFUCHS = {
     "lage52": 58,
     "rsi14": 53.2,
     "atrProzent": 1.4,
-    "relStaerke3M": -7.7,
+    "relStaerke3M": -8.2,
     "tage": 252
    },
    "kennzahlen": {
     "handelMioProTag": 3.9
    },
-   "kurs": 165.99,
-   "datum": "2026-12-29",
+   "kurs": 165.66,
+   "datum": "2026-12-30",
    "symbol": "VWRD.L",
    "boerse": "LSE",
    "originalWaehrung": "USD",
